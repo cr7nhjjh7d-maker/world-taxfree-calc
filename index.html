@@ -25,8 +25,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#EFE8D8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15120F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F8FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
 <title>세계 면세 계산기</title>
 <style>
@@ -35,26 +35,29 @@
   --disp:'Do Hyeon','Pretendard',system-ui,sans-serif;
   --num:'Barlow Condensed','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --mono:'JetBrains Mono','Barlow Condensed',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --bg:#EFE8D8; --bg2:#E5DCC6;
-  --paper:#FFFDF7; --paper2:#FAF5E8;
-  --ink:#1D1A15; --ink2:#57503F; --muted:#786E5A;
-  --line:#E2D8C1; --line2:#CFC2A6;
+  /* 2026-12-16 공항 면세 영수증 & 여권 스탬프 — 스카이/페이퍼 테마 */
+  --bg:#F3F8FC; --bg2:#E2EFF8;
+  --paper:#FFFFFF; --paper2:#F4F9FD;
+  --ink:#1E293B; --ink2:#475569; --muted:#5C6E84;
+  --line:#D3E2F0; --line2:#BBD4E8;
   --red:#C22E27; --red-soft:rgba(194,46,39,.09);
-  --navy:#23456B; --navy-soft:rgba(35,69,107,.09);
-  --ok:#0C7A4C; --ok-soft:rgba(12,122,76,.10);
-  --warn:#945600; --warn-soft:rgba(148,86,0,.10);
-  --shadow:0 18px 34px -28px rgba(52,38,12,.55);
+  --navy:#0369A1; --navy-soft:rgba(3,105,161,.09);
+  --sky:#0284C7;
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10);
+  --warn:#B45309; --warn-soft:rgba(180,83,9,.10);
+  --shadow:0 18px 34px -28px rgba(15,40,70,.42);
   --r:20px;
 }
 html[data-theme="dark"]{
-  --bg:#15120F; --bg2:#1B1713;
-  --paper:#201C17; --paper2:#28231D;
-  --ink:#F4EDDF; --ink2:#C6BCA8; --muted:#9A9180;
-  --line:#373027; --line2:#4A4135;
-  --red:#FF7166; --red-soft:rgba(255,113,102,.13);
-  --navy:#A3C0E8; --navy-soft:rgba(163,192,232,.12);
-  --ok:#63DDA0; --ok-soft:rgba(99,221,160,.12);
-  --warn:#F0B455; --warn-soft:rgba(240,180,85,.13);
+  --bg:#0B1220; --bg2:#101C30;
+  --paper:#111E32; --paper2:#16263D;
+  --ink:#F1F5F9; --ink2:#CBD5E1; --muted:#94A3B8;
+  --line:#22354E; --line2:#31486A;
+  --red:#FCA5A5; --red-soft:rgba(252,165,165,.13);
+  --navy:#7DD3FC; --navy-soft:rgba(125,211,252,.12);
+  --sky:#38BDF8;
+  --ok:#6EE7B7; --ok-soft:rgba(110,231,183,.12);
+  --warn:#FCD34D; --warn-soft:rgba(252,211,77,.13);
   --shadow:0 18px 34px -26px rgba(0,0,0,.8);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -500,41 +503,74 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
 .bk-msg.is-err{color:var(--warn)}
 
 /* ---------- 2026-12-16 무마찰 UX (이어하기·오늘 할 일·1줄 복사·지도·5초 경고·Undo) ---------- */
-.resume-box{display:flex; flex-direction:column; gap:6px; margin:12px 0 0; padding:10px 12px; border-radius:14px; background:#e7edfc; border:1px solid #c7d4f5}
-html[data-theme="dark"] .resume-box{background:#1c2745; border-color:#33477a}
-.rb-k{font-size:11px; font-weight:800; color:#2a50c4; letter-spacing:.02em}
-html[data-theme="dark"] .rb-k{color:#93b0ff}
-.rb-btn{min-height:44px; padding:8px 12px; border-radius:12px; border:1.5px solid #2a50c4; background:#fffdf7; color:#1d1a15; font-size:13.5px; font-weight:800; text-align:left; cursor:pointer}
-html[data-theme="dark"] .rb-btn{background:#0c141a; color:#e9f2f4; border-color:#93b0ff}
-.today-task{margin:8px 0 0; padding:9px 12px; border-radius:12px; background:#fffdf7; border:1px dashed #d9d0bb; font-size:12.5px; font-weight:700; line-height:1.5; color:#43454f}
-html[data-theme="dark"] .today-task{background:#1b1d24; border-color:#2e323d; color:#c8c7c1}
+.resume-box{display:flex; flex-direction:column; gap:6px; margin:12px 0 0; padding:10px 12px; border-radius:14px; background:#E0F2FE; border:1px solid #BAE6FD}
+html[data-theme="dark"] .resume-box{background:#0C3B5E; border-color:#075985}
+.rb-k{font-size:11px; font-weight:800; color:#0284C7; letter-spacing:.02em}
+html[data-theme="dark"] .rb-k{color:#38BDF8}
+.rb-btn{min-height:44px; padding:8px 12px; border-radius:12px; border:1.5px solid #0284C7; background:#FFFFFF; color:#1E293B; font-size:13.5px; font-weight:800; text-align:left; cursor:pointer}
+html[data-theme="dark"] .rb-btn{background:#0B1220; color:#F1F5F9; border-color:#38BDF8}
+.today-task{margin:8px 0 0; padding:9px 12px; border-radius:12px; background:#FFFFFF; border:1px dashed #CBD5E1; font-size:12.5px; font-weight:700; line-height:1.5; color:#475569}
+html[data-theme="dark"] .today-task{background:#162338; border-color:#334155; color:#CBD5E1}
 .share-card{margin-top:14px}
-.share-line{margin:0 0 8px; font-size:12.5px; line-height:1.55; color:#43454f; word-break:break-word; user-select:text; -webkit-user-select:text}
-html[data-theme="dark"] .share-line{color:#c8c7c1}
-.btn-line-copy{width:100%; min-height:48px; padding:10px 14px; border-radius:14px; border:1.5px solid #2a50c4; background:#fffdf7; color:#1d1a15; font-size:14px; font-weight:800; cursor:pointer}
-html[data-theme="dark"] .btn-line-copy{background:#0c141a; color:#e9f2f4; border-color:#93b0ff}
-.share-msg{margin:6px 0 0; min-height:1.2em; font-size:11.5px; color:#0b7445; font-weight:700}
-.map-block{margin-top:16px; padding-top:12px; border-top:1px solid #d9d0bb}
+.share-line{margin:0 0 8px; font-size:12.5px; line-height:1.55; color:#475569; word-break:break-word; user-select:text; -webkit-user-select:text}
+html[data-theme="dark"] .share-line{color:#CBD5E1}
+.btn-line-copy{width:100%; min-height:48px; padding:10px 14px; border-radius:14px; border:1.5px solid #0284C7; background:#FFFFFF; color:#1E293B; font-size:14px; font-weight:800; cursor:pointer}
+html[data-theme="dark"] .btn-line-copy{background:#0B1220; color:#F1F5F9; border-color:#38BDF8}
+.share-msg{margin:6px 0 0; min-height:1.2em; font-size:11.5px; color:#047857; font-weight:700}
+.map-block{margin-top:16px; padding-top:12px; border-top:1px solid #CBD5E1}
 .map-block h3{margin:0 0 4px; font-size:14px; font-weight:800}
-.map-note{margin:0 0 6px; font-size:11.5px; color:#6e7079; line-height:1.5}
+.map-note{margin:0 0 6px; font-size:11.5px; color:#64748B; line-height:1.5}
 .map-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px}
-.map-row b{flex:0 0 100%; font-size:12px; color:#43454f}
-.map-link{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid #2a50c4; color:#2a50c4; font-size:12.5px; font-weight:800; text-decoration:none; background:#fffdf7}
-html[data-theme="dark"] .map-link{color:#93b0ff; border-color:#93b0ff; background:#0c141a}
+.map-row b{flex:0 0 100%; font-size:12px; color:#475569}
+.map-link{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid #0284C7; color:#0284C7; font-size:12.5px; font-weight:800; text-decoration:none; background:#FFFFFF}
+html[data-theme="dark"] .map-link{color:#38BDF8; border-color:#38BDF8; background:#0B1220}
 .seal-card{max-width:420px}
-.seal-body{margin:0 0 8px; font-size:13.5px; line-height:1.65; color:#43454f; word-break:keep-all}
-.seal-count{margin:0 0 10px; font-size:12px; font-weight:800; color:#9a5a00}
+.seal-body{margin:0 0 8px; font-size:13.5px; line-height:1.65; color:#475569; word-break:keep-all}
+.seal-count{margin:0 0 10px; font-size:12px; font-weight:800; color:#B45309}
 html[data-theme="dark"] .seal-count{color:#ffc46b}
-.tf-undo-toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px; padding:6px 6px 6px 14px; border-radius:16px; background:#1d1a15; color:#fffdf7; font-size:12.5px; font-weight:800; z-index:70; max-width:92vw; box-shadow:0 10px 26px rgba(0,0,0,.28); transition:opacity .18s ease, transform .18s ease}
+.tf-undo-toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px; padding:6px 6px 6px 14px; border-radius:16px; background:#1E293B; color:#FFFFFF; font-size:12.5px; font-weight:800; z-index:70; max-width:92vw; box-shadow:0 10px 26px rgba(0,0,0,.28); transition:opacity .18s ease, transform .18s ease}
 .tf-undo-toast.on{opacity:1; transform:translate(-50%, 0); pointer-events:auto}
 .tut-tx{flex:1; min-width:0}
-.tut-btn{flex:0 0 auto; min-height:44px; min-width:44px; padding:0 14px; border:0; border-radius:12px; background:#fffdf7; color:#1d1a15; font-size:13px; font-weight:900; cursor:pointer}
+.tut-btn{flex:0 0 auto; min-height:44px; min-width:44px; padding:0 14px; border:0; border-radius:12px; background:#FFFFFF; color:#1E293B; font-size:13px; font-weight:900; cursor:pointer}
 /* PWA-UX-2026-12-16 */
 
 /* 2026-12-16: 국가 정렬(한국 1번) + 일본 1% 안내 칩 */
-.jp-hint{margin:8px 0 0;padding:9px 12px;border-radius:12px;border:1px solid #c7d4f5;background:#e7edfc;font-size:12px;font-weight:700;line-height:1.5;color:#1d2f6e}
-html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#c9d6ff}
+.jp-hint{margin:8px 0 0;padding:9px 12px;border-radius:12px;border:1px solid #BAE6FD;background:#E0F2FE;font-size:12px;font-weight:700;line-height:1.5;color:#1d2f6e}
+html[data-theme="dark"] .jp-hint{background:#0C3B5E;border-color:#075985;color:#c9d6ff}
 /* country-order-2026-12-16 */
+
+/* ---------- 2026-12-16 공항 면세 영수증 & 여권 스탬프 테마 보강 ---------- */
+.hero-wrap{filter:drop-shadow(0 16px 18px rgba(15,40,70,.14))}
+.card,.hero{border-top:1px dashed var(--line2)}
+.hero{border-top:1px solid var(--line)}
+.card-h{border-bottom:1px dashed var(--line); padding-bottom:8px; margin-bottom:10px}
+.h1-red{color:var(--sky)}
+.h1-sub{color:var(--muted); margin-left:0}
+.seal-badge{margin:8px 0 0; padding:8px 12px; border-radius:12px; background:var(--warn-soft); border:1px solid rgba(180,83,9,.28); color:var(--warn); font-size:12px; font-weight:700; line-height:1.45}
+html[data-theme="dark"] .seal-badge{border-color:rgba(252,211,77,.32)}
+button.today-task{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:44px; text-align:left; font-family:inherit; font-weight:700; cursor:pointer; color:var(--ink2)}
+button.today-task::after{content:'→'; font-weight:900; color:var(--sky); flex:0 0 auto}
+button.today-task:active{transform:scale(.99)}
+.jp-hint{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; border-color:var(--line2); background:var(--navy-soft); color:var(--ink)}
+html[data-theme="dark"] .jp-hint{background:var(--navy-soft); border-color:var(--line2); color:var(--ink)}
+.jp-hint > span{flex:1 1 200px; min-width:0}
+.jp-quick{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--sky); background:var(--sky); color:#fff; font-family:inherit; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer}
+html[data-theme="dark"] .jp-quick{background:var(--sky); color:#06202E; border-color:var(--sky)}
+.jp-quick:active{transform:scale(.98)}
+.btn-line-copy{border-color:var(--sky)}
+.share-msg{color:var(--ok)}
+
+@media (max-width:600px){ .cty-card .hint{display:none} }
+.cty-card{padding-bottom:10px}
+.cty-card .card-h{padding-bottom:6px; margin-bottom:6px}
+.jp-hint{padding:7px 10px; font-size:11.5px; line-height:1.45}
+
+/* 2026-12-16 첫 화면에 금액 입력칸이 온전히 들어오도록 여백 미세 조정 */
+body main{padding-top:calc(6px + env(safe-area-inset-top))}
+.hd{gap:3px; padding-top:2px}
+.today-task,.seal-badge,.jp-hint{margin-top:6px}
+.cty-card{margin-top:8px}
+.hd h1{margin-top:1px}
 </style>
 </head>
 <body>
@@ -550,14 +586,15 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       <button type="button" id="langJa" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
       <button type="button" id="langZh" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
     </div>
-    <h1><span data-i18n="h1pre">세계 </span><span class="h1-red" data-i18n="h1red">면세 환급</span><span data-i18n="h1post"> 계산기</span><span class="h1-sub">2026.12</span></h1>
+    <h1><span data-i18n="h1pre">세계 </span><span class="h1-red" data-i18n="h1red">면세 환급</span><span data-i18n="h1post"> 계산기</span> <span class="h1-sub">2026.12</span></h1>
     <p class="sub"><span data-i18n="sub1">국가를 고르고 영수증 금액만 넣으면 </span><b data-i18n="sub2">각국 면세 환급액</b><span data-i18n="sub3">을 바로 계산해 드려요. (규칙 확인일 2026-12-16)</span></p>
   </header>
 
   <!-- 2026-12-16 무마찰 UX: 이어하기 배너 · 오늘 할 일 1개 -->
   <div class="resume-box" id="resumeBox" hidden></div>
-  <p class="today-task" id="todayTask" hidden></p>
-  <p class="jp-hint" id="jpHint" data-i18n="jpHint">🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.</p>
+  <button type="button" class="today-task" id="todayTask" hidden></button>
+  <p class="seal-badge" id="sealBadge" data-i18n="sealBadge">⚠️ 소모품은 출국까지 밀봉 유지 · 일반 물품도 모두 반출</p>
+  <div class="jp-hint" id="jpHint"><span data-i18n="jpHint">🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.</span> <button type="button" class="jp-quick" id="btnJpQuick" data-i18n="jpQuickBtn">🇯🇵 일본 1% 비교 바로가기</button></div>
 
   <section class="card cty-card" aria-labelledby="h-cty">
     <div class="card-h">
@@ -613,46 +650,10 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
     <p class="hint" data-i18n="favHint">☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 초기화 버튼을 누르면 확인 후 즐겨찾기를 모두 지울 수 있어요.</p>
   </section>
 
-    <div class="ai-wrap">
-    <button type="button" class="ai-btn" id="btnCopyAi" data-i18n="aiCopy">🤖 AI에게 질문 문장 1탭 복사</button>
-    <span class="ai-msg" id="copyMsg" role="status" aria-live="polite"></span>
-  </div>
+
 
   <!-- ===================== JAPAN PANEL ===================== -->
   <div id="jpPanel" hidden>
-    <div class="hero-wrap">
-      <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
-        <p class="hero-cap"><b data-i18n="whenCap">여행 시기</b> <span data-i18n="whenCapSub">구매일 기준</span></p>
-        <div class="seg" role="group" aria-label="여행 시기 선택" data-i18n-aria="ariaWhenGroup">
-          <button type="button" id="segEarly" class="seg-btn is-on" data-when="early" aria-pressed="true">
-            <span class="seg-date">~ 2027.03.31</span>
-            <span class="seg-rate"><i class="dot dot-navy"></i><span data-i18n="foodWord">식료품</span> <b>8%</b></span>
-          </button>
-          <button type="button" id="segLate" class="seg-btn" data-when="late" aria-pressed="false">
-            <span class="seg-date">2027.04.01 ~</span>
-            <span class="seg-rate"><i class="dot dot-red"></i><span data-i18n="foodWord">식료품</span> <b>1%</b></span>
-          </button>
-        </div>
-
-        <p class="hero-lab" data-i18n="heroLab">돌려받는 세금 · 예상 환급액</p>
-        <div class="hero-row">
-          <div class="hero-money">
-            <div class="hero-yen" id="heroYen">¥3,467</div>
-            <div class="hero-won" id="heroWon">≈ ₩28,623</div>
-          </div>
-          <div class="stamp" id="stamp" aria-hidden="true"><span id="stampTxt">免税</span></div>
-        </div>
-        <p class="hero-when" id="heroWhen">2027.03.31까지 구매 · 식료품 8% 기준</p>
-        <div class="badges">
-          <span class="badge is-ok" id="heroBadge"><span id="heroBadgeTxt">면세 가능</span></span>
-          <span class="badge is-plain" data-i18n="badgeMin">최저 세전 ¥5,000</span>
-        </div>
-        <p class="hero-note" id="heroNote">세전 합계 ¥36,531 · 일반 10% + 식료품 8%</p>
-      </section>
-      <div class="tear" aria-hidden="true"></div>
-    </div>
-    <p class="oneliner" id="oneLiner" aria-live="polite">3월 31일까지 기준: 4월 1일 이후엔 같은 식료품 금액의 환급액이 ¥740 → ¥99로 줄어요(−87%).</p>
-
     <section class="card" aria-labelledby="h-amount">
       <div class="card-h">
         <h2 id="h-amount" data-i18n="c1Title">영수증 금액</h2>
@@ -700,6 +701,39 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       </div>
       <p class="hint" data-i18n="hint">기본 환율 825.58원 = 2026-12-16 한국수출입은행 매매기준율(100엔). 직접 고쳐도 돼요. 수수료율은 환급액 기준 단순 계산이며, 매장에 따라 세전 가격·세액·건당 정액 기준으로 다를 수 있어요.</p>
     </section>
+    <div class="hero-wrap">
+      <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
+        <p class="hero-cap"><b data-i18n="whenCap">여행 시기</b> <span data-i18n="whenCapSub">구매일 기준</span></p>
+        <div class="seg" role="group" aria-label="여행 시기 선택" data-i18n-aria="ariaWhenGroup">
+          <button type="button" id="segEarly" class="seg-btn is-on" data-when="early" aria-pressed="true">
+            <span class="seg-date">~ 2027.03.31</span>
+            <span class="seg-rate"><i class="dot dot-navy"></i><span data-i18n="foodWord">식료품</span> <b>8%</b></span>
+          </button>
+          <button type="button" id="segLate" class="seg-btn" data-when="late" aria-pressed="false">
+            <span class="seg-date">2027.04.01 ~</span>
+            <span class="seg-rate"><i class="dot dot-red"></i><span data-i18n="foodWord">식료품</span> <b>1%</b></span>
+          </button>
+        </div>
+
+        <p class="hero-lab" data-i18n="heroLab">돌려받는 세금 · 예상 환급액</p>
+        <div class="hero-row">
+          <div class="hero-money">
+            <div class="hero-yen" id="heroYen">¥3,467</div>
+            <div class="hero-won" id="heroWon">≈ ₩28,623</div>
+          </div>
+          <div class="stamp" id="stamp" aria-hidden="true"><span id="stampTxt">免税</span></div>
+        </div>
+        <p class="hero-when" id="heroWhen">2027.03.31까지 구매 · 식료품 8% 기준</p>
+        <div class="badges">
+          <span class="badge is-ok" id="heroBadge"><span id="heroBadgeTxt">면세 가능</span></span>
+          <span class="badge is-plain" data-i18n="badgeMin">최저 세전 ¥5,000</span>
+        </div>
+        <p class="hero-note" id="heroNote">세전 합계 ¥36,531 · 일반 10% + 식료품 8%</p>
+      </section>
+      <div class="tear" aria-hidden="true"></div>
+    </div>
+    <p class="oneliner" id="oneLiner" aria-live="polite">3월 31일까지 기준: 4월 1일 이후엔 같은 식료품 금액의 환급액이 ¥740 → ¥99로 줄어요(−87%).</p>
+
     <div id="cartSlotJp"></div>
 
     <section class="card" aria-labelledby="h-cmp">
@@ -796,6 +830,18 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
   <!-- ===================== GENERIC COUNTRY PANEL ===================== -->
   <div id="gPanel">
     <div id="gCalcWrap">
+      <section class="card" aria-labelledby="h-gamt">
+        <div class="card-h"><h2 id="h-gamt" data-i18n="gAmtTitle">영수증 금액</h2></div>
+        <p class="card-sub" data-i18n="gAmtSub">영수증에 적힌 세금 포함 금액 그대로 (1회 거래 기준)</p>
+        <div class="field">
+          <label class="f-lab" for="inAmt">
+            <span class="f-name"><i class="dot dot-red"></i><span data-i18n="gAmtName">구매 금액</span></span>
+            <span class="f-sub" id="gAmtSub2">세금 포함 · KRW</span>
+          </label>
+          <div class="f-in"><span class="cur" id="gCur">₩</span><input id="inAmt" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="11" aria-label="구매 금액 (세금 포함)" data-i18n-aria="ariaGAmt"></div>
+        </div>
+        <p class="f-echo" id="gEcho">세전 ₩0 · 세액 ₩0 (10%)</p>
+      </section>
       <div class="hero-wrap">
         <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
           <p class="hero-cap"><b id="gName">🇰🇷 대한민국</b> <span id="gMeta">세율 10% · 최저 ₩15,000</span></p>
@@ -819,18 +865,6 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       </div>
       <p class="oneliner" id="gOneLiner" aria-live="polite"></p>
 
-      <section class="card" aria-labelledby="h-gamt">
-        <div class="card-h"><h2 id="h-gamt" data-i18n="gAmtTitle">영수증 금액</h2></div>
-        <p class="card-sub" data-i18n="gAmtSub">영수증에 적힌 세금 포함 금액 그대로 (1회 거래 기준)</p>
-        <div class="field">
-          <label class="f-lab" for="inAmt">
-            <span class="f-name"><i class="dot dot-red"></i><span data-i18n="gAmtName">구매 금액</span></span>
-            <span class="f-sub" id="gAmtSub2">세금 포함 · KRW</span>
-          </label>
-          <div class="f-in"><span class="cur" id="gCur">₩</span><input id="inAmt" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="11" aria-label="구매 금액 (세금 포함)" data-i18n-aria="ariaGAmt"></div>
-        </div>
-        <p class="f-echo" id="gEcho">세전 ₩0 · 세액 ₩0 (10%)</p>
-      </section>
       <div id="cartSlotG"></div>
 
       <section class="card" aria-labelledby="h-gdet">
@@ -861,8 +895,8 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       <div class="card-h"><h2 id="h-gsrc" data-i18n="gSrcTitle">공식 출처</h2></div>
       <div id="gSrcWrap">
         <ul class="src" data-src-for="kr" hidden>
-          <li><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031600355" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Korea Law Information Center — 외국인관광객 부가가치세 특례규정</a></li>
-          <li><a href="https://web.gtfetrs.com/zksi?lang=ko" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Global Tax Free — 환급 안내·환급액표</a></li>
+          <li><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031600355" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="srcKr1">Korea Law Information Center — 외국인관광객 부가가치세 특례규정</a></li>
+          <li><a href="https://web.gtfetrs.com/zksi?lang=ko" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="srcKr2">Global Tax Free — 환급 안내·환급액표</a></li>
         </ul>
         <ul class="src" data-src-for="fr" hidden>
           <li><a href="https://www.douane.gouv.fr/en/fiche/tax-exemption-france-tourists-pablo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Douane.gouv.fr — Tax exemption in France for tourists (PABLO)</a></li>
@@ -921,6 +955,11 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       <p class="cart-note" id="cartNote"></p>
     </div>
   </section>
+
+    <div class="ai-wrap">
+    <button type="button" class="ai-btn" id="btnCopyAi" data-i18n="aiCopy">🤖 AI에게 질문 문장 1탭 복사</button>
+    <span class="ai-msg" id="copyMsg" role="status" aria-live="polite"></span>
+  </div>
 
   <!-- ===================== 내 설정 백업 · 복원 ===================== -->
   <section class="card bk-card" id="backupCard" aria-labelledby="h-backup">
@@ -1188,6 +1227,10 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       resumeLabel: "어제 하던 거 이어서",
       resumeN: "지난번 {c} 계산 이어서 보기 →",
       todayTask: "오늘 할 일 딱 1개: {task}",
+      sealBadge: "⚠️ 소모품은 출국까지 밀봉 유지 · 일반 물품도 모두 반출",
+      jpQuickBtn: "🇯🇵 일본 1% 비교 바로가기",
+      srcKr1: "Korea Law Information Center — 외국인관광객 부가가치세 특례규정",
+      srcKr2: "Global Tax Free — 환급 안내·환급액표",
       taskAmt: "{c} 영수증 금액을 넣어 예상 환급액 확인하기",
       taskMin: "{c} 최소 구매 금액 {min} 기준 확인하기",
       taskMinNone: "{c} 영수증 금액을 넣어 환급액 확인하기",
@@ -1349,6 +1392,10 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       resumeLabel: "Continue where you left off",
       resumeN: "Open your last {c} calculation →",
       todayTask: "Today's one thing: {task}",
+      sealBadge: "⚠️ Keep consumables sealed until departure · take all goods out",
+      jpQuickBtn: "🇯🇵 Jump to Japan 1% comparison",
+      srcKr1: "Korea Law Information Center — Special provisions on VAT for foreign tourists",
+      srcKr2: "Global Tax Free — Refund guide & refund rate table",
       taskAmt: "Enter a {c} receipt amount to see your estimated refund",
       taskMin: "Check the {c} minimum purchase of {min}",
       taskMinNone: "Enter a {c} receipt amount to see your refund",
@@ -1510,6 +1557,10 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       resumeLabel: "前回の続きから",
       resumeN: "前回の{c}計算を続けて見る →",
       todayTask: "今日やることは1つだけ：{task}",
+      sealBadge: "⚠️ 消耗品は出国まで密閉を維持・一般物品もすべて持ち出し",
+      jpQuickBtn: "🇯🇵 日本1%比較へすぐ移動",
+      srcKr1: "Korea Law Information Center — 外国人観光客の付加価値税特例規定",
+      srcKr2: "Global Tax Free — 還付案内・還付額表",
       taskAmt: "{c}のレシート金額を入れて還付額の目安を確認する",
       taskMin: "{c}の最低購入金額 {min} の基準を確認する",
       taskMinNone: "{c}のレシート金額を入れて還付額を確認する",
@@ -1671,6 +1722,10 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       resumeLabel: "继续上次查看",
       resumeN: "继续上次的{c}计算 →",
       todayTask: "今天只做一件事：{task}",
+      sealBadge: "⚠️ 消耗品需保持密封至出境 · 一般物品也须全部携带出境",
+      jpQuickBtn: "🇯🇵 一键查看日本 1% 对比",
+      srcKr1: "Korea Law Information Center — 外国游客增值税特例规定",
+      srcKr2: "Global Tax Free — 退税指南·退税额表",
       taskAmt: "输入{c}小票金额，查看预计退税额",
       taskMin: "查看{c}最低购买金额 {min} 的标准",
       taskMinNone: "输入{c}小票金额查看退税额",
@@ -2665,7 +2720,7 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       'btnLiveRate', 'rateLiveMsg', 'cartCard', 'cartSlotJp', 'cartSlotG', 'cartCount', 'btnAddReceipt',
       'btnClearCart', 'cartMsg', 'cartList', 'cartEmpty', 'cartSum', 'csPaid', 'csMin', 'csRefund',
       'csOut', 'csWon', 'cartNote', 'backupCard', 'btnBkFile', 'btnBkCode', 'bkInput', 'btnBkRestore',
-      'bkFile', 'bkMsg'
+      'bkFile', 'bkMsg', 'btnJpQuick', 'sealBadge', 'todayTask'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
   }
 
@@ -2816,6 +2871,8 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
   function renderCountryBar() {
     var favN = state.favs.length;
     if (els.favCount) els.favCount.textContent = String(favN);
+    if (els.btnResetFav) els.btnResetFav.hidden = (favN === 0);
+    if (els.btnJpQuick) els.btnJpQuick.hidden = (state.country === 'jp');
     /* 2026-12-16 country-order: 즐겨찾기 고정 유지 · 일반 목록은 🇰🇷 한국 1번 + 현재 UI 언어 가나다/알파벳순 */
     var items = $$('.cty-item');
     var locTag = state.lang === 'zh' ? 'zh-CN' : state.lang;
@@ -3234,6 +3291,19 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
     var bcl = document.getElementById('btnCopyLine'); if (bcl) bcl.addEventListener('click', copyOneLineResult);
     var sok = document.getElementById('sealOk'); if (sok) sok.addEventListener('click', closeSealWarn);
     var swm = document.getElementById('sealWarn'); if (swm) swm.addEventListener('click', function (e) { if (e && e.target === swm) closeSealWarn(); });
+    if (els.btnJpQuick) els.btnJpQuick.addEventListener('click', function () { setCountry('jp'); });
+    if (els.todayTask) els.todayTask.addEventListener('click', function () {
+      var cc = countryById(state.country) || COUNTRIES[0];
+      var target = null;
+      if (cc.kind === 'jp') target = els.inGen;
+      else if (cc.kind === 'notice') { setCountry('jp'); target = els.inGen; }
+      else target = els.inAmt;
+      if (target) {
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e0) {}
+        try { target.focus(); } catch (e1) {}
+        try { if (target.select) target.select(); } catch (e2) {}
+      }
+    });
   }
 
 
@@ -3361,9 +3431,11 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
     if (sealTimer) { clearInterval(sealTimer); sealTimer = null; }
     var m = document.getElementById('sealWarn');
     if (m) m.hidden = true;
+    try { storeSet('tf27.sealAck', '1'); } catch (e) {}
   }
   function showSealWarn() {
     try {
+      if (storeGet('tf27.sealAck') === '1') return; /* 한 번 확인한 뒤에는 상단 인라인 배지로만 유지 */
       var m = document.getElementById('sealWarn');
       if (!m || !m.hidden) return;
       m.hidden = false;
@@ -3707,7 +3779,7 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
    외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
 (function () {
   'use strict';
-  var CFG = {"id": "taxfree", "theme": "#2a50c4"};
+  var CFG = {"id": "taxfree", "theme": "#0284C7", "chip": {"bg": "#0C4A6E", "fg": "#F0F9FF", "goBg": "#38BDF8", "goFg": "#082F49"}, "chipMount": ""};
   if (!CFG) return;
   var STR = {
     ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
@@ -3752,7 +3824,8 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
   var deferred = null;
   var chipEl = null;
 
-  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
 
   function copyLink(btn) {
     var url = '';
@@ -3776,11 +3849,12 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       if (!st) {
         st = document.createElement('style');
         st.setAttribute('id', 'pwaChipStyle');
-        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
           '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
           '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
-          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
-          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
         (document.head || document.documentElement || document.body).appendChild(st);
       }
       chipEl = document.createElement('div');
@@ -3807,7 +3881,11 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
       x.addEventListener('click', closeChip);
       chipEl.appendChild(x);
-      document.body.appendChild(chipEl);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
     });
   }
 
@@ -3815,7 +3893,7 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
     safe(registerSW);
     if (!document || !document.body) return;
     if (isStandalone()) return;
-    if (store('pwa.chip.dismiss') === '1') return;
+    if (store(dismissKey()) === '1') return;
     var u = ua();
     var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
     if (inapp) { mountChip('inapp'); return; }
@@ -3826,7 +3904,7 @@ html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#
       window.addEventListener('beforeinstallprompt', function (ev) {
         try { ev.preventDefault(); } catch (e) {}
         deferred = ev;
-        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
         mountChip('install', function () {
           safe(function () {
             if (!deferred) return;
