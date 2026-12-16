@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE8D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
+<title>세계 면세 계산기</title>
+<style>
+:root{
+  --font:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --disp:'Do Hyeon','Pretendard',system-ui,sans-serif;
+  --num:'Barlow Condensed','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:'JetBrains Mono','Barlow Condensed',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#EFE8D8; --bg2:#E5DCC6;
+  --paper:#FFFDF7; --paper2:#FAF5E8;
+  --ink:#1D1A15; --ink2:#57503F; --muted:#786E5A;
+  --line:#E2D8C1; --line2:#CFC2A6;
+  --red:#C22E27; --red-soft:rgba(194,46,39,.09);
+  --navy:#23456B; --navy-soft:rgba(35,69,107,.09);
+  --ok:#0C7A4C; --ok-soft:rgba(12,122,76,.10);
+  --warn:#945600; --warn-soft:rgba(148,86,0,.10);
+  --shadow:0 18px 34px -28px rgba(52,38,12,.55);
+  --r:20px;
+}
+html[data-theme="dark"]{
+  --bg:#15120F; --bg2:#1B1713;
+  --paper:#201C17; --paper2:#28231D;
+  --ink:#F4EDDF; --ink2:#C6BCA8; --muted:#9A9180;
+  --line:#373027; --line2:#4A4135;
+  --red:#FF7166; --red-soft:rgba(255,113,102,.13);
+  --navy:#A3C0E8; --navy-soft:rgba(163,192,232,.12);
+  --ok:#63DDA0; --ok-soft:rgba(99,221,160,.12);
+  --warn:#F0B455; --warn-soft:rgba(240,180,85,.13);
+  --shadow:0 18px 34px -26px rgba(0,0,0,.8);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+main{max-width:600px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));}
+h1,h2{margin:0;font-family:var(--disp);font-weight:400;letter-spacing:-.005em}
+p{margin:0}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font-family:inherit}
+a{color:var(--navy)}
+[hidden]{display:none!important}
+
+/* ---------- header ---------- */
+.hd{display:flex;flex-direction:column;gap:5px;padding:6px 2px 2px}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.01em;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--paper);color:var(--ink2);white-space:nowrap;
+}
+.pill-red{color:var(--red);border-color:rgba(194,46,39,.32);background:var(--red-soft);font-weight:600}
+.hd h1{font-size:32px;line-height:1.14;margin-top:3px}
+.h1-red{color:var(--red)}
+.h1-sub{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;vertical-align:6px;margin-left:3px}
+.sub{font-size:13px;color:var(--ink2);line-height:1.5}
+.sub b{font-weight:700;color:var(--ink)}
+
+/* ---------- language switch ---------- */
+.lang{display:inline-flex;align-self:flex-start;gap:2px;background:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:3px;margin-top:6px;box-shadow:var(--shadow)}
+.lang-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink2);
+  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.3;white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.lang-btn:active{transform:scale(.97)}
+.lang-btn.is-on{background:var(--ink);color:var(--paper)}
+
+/* ---------- country selector ---------- */
+.cty-card{margin-top:13px}
+.cty-actions{display:flex;gap:8px;flex-wrap:wrap}
+.filter{display:flex;gap:6px;margin:8px 0 0;min-width:0}
+.filter-btn{
+  appearance:none;-webkit-appearance:none;border:1px solid var(--line2);background:var(--paper2);color:var(--ink2);
+  font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;line-height:1.3;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.filter-btn.is-on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter-btn:active{transform:scale(.97)}
+.cty-list{
+  display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;
+}
+.cty-list::-webkit-scrollbar{display:none}
+.cty-item{flex:0 0 auto;display:flex;align-items:center;border:1px solid var(--line2);background:var(--paper2);border-radius:999px;overflow:hidden;transition:border-color .15s,background .15s}
+.cty-item.is-on{border-color:var(--ink);background:var(--ink)}
+.cty-item.is-hide{display:none}
+.cty-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink2);
+  font-size:12px;font-weight:700;padding:7px 4px 7px 11px;white-space:nowrap;line-height:1.25;
+}
+.cty-item.is-on .cty-btn{color:var(--paper)}
+.star-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);
+  font-size:13px;line-height:1;padding:6px 9px 7px 5px;border-left:1px solid var(--line);
+}
+.star-btn.is-fav{color:var(--warn)}
+.cty-item.is-on .star-btn{color:var(--paper);border-left-color:rgba(255,255,255,.25)}
+.cty-item.is-on .star-btn.is-fav{color:#FFD166}
+.fav-empty{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.5}
+
+/* ---------- AI action bar ---------- */
+.ai-wrap{margin-top:10px}
+.ai-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);
+  background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.3;
+  text-decoration:none;box-shadow:var(--shadow);text-align:center;
+  transition:transform .1s,border-color .15s;
+}
+.ai-btn:active{transform:scale(.99);border-color:var(--red)}
+.ai-btn.is-ok{border-color:var(--ok);color:var(--ok)}
+.ai-msg{display:block;text-align:center;font-size:11.5px;color:var(--ok);margin-top:6px;font-weight:600;line-height:1.35}
+.ai-msg:empty{display:none}
+
+/* ---------- hero receipt ---------- */
+.hero-wrap{margin-top:13px;filter:drop-shadow(0 16px 18px rgba(52,38,12,.16))}
+.hero{
+  position:relative;background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);
+  border:1px solid var(--line);border-bottom:0;
+  border-radius:var(--r) var(--r) 0 0;padding:15px 17px 17px;
+}
+.tear{
+  height:11px;background:var(--paper2);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
+}
+.hero-cap{
+  display:flex;align-items:baseline;gap:6px;margin:0 0 7px;
+  font-size:12px;font-weight:700;color:var(--ink2);flex-wrap:wrap;
+}
+.hero-cap span{font-weight:500;font-size:10.5px;color:var(--muted)}
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 14px;
+}
+.seg-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink2);
+  border-radius:10px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  line-height:1.2;min-width:0;transition:background .15s,color .15s,transform .1s;
+}
+.seg-btn:active{transform:scale(.98)}
+.seg-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;opacity:.9}
+.seg-rate{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.seg-rate b{font-family:var(--num);font-size:20px;font-weight:700;letter-spacing:.01em;line-height:1}
+.seg-btn.is-on{background:var(--ink);color:var(--paper);box-shadow:0 5px 12px -7px rgba(0,0,0,.6)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.dot-navy{background:var(--navy)}
+.dot-red{background:var(--red)}
+.hero-lab{
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--muted);margin:0 0 3px;
+}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero-money{min-width:0}
+.hero-yen{
+  font-family:var(--num);font-weight:700;font-size:clamp(46px,14vw,64px);line-height:.96;
+  letter-spacing:-.005em;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.hero-won{font-family:var(--num);font-size:22px;font-weight:600;color:var(--ink2);margin-top:3px;white-space:nowrap}
+.stamp{
+  flex:0 0 auto;width:74px;height:74px;border-radius:50%;
+  border:3px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;
+  transform:rotate(-9deg);position:relative;opacity:.92;user-select:none;margin-bottom:4px;
+}
+.stamp::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid var(--red);opacity:.55}
+.stamp span{font-family:var(--disp);font-size:25px;letter-spacing:.05em;line-height:1;padding-left:.05em}
+.stamp.is-wide span{font-family:var(--font);font-size:12px;font-weight:800;letter-spacing:-.01em;padding-left:0;line-height:1.05;text-align:center;white-space:pre-line}
+.stamp.is-off{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.stamp.is-off::before{border-style:dashed;border-color:var(--muted)}
+.stamp.is-off span{font-family:var(--font);font-size:13px;font-weight:700;letter-spacing:-.03em;padding-left:0}
+.stamp.is-off.is-wide span{font-size:10.5px}
+.stamp.is-pop{animation:stampIn .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampIn{
+  0%{transform:rotate(-9deg) scale(1.45);opacity:0}
+  60%{transform:rotate(-9deg) scale(.95);opacity:1}
+  100%{transform:rotate(-9deg) scale(1);opacity:.92}
+}
+.hero-when{font-size:12px;color:var(--ink2);margin:7px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{
+  display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+}
+.badge.is-ok{background:var(--ok-soft);color:var(--ok);border-color:rgba(12,122,76,.26)}
+.badge.is-off{background:var(--warn-soft);color:var(--warn);border-color:rgba(148,86,0,.3);white-space:normal}
+.badge.is-plain{background:var(--paper2);color:var(--ink2);border-color:var(--line);font-weight:600}
+.hero-note{font-size:12px;color:var(--ink2);margin-top:7px;line-height:1.45}
+.hero-note.g-warn{color:var(--warn);font-weight:600}
+.oneliner{
+  margin:11px 2px 0;padding:10px 12px;border-left:3px solid var(--red);
+  background:var(--paper);border-radius:0 12px 12px 0;font-size:13.5px;font-weight:600;line-height:1.5;
+  box-shadow:var(--shadow);
+}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 16px 15px;margin-top:13px;box-shadow:var(--shadow);
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-h h2{font-size:19px;line-height:1.25}
+.card-sub{margin:3px 0 11px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.card-sub b{color:var(--ink2);font-weight:700}
+.linkbtn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:4px 2px;
+  font-size:11.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;
+}
+
+/* ---------- fields ---------- */
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0 2px}
+.field + .field{border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+.f-lab{min-width:0;display:flex;flex-direction:column;gap:1px}
+.f-name{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;line-height:1.3}
+.f-sub{font-size:11px;color:var(--muted);line-height:1.35}
+.f-in{
+  display:flex;align-items:center;gap:4px;flex:0 0 auto;
+  background:var(--paper2);border:1.5px solid var(--line2);border-radius:12px;
+  padding:5px 10px 5px 9px;transition:border-color .15s,box-shadow .15s;
+}
+.f-in:focus-within{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.f-in .cur{font-family:var(--num);font-size:20px;font-weight:700;color:var(--ink2);line-height:1}
+.f-in input{
+  width:106px;border:0;background:transparent;outline:0;padding:0;
+  font-family:var(--num);font-size:27px;font-weight:700;letter-spacing:.01em;
+  text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15;
+}
+.f-echo{
+  font-family:var(--mono);font-size:10px;color:var(--muted);text-align:right;
+  margin:4px 0 0;line-height:1.5;word-break:keep-all;
+}
+.chips{
+  display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 3px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line2);background:var(--paper2);color:var(--ink2);
+  font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;white-space:nowrap;
+  transition:transform .1s,border-color .15s;
+}
+.chip:active{transform:scale(.97);border-color:var(--red)}
+.opts{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+.opt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.opt-lab{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.opt-lab em{font-style:normal;font-weight:500;font-size:10.5px;color:var(--muted)}
+.opt-in{
+  display:flex;align-items:center;gap:4px;background:var(--paper2);
+  border:1px solid var(--line2);border-radius:10px;padding:4px 8px;transition:border-color .15s,box-shadow .15s;
+}
+.opt-in:focus-within{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.opt-in input{
+  width:100%;min-width:0;border:0;background:transparent;outline:0;padding:3px 0;
+  font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.opt-in .unit{font-family:var(--mono);font-size:11.5px;color:var(--muted);flex:0 0 auto}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+
+/* ---------- compare ---------- */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cmp-col{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;min-width:0}
+.cmp-col.is-late{border-color:rgba(194,46,39,.28);background:var(--red-soft)}
+.cmp-date{font-family:var(--mono);font-size:10px;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
+.cmp-rate{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;line-height:1.3;margin-top:1px}
+.cmp-yen{
+  font-family:var(--num);font-size:31px;font-weight:700;line-height:1.02;margin-top:6px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.cmp-won{font-family:var(--num);font-size:17px;font-weight:600;color:var(--ink2);white-space:nowrap;line-height:1.2}
+.cmp-note{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4;min-height:2.8em}
+.delta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:9px;background:var(--red-soft);border:1px solid rgba(194,46,39,.22);
+  border-radius:14px;padding:10px 12px;
+}
+.delta-lab{display:block;font-size:10.5px;font-weight:600;color:var(--ink2);line-height:1.35}
+.delta-num{font-family:var(--num);font-size:23px;font-weight:700;letter-spacing:.01em;white-space:nowrap;line-height:1.15}
+.delta-pct{
+  font-family:var(--num);font-size:31px;font-weight:700;color:var(--red);white-space:nowrap;line-height:1;flex:0 0 auto;
+}
+.delta-pct.is-word{font-family:var(--font);font-size:14px;letter-spacing:-.02em}
+.bars{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-lab{flex:0 0 auto;width:24px;font-family:var(--mono);font-size:10.5px;color:var(--ink2)}
+.bar-track{
+  flex:1;height:9px;border-radius:99px;background:var(--paper2);
+  border:1px solid var(--line);overflow:hidden;min-width:0;
+}
+.bar-fill{
+  display:block;height:100%;border-radius:99px;width:0;
+  transition:width .32s cubic-bezier(.2,.8,.2,1);
+}
+.f-navy{background:var(--navy)}
+.f-red{background:var(--red)}
+.mini{font-size:11px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+
+/* ---------- detail table ---------- */
+.tbl{margin-top:8px;border-top:1px solid var(--line)}
+.tr{
+  display:grid;grid-template-columns:1fr 82px 82px;align-items:center;gap:4px;
+  padding:7px 0;border-bottom:1px dashed var(--line);
+}
+.tr .c1{display:flex;flex-direction:column;min-width:0}
+.tr .c1 b{font-size:12.5px;font-weight:600;line-height:1.35}
+.tr .c1 em{font-style:normal;font-size:10px;color:var(--muted);line-height:1.35}
+.tr .v{
+  text-align:right;font-family:var(--num);font-size:17px;font-weight:600;line-height:1.25;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.tr.th{padding:6px 0;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tr.th .v{font-family:var(--mono);font-size:10px;font-weight:500}
+.tr.tot{background:var(--paper2);margin:2px -8px 0;padding:8px;border-radius:10px;border-bottom:0}
+.tr.tot .v{font-size:21px;font-weight:700}
+.tr .v.ok{color:var(--ok)}
+.tr .v.off{color:var(--warn)}
+.tr.gtr{grid-template-columns:1fr auto}
+.tr.gtr .v{font-size:13.5px;white-space:normal;max-width:200px;line-height:1.4;font-family:var(--font);font-weight:600}
+.tr.gtr .v.num{font-family:var(--num);font-size:17px;font-weight:600}
+
+/* ---------- notes ---------- */
+.nlist{list-style:none;counter-reset:note;padding:0;margin:6px 0 0}
+.nlist li{
+  counter-increment:note;position:relative;padding:10px 0 10px 26px;
+  border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--ink2);
+}
+.nlist li:first-child{border-top:0;padding-top:5px}
+.nlist li::before{
+  content:counter(note);position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:50%;
+  background:var(--red);color:var(--paper);font-family:var(--num);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.nlist li:first-child::before{top:7px}
+.nlist b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;margin-bottom:1px}
+.nlist small{font-size:10.5px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:16px;padding:0 2px}
+.disc{
+  background:var(--paper2);border:1px solid var(--line);border-radius:14px;
+  padding:11px 13px;font-size:11px;line-height:1.62;color:var(--ink2);
+}
+.disc b{display:inline-block;font-size:11.5px;color:var(--ink);margin-bottom:2px}
+.src{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.45}
+.src a{text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.src span{color:var(--muted);font-family:var(--mono);font-size:9.5px;margin-left:4px;white-space:nowrap}
+.copy{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:center;margin:13px 0 0;line-height:1.6}
+.feedback{margin:14px 0 0;text-align:center}
+.btn-feedback{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font-size:13px;font-weight:800;text-align:center;text-decoration:none;box-shadow:var(--shadow);line-height:1.35}
+.btn-feedback:active{transform:scale(.985)}
+.feedback-note{margin:6px 0 0;font-size:11px;color:var(--muted)}
+.uk-card h2{font-size:20px;line-height:1.3;margin-bottom:8px}
+.uk-body{font-size:12.5px;line-height:1.65;color:var(--ink2)}
+
+@media (min-width:560px){
+  .hd h1{font-size:36px}
+  .card{padding:18px 20px 17px}
+  .chips{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .cty-list{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .tr{grid-template-columns:1fr 104px 104px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hd">
+    <div class="hd-top">
+      <span class="pill" data-i18n="pillTop">🌍 세계 면세 · 사후환급</span>
+      <span class="pill pill-red" data-i18n="pillDate">확인일 2026-12-16</span>
+    </div>
+    <div class="lang" role="group" aria-label="언어 선택" data-i18n-aria="ariaLang">
+      <button type="button" id="langKo" class="lang-btn is-on" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" id="langEn" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" id="langJa" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" id="langZh" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <h1><span data-i18n="h1pre">세계 </span><span class="h1-red" data-i18n="h1red">면세 환급</span><span data-i18n="h1post"> 계산기</span><span class="h1-sub">2026.12</span></h1>
+    <p class="sub"><span data-i18n="sub1">국가를 고르고 영수증 금액만 넣으면 </span><b data-i18n="sub2">각국 면세 환급액</b><span data-i18n="sub3">을 바로 계산해 드려요. (규칙 확인일 2026-12-16)</span></p>
+  </header>
+
+  <section class="card cty-card" aria-labelledby="h-cty">
+    <div class="card-h">
+      <h2 id="h-cty" data-i18n="ctyTitle">국가 선택</h2>
+      <div class="cty-actions">
+        <button type="button" class="linkbtn" id="btnResetFav" data-i18n="btnResetFav">즐겨찾기 초기화</button>
+        <button type="button" class="linkbtn" id="btnResetAll" data-i18n="btnResetAll">계산기 초기화</button>
+      </div>
+    </div>
+    <div class="filter" role="tablist" aria-label="국가 필터" data-i18n-aria="ariaFilter">
+      <button type="button" id="filterAll" class="filter-btn is-on" role="tab" aria-selected="true" data-i18n="filterAll">전체 국가</button>
+      <button type="button" id="filterFav" class="filter-btn" role="tab" aria-selected="false"><span data-i18n="filterFav">⭐ 내 즐겨찾기 국가</span> <span id="favCount">0</span></button>
+    </div>
+    <div class="cty-list" id="ctyList" role="group" aria-label="국가 목록" data-i18n-aria="ariaCtyList">
+      <div class="cty-item" data-cc="jp">
+        <button type="button" class="cty-btn is-on" data-cc="jp" aria-pressed="true">🇯🇵 <span class="cty-nm">일본</span></button>
+        <button type="button" class="star-btn" data-fav="jp" aria-pressed="false" aria-label="즐겨찾기 추가: 일본">☆</button>
+      </div>
+      <div class="cty-item" data-cc="kr">
+        <button type="button" class="cty-btn" data-cc="kr" aria-pressed="false">🇰🇷 <span class="cty-nm">대한민국</span></button>
+        <button type="button" class="star-btn" data-fav="kr" aria-pressed="false" aria-label="즐겨찾기 추가: 대한민국">☆</button>
+      </div>
+      <div class="cty-item" data-cc="fr">
+        <button type="button" class="cty-btn" data-cc="fr" aria-pressed="false">🇫🇷 <span class="cty-nm">프랑스</span></button>
+        <button type="button" class="star-btn" data-fav="fr" aria-pressed="false" aria-label="즐겨찾기 추가: 프랑스">☆</button>
+      </div>
+      <div class="cty-item" data-cc="de">
+        <button type="button" class="cty-btn" data-cc="de" aria-pressed="false">🇩🇪 <span class="cty-nm">독일</span></button>
+        <button type="button" class="star-btn" data-fav="de" aria-pressed="false" aria-label="즐겨찾기 추가: 독일">☆</button>
+      </div>
+      <div class="cty-item" data-cc="it">
+        <button type="button" class="cty-btn" data-cc="it" aria-pressed="false">🇮🇹 <span class="cty-nm">이탈리아</span></button>
+        <button type="button" class="star-btn" data-fav="it" aria-pressed="false" aria-label="즐겨찾기 추가: 이탈리아">☆</button>
+      </div>
+      <div class="cty-item" data-cc="es">
+        <button type="button" class="cty-btn" data-cc="es" aria-pressed="false">🇪🇸 <span class="cty-nm">스페인</span></button>
+        <button type="button" class="star-btn" data-fav="es" aria-pressed="false" aria-label="즐겨찾기 추가: 스페인">☆</button>
+      </div>
+      <div class="cty-item" data-cc="th">
+        <button type="button" class="cty-btn" data-cc="th" aria-pressed="false">🇹🇭 <span class="cty-nm">태국</span></button>
+        <button type="button" class="star-btn" data-fav="th" aria-pressed="false" aria-label="즐겨찾기 추가: 태국">☆</button>
+      </div>
+      <div class="cty-item" data-cc="sg">
+        <button type="button" class="cty-btn" data-cc="sg" aria-pressed="false">🇸🇬 <span class="cty-nm">싱가포르</span></button>
+        <button type="button" class="star-btn" data-fav="sg" aria-pressed="false" aria-label="즐겨찾기 추가: 싱가포르">☆</button>
+      </div>
+      <div class="cty-item" data-cc="uk">
+        <button type="button" class="cty-btn" data-cc="uk" aria-pressed="false">🇬🇧 <span class="cty-nm">영국(그레이트브리튼)</span></button>
+        <button type="button" class="star-btn" data-fav="uk" aria-pressed="false" aria-label="즐겨찾기 추가: 영국(그레이트브리튼)">☆</button>
+      </div>
+    </div>
+    <p class="fav-empty" id="favEmpty" hidden data-i18n="favEmpty">아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.</p>
+    <p class="hint" data-i18n="favHint">☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 1탭으로 즐겨찾기를 모두 지울 수 있어요.</p>
+  </section>
+
+    <div class="ai-wrap">
+    <button type="button" class="ai-btn" id="btnCopyAi" data-i18n="aiCopy">🤖 AI에게 질문 문장 1탭 복사</button>
+    <span class="ai-msg" id="copyMsg" role="status" aria-live="polite"></span>
+  </div>
+
+  <!-- ===================== JAPAN PANEL ===================== -->
+  <div id="jpPanel">
+    <div class="hero-wrap">
+      <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
+        <p class="hero-cap"><b data-i18n="whenCap">여행 시기</b> <span data-i18n="whenCapSub">구매일 기준</span></p>
+        <div class="seg" role="group" aria-label="여행 시기 선택" data-i18n-aria="ariaWhenGroup">
+          <button type="button" id="segEarly" class="seg-btn is-on" data-when="early" aria-pressed="true">
+            <span class="seg-date">~ 2027.03.31</span>
+            <span class="seg-rate"><i class="dot dot-navy"></i><span data-i18n="foodWord">식료품</span> <b>8%</b></span>
+          </button>
+          <button type="button" id="segLate" class="seg-btn" data-when="late" aria-pressed="false">
+            <span class="seg-date">2027.04.01 ~</span>
+            <span class="seg-rate"><i class="dot dot-red"></i><span data-i18n="foodWord">식료품</span> <b>1%</b></span>
+          </button>
+        </div>
+
+        <p class="hero-lab" data-i18n="heroLab">돌려받는 세금 · 예상 환급액</p>
+        <div class="hero-row">
+          <div class="hero-money">
+            <div class="hero-yen" id="heroYen">¥3,467</div>
+            <div class="hero-won" id="heroWon">≈ ₩28,623</div>
+          </div>
+          <div class="stamp" id="stamp" aria-hidden="true"><span id="stampTxt">免税</span></div>
+        </div>
+        <p class="hero-when" id="heroWhen">2027.03.31까지 구매 · 식료품 8% 기준</p>
+        <div class="badges">
+          <span class="badge is-ok" id="heroBadge"><span id="heroBadgeTxt">면세 가능</span></span>
+          <span class="badge is-plain" data-i18n="badgeMin">최저 세전 ¥5,000</span>
+        </div>
+        <p class="hero-note" id="heroNote">세전 합계 ¥36,531 · 일반 10% + 식료품 8%</p>
+      </section>
+      <div class="tear" aria-hidden="true"></div>
+    </div>
+    <p class="oneliner" id="oneLiner" aria-live="polite">3월 31일까지 기준: 4월 1일 이후엔 같은 식료품 금액의 환급액이 ¥740 → ¥99로 줄어요(−87%).</p>
+
+    <section class="card" aria-labelledby="h-amount">
+      <div class="card-h">
+        <h2 id="h-amount" data-i18n="c1Title">영수증 금액</h2>
+        <button type="button" class="linkbtn" id="btnReset" data-i18n="btnReset">기본값으로</button>
+      </div>
+      <p class="card-sub"><span data-i18n="c1s1">영수증에 적힌 </span><b data-i18n="c1s2">세금 포함 금액</b><span data-i18n="c1s3"> 그대로 · 같은 매장·같은 날 합산 기준</span></p>
+
+      <div class="field">
+        <label class="f-lab" for="inGen">
+          <span class="f-name"><i class="dot dot-navy"></i><span data-i18n="genName">일반 물품</span></span>
+          <span class="f-sub" data-i18n="genSub">10% · 잡화·의류·화장품·전자제품·주류·외식</span>
+        </label>
+        <div class="f-in"><span class="cur">¥</span><input id="inGen" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="8" aria-label="일반 물품 세금 포함 금액 (엔)" data-i18n-aria="ariaGen"></div>
+      </div>
+      <p class="f-echo" id="genEcho">세전 ¥27,272 · 세액 ¥2,727 (10%)</p>
+
+      <div class="field">
+        <label class="f-lab" for="inFood">
+          <span class="f-name"><i class="dot dot-red"></i><span data-i18n="foodName">식료품</span></span>
+          <span class="f-sub" data-i18n="foodSub">8% → 1% · 과자·음료·도시락·마트 식품 (술·외식 제외)</span>
+        </label>
+        <div class="f-in"><span class="cur">¥</span><input id="inFood" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="8" aria-label="식료품 세금 포함 금액 (엔)" data-i18n-aria="ariaFood"></div>
+      </div>
+      <p class="f-echo" id="foodEcho">세전 ¥9,259 (8%) / ¥9,900 (1%) · 세액 ¥740 / ¥99</p>
+
+      <div class="chips" id="chips" aria-label="빠른 예시" data-i18n-aria="ariaExamples">
+        <button type="button" class="chip" data-gen="0" data-food="10000" data-i18n="chip1">과자·음료만 ¥10,000</button>
+        <button type="button" class="chip" data-gen="30000" data-food="10000" data-i18n="chip2">잡화 ¥30,000 + 식품 ¥10,000</button>
+        <button type="button" class="chip" data-gen="100000" data-food="0" data-i18n="chip3">백화점 ¥100,000</button>
+      </div>
+
+      <div class="opts">
+        <label class="opt" for="inRate">
+          <span class="opt-lab"><span data-i18n="rateName">환율</span> <em data-i18n="rateEm">100엔 =</em></span>
+          <span class="opt-in"><span class="unit">₩</span><input id="inRate" type="text" inputmode="decimal" autocomplete="off" maxlength="8" aria-label="100엔당 원화 환율" data-i18n-aria="ariaRate"></span>
+        </label>
+        <label class="opt" for="inFee">
+          <span class="opt-lab"><span data-i18n="feeName">수수료율</span> <em data-i18n="feeEm">환급액에서</em></span>
+          <span class="opt-in"><input id="inFee" type="text" inputmode="decimal" autocomplete="off" maxlength="4" aria-label="환급액에서 차감할 수수료율(%)" data-i18n-aria="ariaFee"><span class="unit">%</span></span>
+        </label>
+      </div>
+      <p class="hint" data-i18n="hint">기본 환율 825.58원 = 2026-12-16 한국수출입은행 매매기준율(100엔). 직접 고쳐도 돼요. 수수료율은 환급액 기준 단순 계산이며, 매장에 따라 세전 가격·세액·건당 정액 기준으로 다를 수 있어요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-cmp">
+      <div class="card-h">
+        <h2 id="h-cmp" data-i18n="c2Title">4월 1일 전 ↔ 후</h2>
+        <span class="pill" data-i18n="c2Pill">같은 영수증 금액 기준</span>
+      </div>
+      <div class="cmp">
+        <div class="cmp-col">
+          <div class="cmp-date">~ 2027.03.31</div>
+          <div class="cmp-rate"><i class="dot dot-navy"></i><span data-i18n="foodWord">식료품</span> 8%</div>
+          <div class="cmp-yen" id="cmpEYen">¥3,467</div>
+          <div class="cmp-won" id="cmpEWon">₩28,623</div>
+          <div class="cmp-note" id="cmpENote">일반 ¥2,727 + 식품 ¥740</div>
+        </div>
+        <div class="cmp-col is-late">
+          <div class="cmp-date">2027.04.01 ~</div>
+          <div class="cmp-rate"><i class="dot dot-red"></i><span data-i18n="foodWord">식료품</span> 1%</div>
+          <div class="cmp-yen" id="cmpLYen">¥2,826</div>
+          <div class="cmp-won" id="cmpLWon">₩23,331</div>
+          <div class="cmp-note" id="cmpLNote">일반 ¥2,727 + 식품 ¥99</div>
+        </div>
+      </div>
+      <div class="delta">
+        <div>
+          <span class="delta-lab" data-i18n="deltaLab">식료품 환급액 (수수료 차감 후)</span>
+          <span class="delta-num" id="diffFoodTxt">¥740 → ¥99</span>
+        </div>
+        <div class="delta-pct" id="diffFoodPct">−87%</div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span class="bar-lab">8%</span><div class="bar-track"><i class="bar-fill f-navy" id="barE"></i></div></div>
+        <div class="bar-row"><span class="bar-lab">1%</span><div class="bar-track"><i class="bar-fill f-red" id="barL"></i></div></div>
+      </div>
+      <p class="mini" id="diffTotalTxt">총 환급액은 ¥3,467 → ¥2,826 (−¥641, −18%).</p>
+      <p class="mini" data-i18n="miniPolicy">2027.04.01~2029.03.31 2년 한시로 식료품만 1%. 외식·주류는 10% 그대로이고, 2029.04.01부터 식료품은 8%로 돌아갑니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-detail">
+      <div class="card-h">
+        <h2 id="h-detail" data-i18n="c3Title">환급 상세</h2>
+        <span class="pill" id="feePill">수수료 없음</span>
+      </div>
+      <p class="card-sub" data-i18n="c3Sub">세금 포함 금액에서 세액을 역산한 참고값 · 1엔 미만 절사</p>
+      <div class="tbl" role="table" aria-label="환급 상세 비교" data-i18n-aria="ariaDetailTable">
+        <div class="tr th" role="row"><span role="columnheader" data-i18n="thItem">항목</span><span class="v" role="columnheader">~3.31 · 8%</span><span class="v" role="columnheader">4.1~ · 1%</span></div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowGen">일반 물품 세액</b><em id="bGenExcl">10% · 세전 ¥27,272</em></div>
+          <span class="v" id="bGenE">¥2,727</span><span class="v" id="bGenL">¥2,727</span>
+        </div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowFood">식료품 세액</b><em id="bFoodExcl">세전 ¥9,259 (8%) / ¥9,900 (1%)</em></div>
+          <span class="v" id="bFoodE">¥740</span><span class="v" id="bFoodL">¥99</span>
+        </div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowGross">세액 합계 · 환급 상한</b></div>
+          <span class="v" id="bGrossE">¥3,467</span><span class="v" id="bGrossL">¥2,826</span>
+        </div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowFee">수수료</b><em id="bFeeSub">환급액의 0%</em></div>
+          <span class="v" id="bFeeE">¥0</span><span class="v" id="bFeeL">¥0</span>
+        </div>
+        <div class="tr tot">
+          <div class="c1"><b data-i18n="rowNet">실수령액</b></div>
+          <span class="v" id="bNetE">¥3,467</span><span class="v" id="bNetL">¥2,826</span>
+        </div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowExcl">세전 합계</b><em data-i18n="rowExclSub">5,000엔 면세 기준</em></div>
+          <span class="v" id="bExclE">¥36,531</span><span class="v" id="bExclL">¥37,172</span>
+        </div>
+        <div class="tr">
+          <div class="c1"><b data-i18n="rowOk">면세 가능?</b><em data-i18n="rowOkSub">세전 5,000엔 이상</em></div>
+          <span class="v ok" id="bOkE">가능</span><span class="v ok" id="bOkL">가능</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-notes">
+      <div class="card-h">
+        <h2 id="h-notes" data-i18n="c4Title">놓치면 손해인 것들</h2>
+        <span class="pill" data-i18n="c4Pill">2026.11~ 제도 기준</span>
+      </div>
+      <ol class="nlist">
+        <li><b data-i18n="n1t">매장에서 세금을 빼주지 않아요 (2026.11.1~ 사후환급)</b><span data-i18n="n1">세금 포함 금액으로 결제하고, 출국할 때 세관 확인을 받은 뒤에 돌려받아요. 세관 확인은 구매일 다음 날부터 90일째 되는 날까지, 수하물을 맡기기 전 출발 로비의 키오스크에서 여권으로 합니다. 나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 공항은 Visit Japan Web 온라인 수속도 돼요.</span></li>
+        <li><b data-i18n="n2t">같은 매장·같은 날, 세전 5,000엔 이상</b><span data-i18n="n2">2026.11~ 일반 물품·소모품 구분이 없어져 한 영수증 안에서 합산해 판정해요(50만 엔 상한·특수포장 폐지). 다른 매장 금액은 원칙적으로 합산되지 않지만, 환급 카운터에 절차를 맡긴 매장은 같은 날 다른 매장분도 카운터에서 합산할 수 있어요.</span></li>
+        <li><b data-i18n="n3t">영수증 한 장에 담긴 물품은 전부 들고 나가야 해요</b><span data-i18n="n3">한 영수증(한 판매 단위) 안 물품을 하나라도 출국 시 소지하지 않으면 그 영수증 전체가 세관 확인(환급)을 받을 수 없어요. 일본에서 먹어버린 식품·써버린 화장품도 마찬가지예요.</span></li>
+        <li><b data-i18n="n4t">수수료는 나라가 정하지 않아요</b><span data-i18n="n4">매장·환급대행사가 환급액에서 떼어 갈 수 있어요. 돈키호테·빅카메라·야마다 등은 0%, 다카시마야는 세액의 23%, 다이마루는 세전 금액의 최대 2.3%, 공항 현금 환급(Cash Japan)은 환급액의 10% 등 매장마다 달라요.</span> <small data-i18n="n4s">(2026.11~12 공식 안내·보도 기준)</small></li>
+        <li><b data-i18n="n5t">2027.4.1~2029.3.31 식료품만 1%</b><span data-i18n="n5">과자·음료·도시락·마트 식품이 대상이에요. 외식(매장 식사·카페)과 술은 10% 그대로라 일반 물품 칸에 넣어야 해요. 2029.4.1부터 식료품 세율은 8%로 돌아가요.</span></li>
+        <li><b data-i18n="n6t">4월 전에 계약·결제한 정기배송·통신판매는 8%일 수 있어요</b><span data-i18n="n6">2027.1.1 전에 맺은 정기공급계약(대금 선결제분)과 통신판매(신청분)는 경과조치로 4월 1일 이후 인도분에도 8%가 적용될 수 있어요.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- ===================== GENERIC COUNTRY PANEL ===================== -->
+  <div id="gPanel" hidden>
+    <div id="gCalcWrap">
+      <div class="hero-wrap">
+        <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
+          <p class="hero-cap"><b id="gName">🇰🇷 대한민국</b> <span id="gMeta">세율 10% · 최저 ₩15,000</span></p>
+          <p class="hero-lab" data-i18n="gRefundLab">예상 환급액 (수수료 차감 후 추정)</p>
+          <div class="hero-row">
+            <div class="hero-money">
+              <div class="hero-yen" id="gNet">₩0</div>
+              <div class="hero-won" id="gMax">세액 전액 ₩0</div>
+            </div>
+            <div class="stamp" id="gStamp"><span id="gStampTxt">환급</span></div>
+          </div>
+          <p class="hero-when" id="gRange">—</p>
+          <div class="badges">
+            <span class="badge is-ok" id="gBadge"><span id="gBadgeTxt">환급 가능</span></span>
+            <span class="badge is-plain" id="gMinBadge">최저 ₩15,000</span>
+          </div>
+          <p class="hero-note" id="gNote">세전 ₩0 · 세액 ₩0 (10%)</p>
+          <p class="hero-note g-warn" id="gWarn" hidden></p>
+        </section>
+        <div class="tear" aria-hidden="true"></div>
+      </div>
+      <p class="oneliner" id="gOneLiner" aria-live="polite"></p>
+
+      <section class="card" aria-labelledby="h-gamt">
+        <div class="card-h"><h2 id="h-gamt" data-i18n="gAmtTitle">영수증 금액</h2></div>
+        <p class="card-sub" data-i18n="gAmtSub">영수증에 적힌 세금 포함 금액 그대로 (1회 거래 기준)</p>
+        <div class="field">
+          <label class="f-lab" for="inAmt">
+            <span class="f-name"><i class="dot dot-red"></i><span data-i18n="gAmtName">구매 금액</span></span>
+            <span class="f-sub" id="gAmtSub2">세금 포함 · KRW</span>
+          </label>
+          <div class="f-in"><span class="cur" id="gCur">₩</span><input id="inAmt" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="11" aria-label="구매 금액 (세금 포함)" data-i18n-aria="ariaGAmt"></div>
+        </div>
+        <p class="f-echo" id="gEcho">세전 ₩0 · 세액 ₩0 (10%)</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-gdet">
+        <div class="card-h"><h2 id="h-gdet" data-i18n="gDetTitle">환급 상세</h2><span class="pill" data-i18n="gPill">2026.12 기준</span></div>
+        <div class="tbl" role="table" aria-label="환급 상세" data-i18n-aria="ariaGTable">
+          <div class="tr th" role="row"><span role="columnheader" data-i18n="thItem">항목</span><span class="v" role="columnheader" data-i18n="thAmount">금액</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowTax">포함된 세액 (이론상 최대)</b></div><span class="v num" id="gRowTaxV">₩0</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowNet">예상 실수령 (수수료 차감 후)</b></div><span class="v num" id="gRowNetV">₩0</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowRange">예상 범위</b></div><span class="v num" id="gRowRangeV">—</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowMin">최소 구매 금액</b></div><span class="v num" id="gRowMinV">—</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowMethod">환급 방식</b></div><span class="v" id="gRowMethodV">—</span></div>
+          <div class="tr gtr"><div class="c1"><b data-i18n="gRowDeadline">반출 기한</b></div><span class="v" id="gRowDeadlineV">—</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card uk-card" id="gNotice" hidden>
+      <h2 data-i18n="ukTitle">영국 본토는 관광객 VAT 환급이 없어요</h2>
+      <p class="uk-body" id="ukBody"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-gnotes">
+      <div class="card-h"><h2 id="h-gnotes" data-i18n="gNotesTitle">꼭 알아둘 점</h2><span class="pill" data-i18n="gPill">2026.12 기준</span></div>
+      <ol class="nlist" id="gNotes"></ol>
+    </section>
+
+    <section class="card" aria-labelledby="h-gsrc">
+      <div class="card-h"><h2 id="h-gsrc" data-i18n="gSrcTitle">공식 출처</h2></div>
+      <div id="gSrcWrap">
+        <ul class="src" data-src-for="kr" hidden>
+          <li><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031600355" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Korea Law Information Center — 외국인관광객 부가가치세 특례규정</a></li>
+          <li><a href="https://web.gtfetrs.com/zksi?lang=ko" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Global Tax Free — 환급 안내·환급액표</a></li>
+        </ul>
+        <ul class="src" data-src-for="fr" hidden>
+          <li><a href="https://www.douane.gouv.fr/en/fiche/tax-exemption-france-tourists-pablo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Douane.gouv.fr — Tax exemption in France for tourists (PABLO)</a></li>
+          <li><a href="https://www.douane.gouv.fr/demarche/vous-achetez-des-marchandises-en-detaxe" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Douane.gouv.fr — Vous achetez des marchandises en détaxe</a></li>
+          <li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F20558" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Service-Public.fr — Vente en détaxe aux touristes</a></li>
+        </ul>
+        <ul class="src" data-src-for="de" hidden>
+          <li><a href="https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Zoll-und-Steuern/Tax-free-einkaufen/tax-free-einkaufen.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Zoll.de — Tax free einkaufen</a></li>
+          <li><a href="https://verwaltung.bund.de/leistungsverzeichnis/en/leistung/99122021001000" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Bund.de — Purchasing VAT-free in Germany as a traveller</a></li>
+        </ul>
+        <ul class="src" data-src-for="it" hidden>
+          <li><a href="https://www.adm.gov.it/portale/ee/citizen/otello-english-version/the-procedure" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Agenzia Dogane e Monopoli — OTELLO procedure</a></li>
+          <li><a href="https://otelloviaggiatorival.adm.gov.it/howto" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">OTELLO — How it works (VAT refund)</a></li>
+        </ul>
+        <ul class="src" data-src-for="es" hidden>
+          <li><a href="https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">AEAT — Información general: devolución de IVA a viajeros (DIVA)</a></li>
+          <li><a href="https://www.spain.info/en/tax-free/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">spain.info — Shopping in Spain: Tax free information</a></li>
+        </ul>
+        <ul class="src" data-src-for="th" hidden>
+          <li><a href="https://vrtweb.rd.go.th/81.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Revenue Department (Thailand) — VAT Refund for Tourists conditions</a></li>
+          <li><a href="https://vrtmap.rd.go.th/gps/en/Conditions.aspx" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Revenue Department (Thailand) — VAT Refund for Tourists</a></li>
+          <li><a href="https://www.rd.go.th/fileadmin/download/insight_pasi/eng_vat.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Revenue Department (Thailand) — VAT Refund leaflet (PDF)</a></li>
+        </ul>
+        <ul class="src" data-src-for="sg" hidden>
+          <li><a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/tourist-refund-scheme" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IRAS — Tourist Refund Scheme</a></li>
+          <li><a href="https://www.customs.gov.sg/at-customs/departing-singapore/tourist-refund-scheme/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Singapore Customs — Tourist Refund Scheme</a></li>
+        </ul>
+        <ul class="src" data-src-for="uk" hidden>
+          <li><a href="https://www.gov.uk/tax-on-shopping/taxfree-shopping" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GOV.UK — Tax on shopping and services: Tax-free shopping</a></li>
+          <li><a href="https://www.gov.uk/guidance/claim-vat-back-on-tax-free-shopping-in-northern-ireland" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GOV.UK — Claim VAT back on tax-free shopping in Northern Ireland</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <div class="disc">
+      <b data-i18n="discTitle">확인일 2026-12-16 · 참고용 안내</b>
+      <p data-i18n="discBody">이 계산기는 일본 국세청·관광청·세관, 한국 국세청·관세청·한국관광공사, 각국 세무·세관·관광 당국의 공개 자료와 보도를 바탕으로 만든 참고용 도구이며 세무·법률 자문이 아닙니다. 식료품 1% 세율의 면세 환급 적용을 포함한 최종 시행령·세부 기준과 각국 최소 구매액·세율·수수료는 공식 공고에 따라 달라질 수 있어요. 실제 환급액은 매장·환급대행사의 수수료와 절사 방식에 따라 달라지며, 최종 금액과 면세 자격은 매장·세관 안내가 기준입니다.</p>
+    </div>
+    <ul class="src">
+      <li><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src1">일본 관광청 — 리펀드 방식 여행자 안내</a><span data-i18n="srcDate">확인 2026-12-16</span></li>
+      <li><a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/pdf/0026006-152_01.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src2">일본 국세청 — 리펀드 방식 Q&amp;A</a><span data-i18n="srcDate">확인 2026-12-16</span></li>
+      <li><a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src3">일본 세관 — Tax Exemption (Refund) Program</a><span data-i18n="srcDate">확인 2026-12-16</span></li>
+      <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src4">일본 국세청 — 식료품 1% 세율 인하 Q&amp;A</a><span data-i18n="srcDate">확인 2026-12-16</span></li>
+      <li><a href="https://news.web.nhk/newsweb/na/nd-20261214de91368" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src5">NHK — 2026.12.14 소비세 감세 관련법 성립 보도</a><span>2026-12-14</span></li>
+    </ul>
+    <div class="feedback">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScSnCzNcbiCHHbDapXRLFRjnGYPcwB0qB9AQOEoWAdhOH3RIg/viewform" class="btn-feedback" id="btnFeedback" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="feedbackBtn" data-i18n-aria="feedbackAria">💬 오류 제보 · 의견 보내기</a>
+      <p class="feedback-note" data-i18n="feedbackNote">익명 Google 폼 · 로그인·이메일·개인정보 수집 없음</p>
+    </div>
+    <p class="copy" data-i18n="copyLine">© 2026 Tax-Free 2027 · 개인정보 수집 없음 · 입력값은 이 화면의 저장소에만 저장하며 외부로 보내지 않습니다.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var RATE_GEN = 10;
+  var RATE_FOOD_EARLY = 8;
+  var RATE_FOOD_LATE = 1;
+  var THRESHOLD = 5000;          /* Japan: 세전(税抜) 엔 */
+  var DEFAULT_RATE = 825.58;     /* 100엔당 원, 2026-12-16 매매기준율 */
+  var MAX_AMT = 99999999;
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var DEFAULT_LANG = 'ko';
+  var DEFAULT_COUNTRY = 'jp';
+
+  /* ---------- 국가 데이터 (확인일 2026-12-16 기준) ---------- */
+  var COUNTRIES = [
+    { id: 'jp', flag: '🇯🇵', cur: '¥', code: 'JPY', kind: 'jp' },
+    { id: 'kr', flag: '🇰🇷', cur: '₩', code: 'KRW', kind: 'std', rate: 10, min: 15000, netType: 'kr' },
+    { id: 'fr', flag: '🇫🇷', cur: '€', code: 'EUR', kind: 'std', rate: 20, min: 100.01, typ: 0.70, lo: 0.55, hi: 0.80 },
+    { id: 'de', flag: '🇩🇪', cur: '€', code: 'EUR', kind: 'std', rate: 19, min: 50.01, typ: 0.65, lo: 0.50, hi: 0.75 },
+    { id: 'it', flag: '🇮🇹', cur: '€', code: 'EUR', kind: 'std', rate: 22, min: 70.01, typ: 0.70, lo: 0.55, hi: 0.80 },
+    { id: 'es', flag: '🇪🇸', cur: '€', code: 'EUR', kind: 'std', rate: 21, min: 0, typ: 0.70, lo: 0.50, hi: 0.80 },
+    { id: 'th', flag: '🇹🇭', cur: '฿', code: 'THB', kind: 'std', rate: 7, min: 2000, netType: 'th' },
+    { id: 'sg', flag: '🇸🇬', cur: 'S$', code: 'SGD', kind: 'std', rate: 9, min: 100, typ: 0.80, lo: 0.70, hi: 0.90 },
+    { id: 'uk', flag: '🇬🇧', cur: '£', code: 'GBP', kind: 'notice', rate: 20 }
+  ];
+
+  /* 대한민국: 글로벌텍스프리 공개 환급표(15,000~1,099,999원 구간) + 600만 원 이상 세액의 90% */
+  var KR_TABLE = [
+    [15000, 29999, 1000], [30000, 49999, 2000], [50000, 74999, 3000], [75000, 99999, 5000],
+    [100000, 124999, 7000], [125000, 149999, 8000], [150000, 174999, 9000], [175000, 199999, 10000],
+    [200000, 224999, 12000], [225000, 249999, 13000], [250000, 274999, 15000], [275000, 299999, 17000],
+    [300000, 324999, 19000], [325000, 349999, 21000], [350000, 374999, 23000], [375000, 399999, 25000],
+    [400000, 424999, 27000], [425000, 449999, 28000], [450000, 474999, 30000], [475000, 499999, 32000],
+    [500000, 549999, 35000], [550000, 599999, 37000], [600000, 649999, 41000], [650000, 699999, 45000],
+    [700000, 749999, 50000], [750000, 799999, 53000], [800000, 849999, 57000], [850000, 899999, 60000],
+    [900000, 949999, 65000], [950000, 999999, 68000], [1000000, 1099999, 75000]
+  ];
+  /* 1,100,000~6,000,000원 구간: 공개된 구간별 실례에서 보간한 추정 기준점 */
+  var KR_ANCHORS = [
+    [1100000, 75000], [1500000, 110000], [2000000, 150000], [3000000, 225000],
+    [4000000, 300000], [5000000, 390000], [6000000, 490908]
+  ];
+  /* 태국: 국세청 정액표(2013.9 시행) 공개 구간 시작점 + 200,000바트 이상 6.1% */
+  var TH_ANCHORS = [
+    [2000, 80], [5000, 250], [10000, 500], [20000, 1060], [50000, 2710], [100000, 5980], [200000, 12200]
+  ];
+
+  /* ---------- 내장 다국어 사전 (외부 API 0원) ---------- */
+  var I18N = {
+    ko: {
+      pillTop: '🌍 세계 면세 · 사후환급', pillDate: '확인일 2026-12-16', ariaLang: '언어 선택',
+      h1pre: '세계 ', h1red: '면세 환급', h1post: ' 계산기',
+      sub1: '국가를 고르고 영수증 금액만 넣으면 ', sub2: '각국 면세 환급액', sub3: '을 바로 계산해 드려요. (규칙 확인일 2026-12-16)',
+      ctyTitle: '국가 선택', btnResetFav: '즐겨찾기 초기화', btnResetAll: '계산기 초기화',
+      filterAll: '전체 국가', filterFav: '⭐ 내 즐겨찾기 국가', ariaFilter: '국가 필터', ariaCtyList: '국가 목록',
+      favEmpty: '아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.',
+      favHint: '☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 1탭으로 즐겨찾기를 모두 지울 수 있어요.',
+      starAdd: '즐겨찾기 추가: ', starRemove: '즐겨찾기 해제: ',
+      whenCap: '여행 시기', whenCapSub: '구매일 기준', foodWord: '식료품',
+      heroLab: '돌려받는 세금 · 예상 환급액', badgeMin: '최저 세전 ¥5,000', ariaSummary: '환급 요약', ariaWhenGroup: '여행 시기 선택',
+      c1Title: '영수증 금액', btnReset: '기본값으로',
+      c1s1: '영수증에 적힌 ', c1s2: '세금 포함 금액', c1s3: ' 그대로 · 같은 매장·같은 날 합산 기준',
+      genName: '일반 물품', genSub: '10% · 잡화·의류·화장품·전자제품·주류·외식',
+      foodName: '식료품', foodSub: '8% → 1% · 과자·음료·도시락·마트 식품 (술·외식 제외)',
+      ariaGen: '일반 물품 세금 포함 금액 (엔)', ariaFood: '식료품 세금 포함 금액 (엔)',
+      ariaExamples: '빠른 예시',
+      chip1: '과자·음료만 ¥10,000', chip2: '잡화 ¥30,000 + 식품 ¥10,000', chip3: '백화점 ¥100,000',
+      rateName: '환율', rateEm: '100엔 =', feeName: '수수료율', feeEm: '환급액에서',
+      ariaRate: '100엔당 원화 환율', ariaFee: '환급액에서 차감할 수수료율(%)',
+      hint: '기본 환율 825.58원 = 2026-12-16 한국수출입은행 매매기준율(100엔). 직접 고쳐도 돼요. 수수료율은 환급액 기준 단순 계산이며, 매장에 따라 세전 가격·세액·건당 정액 기준으로 다를 수 있어요.',
+      c2Title: '4월 1일 전 ↔ 후', c2Pill: '같은 영수증 금액 기준',
+      deltaLab: '식료품 환급액 (수수료 차감 후)',
+      miniPolicy: '2027.04.01~2029.03.31 2년 한시로 식료품만 1%. 외식·주류는 10% 그대로이고, 2029.04.01부터 식료품은 8%로 돌아갑니다.',
+      c3Title: '환급 상세', c3Sub: '세금 포함 금액에서 세액을 역산한 참고값 · 1엔 미만 절사', ariaDetailTable: '환급 상세 비교',
+      thItem: '항목', rowGen: '일반 물품 세액', rowFood: '식료품 세액', rowGross: '세액 합계 · 환급 상한',
+      rowFee: '수수료', rowNet: '실수령액', rowExcl: '세전 합계', rowExclSub: '5,000엔 면세 기준',
+      rowOk: '면세 가능?', rowOkSub: '세전 5,000엔 이상',
+      c4Title: '놓치면 손해인 것들', c4Pill: '2026.11~ 제도 기준',
+      n1t: '매장에서 세금을 빼주지 않아요 (2026.11.1~ 사후환급)',
+      n1: '세금 포함 금액으로 결제하고, 출국할 때 세관 확인을 받은 뒤에 돌려받아요. 세관 확인은 구매일 다음 날부터 90일째 되는 날까지, 수하물을 맡기기 전 출발 로비의 키오스크에서 여권으로 합니다. 나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 공항은 Visit Japan Web 온라인 수속도 돼요.',
+      n2t: '같은 매장·같은 날, 세전 5,000엔 이상',
+      n2: '2026.11~ 일반 물품·소모품 구분이 없어져 한 영수증 안에서 합산해 판정해요(50만 엔 상한·특수포장 폐지). 다른 매장 금액은 원칙적으로 합산되지 않지만, 환급 카운터에 절차를 맡긴 매장은 같은 날 다른 매장분도 카운터에서 합산할 수 있어요.',
+      n3t: '영수증 한 장에 담긴 물품은 전부 들고 나가야 해요',
+      n3: '한 영수증(한 판매 단위) 안 물품을 하나라도 출국 시 소지하지 않으면 그 영수증 전체가 세관 확인(환급)을 받을 수 없어요. 일본에서 먹어버린 식품·써버린 화장품도 마찬가지예요.',
+      n4t: '수수료는 나라가 정하지 않아요',
+      n4: '매장·환급대행사가 환급액에서 떼어 갈 수 있어요. 돈키호테·빅카메라·야마다 등은 0%, 다카시마야는 세액의 23%, 다이마루는 세전 금액의 최대 2.3%, 공항 현금 환급(Cash Japan)은 환급액의 10% 등 매장마다 달라요.',
+      n4s: '(2026.11~12 공식 안내·보도 기준)',
+      n5t: '2027.4.1~2029.3.31 식료품만 1%',
+      n5: '과자·음료·도시락·마트 식품이 대상이에요. 외식(매장 식사·카페)과 술은 10% 그대로라 일반 물품 칸에 넣어야 해요. 2029.4.1부터 식료품 세율은 8%로 돌아가요.',
+      n6t: '4월 전에 계약·결제한 정기배송·통신판매는 8%일 수 있어요',
+      n6: '2027.1.1 전에 맺은 정기공급계약(대금 선결제분)과 통신판매(신청분)는 경과조치로 4월 1일 이후 인도분에도 8%가 적용될 수 있어요.',
+      discTitle: '확인일 2026-12-16 · 참고용 안내',
+      discBody: '이 계산기는 일본 국세청·관광청·세관, 한국 국세청·관세청·한국관광공사, 각국 세무·세관·관광 당국의 공개 자료와 보도를 바탕으로 만든 참고용 도구이며 세무·법률 자문이 아닙니다. 식료품 1% 세율의 면세 환급 적용을 포함한 최종 시행령·세부 기준과 각국 최소 구매액·세율·수수료는 공식 공고에 따라 달라질 수 있어요. 실제 환급액은 매장·환급대행사의 수수료와 절사 방식에 따라 달라지며, 최종 금액과 면세 자격은 매장·세관 안내가 기준입니다.',
+      src1: '일본 관광청 — 리펀드 방식 여행자 안내', src2: '일본 국세청 — 리펀드 방식 Q&A',
+      src3: '일본 세관 — Tax Exemption (Refund) Program', src4: '일본 국세청 — 식료품 1% 세율 인하 Q&A',
+      src5: 'NHK — 2026.12.14 소비세 감세 관련법 성립 보도', srcDate: '확인 2026-12-16',
+      copyLine: '© 2026 Tax-Free 2027 · 개인정보 수집 없음 · 입력값은 이 화면의 저장소에만 저장하며 외부로 보내지 않습니다.',
+      /* JP 동적 */
+      heroWhenEarly: '2027.03.31까지 구매 · 식료품 8% 기준', heroWhenLate: '2027.04.01부터 구매 · 식료품 1% 기준',
+      badgeOk: '면세 가능', badgeOff: '5,000엔 미만 · 면세 대상 아님',
+      noteOk: '세전 합계 ¥{excl} · 일반 10% + 식료품 {rate}%',
+      noteOff: '세전 합계 ¥{excl} — 5,000엔까지 ¥{short} 부족 (같은 매장·같은 날 합산 기준)',
+      stampOk: '免税', stampOff: '対象外',
+      oneEmpty: '금액을 넣으면 3초 만에 환급액을 계산해 드려요.',
+      oneShort: '세전 합계 ¥{excl}로 5,000엔에 ¥{short} 모자라 환급 대상이 아니에요. 같은 매장·같은 날 영수증을 합산하면 기준을 채울 수 있어요.',
+      oneShortLater: ' 4월 1일 이후(식료품 1%)에는 세전 기준을 넘겨요.',
+      oneLateDrop: '4월 1일 이후 기준: 식료품 환급액이 ¥{a} → ¥{b}로 줄어요(8% 시기보다 −{drop}%).',
+      oneLateCross: '4월 1일 이후 기준: 식료품 세율이 1%로 낮아져 세전 기준을 넘기고 ¥{net}을 돌려받아요.',
+      oneLateNet: '4월 1일 이후 기준: 돌려받을 세금은 ¥{net}이에요.',
+      oneEarlyDrop: '3월 31일까지 기준: 4월 1일 이후엔 같은 식료품 금액의 환급액이 ¥{a} → ¥{b}로 줄어요(−{drop}%).',
+      oneEarlyNet: '3월 31일까지 기준: 돌려받을 세금은 ¥{net}이에요.',
+      oneEarlyNetFood: '3월 31일까지 기준: 돌려받을 세금은 ¥{net}. 식료품을 넣으면 4월 1일 이후와 차이를 보여 드려요.',
+      echoGen: '세전 ¥{excl} · 세액 ¥{tax} (10%)',
+      echoFood: '세전 ¥{e} (8%) / ¥{l} (1%) · 세액 ¥{et} / ¥{lt}',
+      cmpMix: '일반 ¥{g} + 식품 ¥{f}', cmpShort: '세전 ¥{excl} · ¥{short} 부족',
+      noFood: '식료품 없음', pctCross: '기준 충족 ↑', pctSame: '변화 없음', pctNone: '—',
+      diffSameTotal: '총 환급액은 두 시기 모두 ¥{net}로 같아요.',
+      diffDownTotal: '총 환급액은 ¥{e} → ¥{l} ({d}, −{pct}%).',
+      diffUpTotal: '총 환급액은 ¥{e} → ¥{l} (+¥{d}).',
+      feeNone: '수수료 없음', feePill: '수수료 {fee}%', feeSub: '환급액의 {fee}%',
+      bGenExcl: '10% · 세전 ¥{excl}', bFoodExcl: '세전 ¥{e} (8%) / ¥{l} (1%)',
+      okWord: '가능', lowWord: '미달',
+      aiCopy: '🤖 AI에게 질문 문장 1탭 복사', aiCopied: '복사됨! AI 채팅에 붙여넣어 보세요.', aiCopyFail: '복사가 안 되면 길게 눌러 직접 복사해 주세요.',
+      /* 일반 국가 패널 */
+      gRefundLab: '예상 환급액 (수수료 차감 후 추정)', gAmtTitle: '영수증 금액',
+      gAmtSub: '영수증에 적힌 세금 포함 금액 그대로 (1회 거래 기준)', gAmtName: '구매 금액',
+      ariaGAmt: '구매 금액 (세금 포함)', gDetTitle: '환급 상세', thAmount: '금액',
+      gRowTax: '포함된 세액 (이론상 최대)', gRowNet: '예상 실수령 (수수료 차감 후)', gRowRange: '예상 범위',
+      gRowMin: '최소 구매 금액', gRowMethod: '환급 방식', gRowDeadline: '반출 기한',
+      gNotesTitle: '꼭 알아둘 점', gSrcTitle: '공식 출처', gPill: '2026.12 기준',
+      gMinBadge: '최저 {min}', gMinBadgeNone: '최저 금액 없음',
+      gStampOk: '환급', gStampLow: '미달', gBadgeOk: '환급 가능', gBadgeLow: '최소 구매 미달',
+      gEmpty: '금액을 넣으면 환급액을 계산해 드려요.',
+      gOne: '{country}: {amt} 구매 시 예상 환급액은 {net}(세액 전액 {tax})이에요.',
+      gOneLow: '{country}: 최소 구매 금액 {min}까지 {short} 부족해 환급 대상이 아니에요.',
+      gMaxLine: '세액 전액 {max}', gRangeLine: '예상 범위 {lo} ~ {hi} (세액의 {lopct}~{hipct}%)',
+      gRangeTable: '슬라이딩 환급표 기준 추정', gNoteLine: '세전 {excl} · 세액 {tax} ({rate}%)',
+      gMinOk: '{min} 이상 충족', gMinLow: '{short} 부족', gMinRowNone: '최소 금액 없음',
+      rateWord: '세율', minWord: '최저', inclWord: '세금 포함', ariaGTable: '환급 상세',
+      krBigWarn: '1회 100만 원 이상 결제는 매장 즉시환급이 불가해요. 공항·항만 또는 시내 환급 창구를 이용하세요.',
+      ukTitle: '영국 본토는 관광객 VAT 환급이 없어요',
+      feedbackBtn: '💬 오류 제보 · 의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일·개인정보 수집 없음', feedbackAria: '새 창에서 익명 의견 보내기 양식 열기'
+    },
+    en: {
+      pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-16', ariaLang: 'Select language',
+      h1pre: 'Global ', h1red: 'Tax-Free Refund', h1post: ' Calculator',
+      sub1: 'Pick a country and enter your receipt amount to estimate ', sub2: 'tax-free refunds for each country', sub3: ' instantly. (Rules checked 2026-12-16)',
+      ctyTitle: 'Choose a country', btnResetFav: 'Reset favorites', btnResetAll: 'Reset calculator',
+      filterAll: 'All countries', filterFav: '⭐ My favorite countries', ariaFilter: 'Country filter', ariaCtyList: 'Country list',
+      favEmpty: 'No favorites yet. Tap ☆ next to a country to add it.',
+      favHint: 'Tap ☆ to save a favorite; favorites are listed first. Clear all favorites in one tap.',
+      starAdd: 'Add to favorites: ', starRemove: 'Remove from favorites: ',
+      whenCap: 'Travel period', whenCapSub: 'by purchase date', foodWord: 'Food',
+      heroLab: 'Tax refunded · estimated amount', badgeMin: 'Min. pre-tax ¥5,000', ariaSummary: 'Refund summary', ariaWhenGroup: 'Select travel period',
+      c1Title: 'Receipt amounts', btnReset: 'Reset to default',
+      c1s1: 'Enter the ', c1s2: 'tax-included amounts', c1s3: ' on your receipt · same store, same day combined',
+      genName: 'General goods', genSub: '10% · sundries, clothing, cosmetics, electronics, alcohol, dining',
+      foodName: 'Food', foodSub: '8% → 1% · snacks, drinks, bento, supermarket food (excl. alcohol & dining)',
+      ariaGen: 'General goods tax-included amount (yen)', ariaFood: 'Food tax-included amount (yen)',
+      ariaExamples: 'Quick examples',
+      chip1: 'Snacks & drinks only ¥10,000', chip2: 'General ¥30,000 + Food ¥10,000', chip3: 'Department store ¥100,000',
+      rateName: 'Exchange rate', rateEm: '100 JPY =', feeName: 'Fee rate', feeEm: 'of refund',
+      ariaRate: 'KRW per 100 JPY', ariaFee: 'Fee rate deducted from refund (%)',
+      hint: 'Default rate 825.58 KRW = 2026-12-16 Korea Eximbank base rate (per 100 JPY). You can edit it. The fee rate is a simple calculation on the refund amount; stores may instead deduct based on pre-tax price, tax amount, or a flat fee per receipt.',
+      c2Title: 'Before ↔ After April 1', c2Pill: 'Same receipt amounts',
+      deltaLab: 'Food refund (after fee)',
+      miniPolicy: 'From 2027.04.01 to 2029.03.31 (two years), only food is taxed at 1%. Dining and alcohol stay at 10%, and food returns to 8% from 2029.04.01.',
+      c3Title: 'Refund details', c3Sub: 'Reference values back-calculated from tax-included amounts · fractions under ¥1 dropped', ariaDetailTable: 'Refund detail comparison',
+      thItem: 'Item', rowGen: 'General goods tax', rowFood: 'Food tax', rowGross: 'Total tax · refund cap',
+      rowFee: 'Fee', rowNet: 'Net refund', rowExcl: 'Pre-tax total', rowExclSub: '¥5,000 tax-free threshold',
+      rowOk: 'Tax-free eligible?', rowOkSub: 'Pre-tax ¥5,000 or more',
+      c4Title: '6 things you would regret missing', c4Pill: 'Rules from Nov 2026',
+      n1t: 'You do not get the tax taken off at the store (post-refund from 2026.11.1)',
+      n1: 'Pay the tax-included price, then get your refund after customs confirmation when you leave Japan. Customs confirmation is available from the day after purchase up to the 90th day, at the kiosk in the departure lobby before checking your bags, using your passport. Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha airports also support the online Visit Japan Web procedure.',
+      n2t: 'Same store, same day, ¥5,000 or more pre-tax',
+      n2: 'From 2026.11, the general goods / consumables distinction was removed, and items are combined on one receipt for the threshold (¥500,000 cap, special packaging abolished). Amounts from different stores are in principle not combined, but stores that entrust procedures to a refund counter may combine same-day purchases from other stores at that counter.',
+      n3t: 'You must take out every item on a receipt',
+      n3: 'If even one item on a receipt (one sales unit) is not in your possession at departure, the entire receipt cannot get customs confirmation (refund). This also applies to food you ate or cosmetics you used in Japan.',
+      n4t: 'The government does not set fees',
+      n4: 'Stores and refund agencies may deduct a fee from the refund. Don Quijote, Bic Camera, Yodobashi and others charge 0%; Takashimaya charges 23% of the tax; Daimaru charges up to 2.3% of the pre-tax amount; airport cash refunds (Cash Japan) charge 10% of the refund — it varies by store.',
+      n4s: '(Based on official notices and reports from Nov–Dec 2026)',
+      n5t: '2027.4.1–2029.3.31: only food at 1%',
+      n5: 'Snacks, drinks, bento and supermarket food qualify. Dining (eat-in, cafés) and alcohol stay at 10% and should be entered as general goods. From 2029.4.1, food returns to 8%.',
+      n6t: 'Subscriptions or online orders contracted/paid before April may still be 8%',
+      n6: 'Under transitional measures, subscriptions (paid in advance) contracted before 2027.1.1 and online sales (ordered before) may still be taxed at 8% even when delivered after April 1.',
+      discTitle: 'Checked 2026-12-16 · For reference',
+      discBody: 'This calculator is a reference tool based on public materials and news reports from Japan’s National Tax Agency, Japan Tourism Agency and Customs, Korea’s National Tax Service, Customs and Tourism Organization, and the tax, customs and tourism authorities of other countries, and is not tax or legal advice. The final enforcement decree and detailed criteria — including whether the 1% food rate applies to tax-free refunds — and each country’s minimum purchase, rates and fees may vary with official announcements. Actual refunds depend on store or refund-agency fees and rounding; the final amount and eligibility are determined by the store or customs guidance.',
+      src1: 'Japan Tourism Agency — Refund method guide for travelers', src2: 'Japan National Tax Agency — Refund method Q&A',
+      src3: 'Japan Customs — Tax Exemption (Refund) Program', src4: 'Japan National Tax Agency — Food 1% rate Q&A',
+      src5: 'NHK — 2026.12.14 report on passage of the consumption tax cut bill', srcDate: 'Checked 2026-12-16',
+      copyLine: '© 2026 Tax-Free 2027 · No personal data collected · Inputs are saved only in this screen’s storage and never sent elsewhere.',
+      heroWhenEarly: 'Purchases up to 2027.03.31 · food at 8%', heroWhenLate: 'Purchases from 2027.04.01 · food at 1%',
+      badgeOk: 'Tax-free eligible', badgeOff: 'Under ¥5,000 · not eligible',
+      noteOk: 'Pre-tax total ¥{excl} · general 10% + food {rate}%',
+      noteOff: 'Pre-tax total ¥{excl} — ¥{short} short of ¥5,000 (same store, same day combined)',
+      stampOk: 'TAX\nFREE', stampOff: 'NOT\nELIGIBLE',
+      oneEmpty: 'Enter an amount to estimate your refund in 3 seconds.',
+      oneShort: 'Pre-tax total is ¥{excl}, ¥{short} short of ¥5,000, so this is not eligible. Combining receipts from the same store on the same day can meet the threshold.',
+      oneShortLater: ' From April 1 (food at 1%), it clears the pre-tax threshold.',
+      oneLateDrop: 'From April 1: food refund drops from ¥{a} → ¥{b} (−{drop}% versus the 8% period).',
+      oneLateCross: 'From April 1: the food rate drops to 1%, clearing the pre-tax threshold and refunding ¥{net}.',
+      oneLateNet: 'From April 1: your refund is ¥{net}.',
+      oneEarlyDrop: 'Up to March 31: from April 1 the refund on the same food amount drops from ¥{a} → ¥{b} (−{drop}%).',
+      oneEarlyNet: 'Up to March 31: your refund is ¥{net}.',
+      oneEarlyNetFood: 'Up to March 31: your refund is ¥{net}. Enter food to see the difference from April 1.',
+      echoGen: 'Pre-tax ¥{excl} · tax ¥{tax} (10%)',
+      echoFood: 'Pre-tax ¥{e} (8%) / ¥{l} (1%) · tax ¥{et} / ¥{lt}',
+      cmpMix: 'General ¥{g} + Food ¥{f}', cmpShort: 'Pre-tax ¥{excl} · ¥{short} short',
+      noFood: 'No food', pctCross: 'Now eligible ↑', pctSame: 'No change', pctNone: '—',
+      diffSameTotal: 'Total refund is ¥{net} in both periods.',
+      diffDownTotal: 'Total refund: ¥{e} → ¥{l} ({d}, −{pct}%).',
+      diffUpTotal: 'Total refund: ¥{e} → ¥{l} (+¥{d}).',
+      feeNone: 'No fee', feePill: 'Fee {fee}%', feeSub: '{fee}% of refund',
+      bGenExcl: '10% · pre-tax ¥{excl}', bFoodExcl: 'Pre-tax ¥{e} (8%) / ¥{l} (1%)',
+      okWord: 'Yes', lowWord: 'No',
+      aiCopy: '🤖 Copy AI question (1 tap)', aiCopied: 'Copied! Paste it into your AI chat.', aiCopyFail: 'Copy failed. Press and hold to copy the text manually.',
+      gRefundLab: 'Estimated refund (after fees)', gAmtTitle: 'Receipt amount',
+      gAmtSub: 'Enter the tax-included amount on your receipt (per transaction)', gAmtName: 'Purchase amount',
+      ariaGAmt: 'Purchase amount (tax included)', gDetTitle: 'Refund details', thAmount: 'Amount',
+      gRowTax: 'Tax included (theoretical max)', gRowNet: 'Estimated refund (after fees)', gRowRange: 'Estimated range',
+      gRowMin: 'Minimum purchase', gRowMethod: 'Refund method', gRowDeadline: 'Export deadline',
+      gNotesTitle: 'Good to know', gSrcTitle: 'Official sources', gPill: 'As of Dec 2026',
+      gMinBadge: 'Min. {min}', gMinBadgeNone: 'No minimum',
+      gStampOk: 'REFUND', gStampLow: 'NO', gBadgeOk: 'Refund eligible', gBadgeLow: 'Below minimum',
+      gEmpty: 'Enter an amount to estimate your refund.',
+      gOne: '{country}: a {amt} purchase gives an estimated refund of {net} (full tax {tax}).',
+      gOneLow: '{country}: {short} short of the {min} minimum, so not eligible.',
+      gMaxLine: 'Full tax {max}', gRangeLine: 'Estimated range {lo} ~ {hi} ({lopct}–{hipct}% of tax)',
+      gRangeTable: 'Estimated from the published sliding refund table', gNoteLine: 'Pre-tax {excl} · tax {tax} ({rate}%)',
+      gMinOk: 'Met ({min}+)', gMinLow: '{short} short', gMinRowNone: 'No minimum',
+      rateWord: 'Tax rate', minWord: 'Min.', inclWord: 'tax included', ariaGTable: 'Refund details',
+      krBigWarn: 'Purchases of ₩1,000,000 or more cannot use in-store instant refund — use the airport/port or downtown refund counter.',
+      ukTitle: 'No tourist VAT refund in Great Britain',
+      feedbackBtn: '💬 Report an error · Send feedback', feedbackNote: 'Anonymous Google Form · no sign-in, email, or personal data collected', feedbackAria: 'Open the anonymous feedback form in a new window'
+    },
+    ja: {
+      pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-16', ariaLang: '言語の選択',
+      h1pre: '世界の', h1red: '免税還付', h1post: ' 計算機',
+      sub1: '国を選んでレシートの金額を入れるだけで、', sub2: '各国の免税還付額', sub3: 'をすぐに計算します。（ルール確認日 2026-12-16）',
+      ctyTitle: '国を選ぶ', btnResetFav: 'お気に入りをリセット', btnResetAll: '計算機をリセット',
+      filterAll: 'すべての国', filterFav: '⭐ お気に入りの国', ariaFilter: '国のフィルター', ariaCtyList: '国のリスト',
+      favEmpty: 'お気に入りはまだありません。国の横の☆を押して追加してください。',
+      favHint: '☆を押すとお気に入りに保存され、お気に入りの国が先頭に表示されます。1タップですべて消去できます。',
+      starAdd: 'お気に入りに追加: ', starRemove: 'お気に入りから外す: ',
+      whenCap: '旅行時期', whenCapSub: '購入日基準', foodWord: '食料品',
+      heroLab: '戻ってくる税金・予想還付額', badgeMin: '最低 税抜 ¥5,000', ariaSummary: '還付の概要', ariaWhenGroup: '旅行時期の選択',
+      c1Title: 'レシートの金額', btnReset: '初期値に戻す',
+      c1s1: 'レシートの', c1s2: '税込金額', c1s3: 'そのまま・同一店舗・同日合算基準',
+      genName: '一般物品', genSub: '10% · 雑貨・衣類・化粧品・家電・酒類・外食',
+      foodName: '食料品', foodSub: '8% → 1% · お菓子・飲料・弁当・スーパー食品（酒・外食を除く）',
+      ariaGen: '一般物品の税込金額（円）', ariaFood: '食料品の税込金額（円）',
+      ariaExamples: 'クイック例',
+      chip1: 'お菓子・飲料のみ ¥10,000', chip2: '雑貨 ¥30,000 + 食品 ¥10,000', chip3: '百貨店 ¥100,000',
+      rateName: '為替レート', rateEm: '100円 =', feeName: '手数料率', feeEm: '還付額から',
+      ariaRate: '100円あたりのウォン為替レート', ariaFee: '還付額から差し引く手数料率(%)',
+      hint: '初期レート 825.58ウォン = 2026-12-16 韓国輸出入銀行 仲値（100円あたり）。直接変更できます。手数料率は還付額基準の単純計算で、店舗によっては税抜価格・税額・1件あたり定額基準で異なる場合があります。',
+      c2Title: '4月1日 前 ↔ 後', c2Pill: '同じレシート金額基準',
+      deltaLab: '食料品の還付額（手数料差引後）',
+      miniPolicy: '2027.04.01〜2029.03.31 の2年間は食料品のみ1%。外食・酒類は10%のままで、2029.04.01から食料品は8%に戻ります。',
+      c3Title: '還付の内訳', c3Sub: '税込金額から税額を逆算した参考値・1円未満切捨て', ariaDetailTable: '還付内訳の比較',
+      thItem: '項目', rowGen: '一般物品の税額', rowFood: '食料品の税額', rowGross: '税額合計・還付上限',
+      rowFee: '手数料', rowNet: '受取額', rowExcl: '税抜合計', rowExclSub: '5,000円 免税基準',
+      rowOk: '免税対象？', rowOkSub: '税抜5,000円以上',
+      c4Title: '知らないと損する6つのこと', c4Pill: '2026.11〜 制度基準',
+      n1t: '店舗では税金を引いてくれません（2026.11.1〜 事後還付）',
+      n1: '税込金額で支払い、出国時に税関確認を受けてから戻ってきます。税関確認は購入日の翌日から90日目までの間、手荷物を預ける前の出発ロビーのキオスクでパスポートを使って行います。成田・羽田・関西・中部・福岡・新千歳・那覇空港はVisit Japan Webのオンライン手続きもできます。',
+      n2t: '同一店舗・同日、税抜5,000円以上',
+      n2: '2026.11〜、一般物品・消耗品の区分がなくなり、1枚のレシート内で合算して判定します（50万円上限・特殊包装廃止）。他店舗の金額は原則合算されませんが、還付カウンターに手続きを任せた店舗は同日の他店舗分もカウンターで合算できます。',
+      n3t: '1枚のレシートに載っている商品はすべて持ち出す必要があります',
+      n3: '1枚のレシート（1販売単位）のうち1つでも出国時に所持していないと、そのレシート全体が税関確認（還付）を受けられません。日本で食べた食品・使った化粧品も同じです。',
+      n4t: '手数料は国が決めていません',
+      n4: '店舗・還付代行会社が還付額から差し引くことがあります。ドン・キホーテ・ビックカメラ・ヤマダなどは0%、高島屋は税額の23%、大丸は税抜金額の最大2.3%、空港現金還付（Cash Japan）は還付額の10%など、店舗によって異なります。',
+      n4s: '（2026.11〜12 公式案内・報道基準）',
+      n5t: '2027.4.1〜2029.3.31 は食料品のみ1%',
+      n5: 'お菓子・飲料・弁当・スーパー食品が対象です。外食（店内飲食・カフェ）と酒は10%のままで、一般物品の欄に入力してください。2029.4.1から食料品の税率は8%に戻ります。',
+      n6t: '4月前に契約・決済した定期購入・通信販売は8%の場合があります',
+      n6: '2027.1.1より前に結んだ定期供給契約（代金前払い分）と通信販売（申込分）は、経過措置により4月1日以降の引渡分でも8%が適用される場合があります。',
+      discTitle: '確認日 2026-12-16・参考情報',
+      discBody: 'この計算機は日本の国税庁・観光庁・税関、韓国の国税庁・関税庁・韓国観光公社、各国の税務・税関・観光当局の公開資料と報道をもとに作った参考ツールであり、税務・法律相談ではありません。食料品1%税率の免税還付への適用を含む最終施行令・詳細基準、各国の最低購入額・税率・手数料は公式発表により変わる場合があります。実際の還付額は店舗・還付代行会社の手数料や端数処理によって異なり、最終金額と免税資格は店舗・税関の案内が基準です。',
+      src1: '日本観光庁 — リファンド方式 旅行者向け案内', src2: '日本国税庁 — リファンド方式 Q&A',
+      src3: '日本税関 — Tax Exemption (Refund) Program', src4: '日本国税庁 — 食料品1%税率引き下げ Q&A',
+      src5: 'NHK — 2026.12.14 消費税減税関連法成立の報道', srcDate: '確認 2026-12-16',
+      copyLine: '© 2026 Tax-Free 2027 · 個人情報の収集なし · 入力値はこの画面のストレージにのみ保存し、外部には送りません。',
+      heroWhenEarly: '2027.03.31までの購入・食料品8%基準', heroWhenLate: '2027.04.01以降の購入・食料品1%基準',
+      badgeOk: '免税可能', badgeOff: '5,000円未満・免税対象外',
+      noteOk: '税抜合計 ¥{excl} · 一般 10% + 食料品 {rate}%',
+      noteOff: '税抜合計 ¥{excl} — 5,000円まで ¥{short} 不足（同一店舗・同日合算基準）',
+      stampOk: '免税', stampOff: '対象外',
+      oneEmpty: '金額を入力すると3秒で還付額を計算します。',
+      oneShort: '税抜合計 ¥{excl} で5,000円に ¥{short} 足りず、還付対象外です。同一店舗・同日のレシートを合算すると基準を満たせます。',
+      oneShortLater: ' 4月1日以降（食料品1%）は税抜基準を超えます。',
+      oneLateDrop: '4月1日以降基準：食料品の還付額が ¥{a} → ¥{b} に減ります（8%時期より −{drop}%）。',
+      oneLateCross: '4月1日以降基準：食料品の税率が1%に下がり税抜基準を超え、¥{net} が戻ります。',
+      oneLateNet: '4月1日以降基準：戻ってくる税金は ¥{net} です。',
+      oneEarlyDrop: '3月31日まで基準：4月1日以降は同じ食料品金額の還付額が ¥{a} → ¥{b} に減ります（−{drop}%）。',
+      oneEarlyNet: '3月31日まで基準：戻ってくる税金は ¥{net} です。',
+      oneEarlyNetFood: '3月31日まで基準：戻ってくる税金は ¥{net}。食料品を入れると4月1日以降との差を表示します。',
+      echoGen: '税抜 ¥{excl}・税額 ¥{tax}（10%）',
+      echoFood: '税抜 ¥{e}（8%）/ ¥{l}（1%）・税額 ¥{et} / ¥{lt}',
+      cmpMix: '一般 ¥{g} + 食品 ¥{f}', cmpShort: '税抜 ¥{excl}・¥{short} 不足',
+      noFood: '食料品なし', pctCross: '基準クリア ↑', pctSame: '変化なし', pctNone: '—',
+      diffSameTotal: '総還付額はどちらの時期も ¥{net} で同じです。',
+      diffDownTotal: '総還付額は ¥{e} → ¥{l}（{d}、−{pct}%）。',
+      diffUpTotal: '総還付額は ¥{e} → ¥{l}（+¥{d}）。',
+      feeNone: '手数料なし', feePill: '手数料 {fee}%', feeSub: '還付額の {fee}%',
+      bGenExcl: '10%・税抜 ¥{excl}', bFoodExcl: '税抜 ¥{e}（8%）/ ¥{l}（1%）',
+      okWord: '可能', lowWord: '不可',
+      aiCopy: '🤖 AIへの質問文を1タップでコピー', aiCopied: 'コピーしました！AIチャットに貼り付けてください。', aiCopyFail: 'コピーできない場合は長押しで手動コピーしてください。',
+      gRefundLab: '予想還付額（手数料差引後の推定）', gAmtTitle: 'レシートの金額',
+      gAmtSub: 'レシートの税込金額そのまま（1回の取引基準）', gAmtName: '購入金額',
+      ariaGAmt: '購入金額（税込）', gDetTitle: '還付の内訳', thAmount: '金額',
+      gRowTax: '含まれる税額（理論上の上限）', gRowNet: '予想受取額（手数料差引後）', gRowRange: '予想範囲',
+      gRowMin: '最低購入金額', gRowMethod: '還付方法', gRowDeadline: '持ち出し期限',
+      gNotesTitle: '押さえておきたい点', gSrcTitle: '公式出典', gPill: '2026.12 基準',
+      gMinBadge: '最低 {min}', gMinBadgeNone: '最低金額なし',
+      gStampOk: '還付', gStampLow: '対象外', gBadgeOk: '還付対象', gBadgeLow: '最低金額に不足',
+      gEmpty: '金額を入力すると還付額を計算します。',
+      gOne: '{country}：{amt} の購入で予想還付額は {net}（税額全額 {tax}）です。',
+      gOneLow: '{country}：最低購入金額 {min} まで {short} 不足のため対象外です。',
+      gMaxLine: '税額全額 {max}', gRangeLine: '予想範囲 {lo}〜{hi}（税額の {lopct}〜{hipct}%）',
+      gRangeTable: '段階別還付表に基づく推定', gNoteLine: '税抜 {excl}・税額 {tax}（{rate}%）',
+      gMinOk: '{min} 以上クリア', gMinLow: '{short} 不足', gMinRowNone: '最低金額なし',
+      rateWord: '税率', minWord: '最低', inclWord: '税込', ariaGTable: '還付の内訳',
+      krBigWarn: '1回100万ウォン以上の購入は店内即時還付が使えません。空港・港または市内還付窓口をご利用ください。',
+      ukTitle: 'イギリス本土では観光客のVAT還付はありません',
+      feedbackBtn: '💬 誤りを報告・意見を送る', feedbackNote: '匿名 Google フォーム · ログイン・メール・個人情報の収集なし', feedbackAria: '新しいウィンドウで匿名の意見送信フォームを開く'
+    },
+    zh: {
+      pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-16', ariaLang: '选择语言',
+      h1pre: '全球', h1red: '免税退税', h1post: ' 计算器',
+      sub1: '选择国家并输入小票金额，即可立即计算', sub2: '各国免税退税额', sub3: '。（规则核对日 2026-12-16）',
+      ctyTitle: '选择国家', btnResetFav: '重置收藏', btnResetAll: '重置计算器',
+      filterAll: '全部国家', filterFav: '⭐ 我的收藏国家', ariaFilter: '国家筛选', ariaCtyList: '国家列表',
+      favEmpty: '还没有收藏的国家。点击国家旁边的☆添加。',
+      favHint: '点击☆即可保存收藏，收藏的国家会排在最前面。可一键清除全部收藏。',
+      starAdd: '加入收藏：', starRemove: '取消收藏：',
+      whenCap: '旅行时间', whenCapSub: '按购买日', foodWord: '食品',
+      heroLab: '可退税额 · 预计退税金额', badgeMin: '最低不含税 ¥5,000', ariaSummary: '退税概要', ariaWhenGroup: '选择旅行时间',
+      c1Title: '小票金额', btnReset: '恢复默认值',
+      c1s1: '直接输入小票上的', c1s2: '含税金额', c1s3: ' · 同一店铺·同一天合并计算',
+      genName: '一般商品', genSub: '10% · 杂货·服装·化妆品·家电·酒类·餐饮',
+      foodName: '食品', foodSub: '8% → 1% · 零食·饮料·便当·超市食品（酒类·餐饮除外）',
+      ariaGen: '一般商品含税金额（日元）', ariaFood: '食品含税金额（日元）',
+      ariaExamples: '快速示例',
+      chip1: '仅零食·饮料 ¥10,000', chip2: '杂货 ¥30,000 + 食品 ¥10,000', chip3: '百货店 ¥100,000',
+      rateName: '汇率', rateEm: '100日元 =', feeName: '手续费率', feeEm: '从退税额中',
+      ariaRate: '每100日元兑韩元汇率', ariaFee: '从退税额中扣除的手续费率(%)',
+      hint: '默认汇率 825.58韩元 = 2026-12-16 韩国进出口银行基准汇率（100日元）。可自行修改。手续费率按退税额简单计算，部分店铺可能按不含税价格、税额或每单固定金额计算，结果会有所不同。',
+      c2Title: '4月1日前后对比', c2Pill: '按相同小票金额',
+      deltaLab: '食品退税额（扣除手续费后）',
+      miniPolicy: '2027.04.01~2029.03.31 的两年内仅食品适用1%。餐饮和酒类仍为10%，2029.04.01起食品恢复为8%。',
+      c3Title: '退税明细', c3Sub: '由含税金额反算的参考值 · 不足1日元舍去', ariaDetailTable: '退税明细对比',
+      thItem: '项目', rowGen: '一般商品税额', rowFood: '食品税额', rowGross: '税额合计 · 退税上限',
+      rowFee: '手续费', rowNet: '实际到手', rowExcl: '不含税合计', rowExclSub: '5,000日元免税标准',
+      rowOk: '可否退税？', rowOkSub: '不含税满5,000日元',
+      c4Title: '容易吃亏的6件事', c4Pill: '2026.11起制度标准',
+      n1t: '店里不直接扣税（2026.11.1起改为事后退税）',
+      n1: '先按含税金额付款，出境时接受海关确认后才能拿回税款。海关确认在购买次日起至第90天内，于托运行李前的出发大厅自助机用护照办理。成田·羽田·关西·中部·福冈·新千岁·那霸机场也可使用 Visit Japan Web 在线手续。',
+      n2t: '同一店铺·同一天、不含税满5,000日元',
+      n2: '2026.11起取消一般商品与消耗品的区分，在同一张小票内合并计算判定（上限50万日元·取消特殊包装）。原则上不同店铺金额不合并，但将手续委托给退税柜台的店铺，可在柜台合并同日其他店铺的购物。',
+      n3t: '一张小票上的商品必须全部带出境',
+      n3: '一张小票（一个销售单位）内只要有一件商品出境时未随身携带，整张小票都无法获得海关确认（退税）。在日本吃掉的食品、用过的化妆品也一样。',
+      n4t: '手续费不是国家规定的',
+      n4: '店铺和退税代理公司可从退税额中扣除手续费。唐吉诃德·必酷·山田等为0%，高岛屋为税额的23%，大丸为不含税金额的最高2.3%，机场现金退税（Cash Japan）为退税额的10%等，因店而异。',
+      n4s: '（2026.11~12 官方指南·报道基准）',
+      n5t: '2027.4.1~2029.3.31 仅食品为1%',
+      n5: '零食·饮料·便当·超市食品适用。餐饮（堂食·咖啡）和酒类仍为10%，需填入一般商品栏。2029.4.1起食品税率恢复为8%。',
+      n6t: '4月前签约·付款的定期配送·网购可能仍为8%',
+      n6: '2027.1.1前签订的定期供应合同（预付款部分）和网购（申请部分）适用过渡措施，4月1日以后交付的商品也可能仍按8%计税。',
+      discTitle: '核对日 2026-12-16 · 仅供参考',
+      discBody: '本计算器是根据日本国税厅·观光厅·海关、韩国国税厅·关税厅·韩国观光公社以及各国税务·海关·观光当局的公开资料和报道制作的参考工具，不构成税务或法律咨询。包括食品1%税率是否适用于免税退税在内的最终施行令·详细标准，以及各国最低购买额·税率·手续费，可能随官方公告而变化。实际退税额因店铺·退税代理公司的手续费和舍入方式而异，最终金额和免税资格以店铺·海关的说明为准。',
+      src1: '日本观光厅 — 退税方式旅行者指南', src2: '日本国税厅 — 退税方式 Q&A',
+      src3: '日本海关 — Tax Exemption (Refund) Program', src4: '日本国税厅 — 食品1%税率下调 Q&A',
+      src5: 'NHK — 2026.12.14 消费税减税相关法案成立报道', srcDate: '核对 2026-12-16',
+      copyLine: '© 2026 Tax-Free 2027 · 不收集个人信息 · 输入值仅保存在本屏幕的存储中，不会发送到外部。',
+      heroWhenEarly: '截至2027.03.31购买 · 食品8%标准', heroWhenLate: '2027.04.01起购买 · 食品1%标准',
+      badgeOk: '可退税', badgeOff: '不满5,000日元 · 不属退税对象',
+      noteOk: '不含税合计 ¥{excl} · 一般 10% + 食品 {rate}%',
+      noteOff: '不含税合计 ¥{excl} — 距5,000日元还差 ¥{short}（同一店铺·同一天合并计算）',
+      stampOk: '免税', stampOff: '対象外',
+      oneEmpty: '输入金额，3秒算出退税额。',
+      oneShort: '不含税合计 ¥{excl}，距5,000日元还差 ¥{short}，不属于退税对象。合并同一店铺·同一天的小票即可达标。',
+      oneShortLater: ' 4月1日以后（食品1%）可超过不含税标准。',
+      oneLateDrop: '4月1日以后基准：食品退税额由 ¥{a} → ¥{b} 减少（比8%时期 −{drop}%）。',
+      oneLateCross: '4月1日以后基准：食品税率降至1%，超过不含税标准，可退 ¥{net}。',
+      oneLateNet: '4月1日以后基准：可退税额为 ¥{net}。',
+      oneEarlyDrop: '截至3月31日基准：4月1日以后同一食品金额的退税额由 ¥{a} → ¥{b} 减少（−{drop}%）。',
+      oneEarlyNet: '截至3月31日基准：可退税额为 ¥{net}。',
+      oneEarlyNetFood: '截至3月31日基准：可退税额为 ¥{net}。输入食品金额可查看与4月1日以后的差异。',
+      echoGen: '不含税 ¥{excl} · 税额 ¥{tax}（10%）',
+      echoFood: '不含税 ¥{e}（8%）/ ¥{l}（1%）· 税额 ¥{et} / ¥{lt}',
+      cmpMix: '一般 ¥{g} + 食品 ¥{f}', cmpShort: '不含税 ¥{excl} · 差 ¥{short}',
+      noFood: '无食品', pctCross: '已达标 ↑', pctSame: '无变化', pctNone: '—',
+      diffSameTotal: '两个时期的退税总额均为 ¥{net}。',
+      diffDownTotal: '退税总额 ¥{e} → ¥{l}（{d}，−{pct}%）。',
+      diffUpTotal: '退税总额 ¥{e} → ¥{l}（+¥{d}）。',
+      feeNone: '无手续费', feePill: '手续费 {fee}%', feeSub: '退税额的 {fee}%',
+      bGenExcl: '10% · 不含税 ¥{excl}', bFoodExcl: '不含税 ¥{e}（8%）/ ¥{l}（1%）',
+      okWord: '可退', lowWord: '未达',
+      aiCopy: '🤖 一键复制 AI 提问', aiCopied: '已复制！请粘贴到 AI 聊天中。', aiCopyFail: '复制失败时请长按手动复制。',
+      gRefundLab: '预计退税额（扣除手续费后估算）', gAmtTitle: '小票金额',
+      gAmtSub: '直接输入小票上的含税金额（单次交易为准）', gAmtName: '购买金额',
+      ariaGAmt: '购买金额（含税）', gDetTitle: '退税明细', thAmount: '金额',
+      gRowTax: '所含税额（理论最高）', gRowNet: '预计实收（扣除手续费后）', gRowRange: '预计范围',
+      gRowMin: '最低购买金额', gRowMethod: '退税方式', gRowDeadline: '出境期限',
+      gNotesTitle: '注意事项', gSrcTitle: '官方来源', gPill: '2026.12 基准',
+      gMinBadge: '最低 {min}', gMinBadgeNone: '无最低金额',
+      gStampOk: '退税', gStampLow: '不足', gBadgeOk: '可退税', gBadgeLow: '未达最低金额',
+      gEmpty: '输入金额即可计算退税额。',
+      gOne: '{country}：购买 {amt}，预计退税 {net}（税额全额 {tax}）。',
+      gOneLow: '{country}：距最低购买金额 {min} 还差 {short}，不符合退税条件。',
+      gMaxLine: '税额全额 {max}', gRangeLine: '预计范围 {lo} ~ {hi}（税额的 {lopct}~{hipct}%）',
+      gRangeTable: '基于公开分段退税表估算', gNoteLine: '不含税 {excl} · 税额 {tax}（{rate}%）',
+      gMinOk: '已满足（{min} 以上）', gMinLow: '差 {short}', gMinRowNone: '无最低金额',
+      rateWord: '税率', minWord: '最低', inclWord: '含税', ariaGTable: '退税明细',
+      krBigWarn: '单次购买满100万韩元无法在店内即时退税，请使用机场/港口或市区退税柜台。',
+      ukTitle: '英国本土不提供游客增值税退税',
+      feedbackBtn: '💬 报告错误 · 发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录、邮箱或个人信息', feedbackAria: '在新窗口中打开匿名意见表单'
+    }
+  };
+
+  /* ---------- 국가별 문구 (4개 언어) ---------- */
+  var CDATA = {
+    jp: { name: { ko: '일본', en: 'Japan', ja: '日本', zh: '日本' } },
+    kr: {
+      name: { ko: '대한민국', en: 'South Korea', ja: '韓国', zh: '韩国' },
+      dl: { ko: '구매일부터 3개월 이내', en: 'Within 3 months of purchase', ja: '購入日から3か月以内', zh: '自购买日起3个月内' },
+      method: { ko: '매장 즉시환급 · 시내/공항·항만 환급', en: 'In-store instant · downtown or airport/port refund', ja: '店内即時還付・市内/空港・港還付', zh: '店内即时退税 · 市区/机场·港口退税' },
+      notes: [
+        { ko: '최소 구매: 세금 포함 1회 15,000원 이상(2024.1.1부터). 부가세 10%는 가격에 포함되어 있어 실제 세액은 결제액의 약 9.1%(1/11)예요. 같은 날·같은 매장 영수증 기준이에요.',
+          en: 'Minimum purchase: ₩15,000 or more per receipt (tax included, since 2024.1.1). VAT is 10% on the pre-tax price, so the tax inside the price is about 9.1% (1/11). Same store, same day.',
+          ja: '最低購入：税込1回15,000ウォン以上（2024.1.1から）。付加価値税10%は価格に含まれており、実際の税額は支払額の約9.1%（1/11）です。同一店舗・同日が基準です。',
+          zh: '最低购买：单次含税满15,000韩元（2024.1.1起）。10%的增值税已包含在价格中，实际税额约为付款额的9.1%（1/11）。以同一店铺·同一天为准。' },
+        { ko: '즉시환급: 1회 결제 100만 원 미만, 입국 후 합계 500만 원 이하일 때 매장 계산대에서 바로 차감돼요. 이를 넘으면 공항·항만(금액 상한 없음) 또는 시내 환급 창구(1회 600만 원 이하)를 이용해요.',
+          en: 'Instant refund: deducted at the till when each purchase is under ₩1,000,000 and the trip total is ₩5,000,000 or less. Above that, use the airport/port counter (no cap) or a downtown refund counter (up to ₩6,000,000 per purchase).',
+          ja: '即時還付：1回100万ウォン未満・入国後の合計500万ウォン以下なら店内レジで即時控除。超える場合は空港・港（上限なし）または市内還付窓口（1回600万ウォン以下）を利用します。',
+          zh: '即时退税：单次低于100万韩元且入境后累计不超过500万韩元时，可在店内收银台直接扣除。超过时请使用机场·港口（无上限）或市区退税柜台（单次600万韩元以下）。' },
+        { ko: '반출 기한: 구매일부터 3개월 안에 미개봉·미사용 상태로 가지고 나가야 해요. 조리 음식·서비스·사용한 물품·면세점 구매품·담배 등은 대상이 아니에요.',
+          en: 'Export deadline: take the goods out within 3 months of purchase, unopened and unused. Prepared food, services, used items, duty-free shop purchases and tobacco are excluded.',
+          ja: '持ち出し期限：購入日から3か月以内に未開封・未使用の状態で国外へ持ち出す必要があります。調理済み食品・サービス・使用済み品・免税店の購入品・たばこなどは対象外です。',
+          zh: '出境期限：须在购买日起3个月内以未开封·未使用状态带出境。熟食·服务·已使用商品·免税店商品·香烟等不在范围内。' },
+        { ko: '실수령액: 환급대행사 수수료가 세액에서 차감돼 구매가의 대략 5~8%를 받아요. 표시 금액은 글로벌텍스프리 공개 환급표 기준(15,000~1,099,999원 구간 정확, 그 이상은 추정)이며, 600만 원 이상은 세액의 90%, 다른 대행사는 수백~수천 원 차이가 날 수 있어요.',
+          en: 'Actual payout: the operator deducts a fee, so you get roughly 5–8% of the purchase price. The estimate uses Global Tax Free’s published table (exact for ₩15,000–₩1,099,999; estimated above that; 90% of the tax from ₩6,000,000). Other operators may differ by a few hundred to a few thousand won.',
+          ja: '実際の受取額：還付代行手数料が差し引かれ、購入価格のおよそ5〜8%になります。表示額はグローバルタックスフリー公開還付表基準（15,000〜1,099,999ウォンは正確、それ以上は推定、600万ウォン以上は税額の90%）。他の代行会社では数百〜数千ウォンの差が出ることがあります。',
+          zh: '实际到手：会扣除退税代理手续费，约为购买价的5~8%。所示金额按 Global Tax Free 公开退税表计算（15,000~1,099,999韩元区间精确，以上为估算；600万韩元以上为税额的90%），其他代理公司可能相差数百至数千韩元。' }
+      ]
+    },
+    fr: {
+      name: { ko: '프랑스', en: 'France', ja: 'フランス', zh: '法国' },
+      dl: { ko: '구매 달의 다음 달부터 3개월 이내 반출', en: 'Export within 3 months after the month of purchase', ja: '購入月の翌月から3か月以内に持ち出し', zh: '购买次月起3个月内出境' },
+      method: { ko: 'PABLO 키오스크/세관 확인 후 판매자·대행사 환급', en: 'PABLO kiosk/customs validation, then seller or operator refund', ja: 'PABLO キオスク・税関確認後、販売者・代行会社から還付', zh: 'PABLO 自助机/海关验证后由商家或代理公司退税' },
+      notes: [
+        { ko: '최소 구매: 같은 매장(같은 VAT 번호 매장·같은 쇼핑센터 포함)에서 최대 3일 연속 구매 합계가 세금 포함 €100.01 이상. 표준 부가세(TVA) 20%. EU 밖 거주자·만 16세 이상·프랑스 체류 6개월 미만이 대상이에요.',
+          en: 'Minimum purchase: over €100.01 tax-included in the same store (including stores sharing a VAT number or the same shopping centre), over up to 3 consecutive days. Standard VAT 20%. For non-EU residents aged 16+ staying under 6 months.',
+          ja: '最低購入：同一店舗（同一VAT番号の店舗・同一ショッピングセンターを含む）で最大3日連続の合計が税込€100.01以上。標準付加価値税（TVA）20%。EU外居住者・16歳以上・フランス滞在6か月未満が対象です。',
+          zh: '最低购买：同一店铺（含同一增值税号店铺·同一购物中心）最多连续3天合计含税满€100.01。标准增值税（TVA）20%。适用于非欧盟居民、年满16岁、在法停留不足6个月者。' },
+        { ko: '절차: 계산 시 여권을 제시하고 PABLO 전표를 받은 뒤, EU를 마지막으로 떠나는 공항·육로에서 짐을 부치기 전에 PABLO 키오스크나 세관 창구에서 확인받으세요. 구매 달의 다음 달 말까지 유효해요. 담배·석유제품·무기·문화재·서비스는 제외돼요.',
+          en: 'Procedure: show your passport at checkout and get a PABLO form; before checking in your bags at your final EU exit point, validate it at a PABLO kiosk or customs desk. Valid until the end of the third month after purchase. Tobacco, petroleum, weapons, cultural goods and services are excluded.',
+          ja: '手続き：会計時にパスポートを提示してPABLO伝票を受け取り、EUを最後に出る空港・陸路で荷物を預ける前にPABLOキオスクまたは税関窓口で確認を受けます。購入月の翌月から3か月目まで有効。たばこ・石油製品・武器・文化財・サービスは除外です。',
+          zh: '流程：结账时出示护照并领取 PABLO 单据，在最终离开欧盟的机场·陆路口岸托运前，到 PABLO 自助机或海关柜台确认。有效期至购买当月的第三个后续月底。烟草·石油产品·武器·文物·服务不在范围内。' },
+        { ko: '실수령액: 환급대행사(Global Blue·Planet 등)가 부가세의 약 20~45%를 수수료로 떼어요. 표시 금액은 세액의 약 70% 기준 추정이며 실제로는 세액의 55~80%(구매가의 약 9~13%) 범위에서 달라져요.',
+          en: 'Actual payout: operators (Global Blue, Planet, etc.) keep about 20–45% of the VAT as a fee. The shown amount assumes about 70% of the tax; in practice it ranges from 55% to 80% of the tax (about 9–13% of the purchase price).',
+          ja: '実際の受取額：還付代行会社（Global Blue・Planet など）が付加価値税の約20〜45%を手数料として差し引きます。表示額は税額の約70%想定の推定で、実際は税額の55〜80%（購入価格の約9〜13%）の範囲で変わります。',
+          zh: '实际到手：退税代理公司（Global Blue、Planet 等）会扣除增值税的约20~45%作为手续费。所示金额按税额的约70%估算，实际在税额的55~80%（购买价的约9~13%）之间浮动。' }
+      ]
+    },
+    de: {
+      name: { ko: '독일', en: 'Germany', ja: 'ドイツ', zh: '德国' },
+      dl: { ko: '구매 다음 달부터 3개월이 끝나기 전까지 반출', en: 'Export before the end of the 3rd month after the month of purchase', ja: '購入月の翌月から3か月が終わるまでに持ち出し', zh: '购买次月起3个月结束前出境' },
+      method: { ko: '세관 날인 후 판매자 또는 환급대행사 환급', en: 'Customs stamp, then refund from seller or operator', ja: '税関の押印後、販売者または還付代行会社から還付', zh: '海关盖章后由商家或退税代理公司退税' },
+      notes: [
+        { ko: '최소 구매: 영수증(계산서) 1장당 세금 포함 €50.01 이상(2020.1.1부터). 표준 부가세(USt) 19%. EU 밖 거주자(북아일랜드 거주자 제외)이며 3개월 초과 체류 허가가 없어야 해요.',
+          en: 'Minimum purchase: €50.01 or more tax-included per receipt (since 2020.1.1). Standard VAT 19%. You must live outside the EU (Northern Ireland residents excluded) and hold no permit for a stay over 3 months.',
+          ja: '最低購入：レシート（請求書）1枚あたり税込€50.01以上（2020.1.1から）。標準付加価値税（USt）19%。EU外居住者（北アイルランド居住者を除く）で、3か月超の滞在許可がないことが条件です。',
+          zh: '最低购买：每张发票（收据）含税满€50.01（2020.1.1起）。标准增值税（USt）19%。须为非欧盟居民（北爱尔兰居民除外），且不持有超过3个月的居留许可。' },
+        { ko: '절차: 구매 시 여권을 제시하고 수출·구매자 확인서(또는 영수증)를 받아, EU 마지막 출국 세관에서 물건과 함께 제시해 날인받으세요. 구매 다음 달부터 3개월이 끝나기 전에 반출해야 해요. 서비스·차량 부품·연료는 제외돼요.',
+          en: 'Procedure: show your passport at purchase and get the export and purchaser certificate (or invoice); present the goods and form at the final EU customs office for a stamp. Export before the end of the third month after the month of purchase. Services, vehicle parts and fuel are excluded.',
+          ja: '手続き：購入時にパスポートを提示して輸出・購入者証明書（または請求書）を受け取り、EU最後の税関で商品とともに提示して押印を受けます。購入月の翌月から3か月が終わる前に持ち出す必要があります。サービス・車両部品・燃料は除外です。',
+          zh: '流程：购买时出示护照并领取出口·购买者证明（或发票），在最终离开欧盟的海关连同商品一起出示盖章。须在购买次月起3个月结束前带出境。服务·车辆配件·燃料不在范围内。' },
+        { ko: '실수령액: 대행사가 부가세의 약 25~50%를 수수료로 떼어요. 표시 금액은 세액의 약 65% 기준 추정이며 실제로는 세액의 50~75%(구매가의 약 8~12%) 범위예요.',
+          en: 'Actual payout: operators keep about 25–50% of the VAT as a fee. The shown amount assumes about 65% of the tax; in practice it ranges from 50% to 75% of the tax (about 8–12% of the purchase price).',
+          ja: '実際の受取額：代行会社が付加価値税の約25〜50%を手数料として差し引きます。表示額は税額の約65%想定の推定で、実際は税額の50〜75%（購入価格の約8〜12%）の範囲です。',
+          zh: '实际到手：代理公司会扣除增值税的约25~50%作为手续费。所示金额按税额的约65%估算，实际在税额的50~75%（购买价的约8~12%）之间。' }
+      ]
+    },
+    it: {
+      name: { ko: '이탈리아', en: 'Italy', ja: 'イタリア', zh: '意大利' },
+      dl: { ko: '인보이스 발급 달의 다음 달부터 3개월 이내 반출', en: 'Export within 3 months after the month of the invoice', ja: '請求書の発行月の翌月から3か月以内に持ち出し', zh: '发票开具次月起3个月内出境' },
+      method: { ko: 'OTELLO 전자 검증 후 판매자·대행사 환급', en: 'OTELLO digital validation, then seller or operator refund', ja: 'OTELLO 電子検証後、販売者・代行会社から還付', zh: 'OTELLO 电子验证后由商家或代理公司退税' },
+      notes: [
+        { ko: '최소 구매: 인보이스 1장당 세금 포함 €70.01 초과(2024.2.1부터 €154.94에서 인하). 표준 부가세(IVA) 22%. EU 밖 거주자·개인 용도·미사용 물품이어야 해요.',
+          en: 'Minimum purchase: over €70.01 tax-included per invoice (cut from €154.94 on 2024.2.1). Standard VAT (IVA) 22%. For non-EU residents, personal use and unused goods.',
+          ja: '最低購入：請求書1枚あたり税込€70.01超（2024.2.1から€154.94より引き下げ）。標準付加価値税（IVA）22%。EU外居住者・個人的用途・未使用品が条件です。',
+          zh: '最低购买：每张发票含税超过€70.01（2024.2.1起由€154.94下调）。标准增值税（IVA）22%。适用于非欧盟居民、个人自用、未使用商品。' },
+        { ko: '절차: 구매 시 여권을 제시하고 전자 인보이스(OTELLO 코드 포함)를 받아, EU 마지막 출국 공항에서 세관 확인(OTELLO 2.0)을 받으세요. 2026.7.1부터 동일 여권으로 여러 전표를 한 번에 검증할 수 있어요. 인보이스 발급일이 속한 달의 다음 달부터 3개월 안에 EU를 떠나야 해요.',
+          en: 'Procedure: show your passport at purchase and get the electronic invoice (with OTELLO code); get customs validation (OTELLO 2.0) at your final EU exit airport. From 2026.7.1 a single passport validation can cover multiple invoices. Leave the EU within 3 months after the month of the invoice date.',
+          ja: '手続き：購入時にパスポートを提示して電子請求書（OTELLOコード付き）を受け取り、EU最後の出国空港で税関確認（OTELLO 2.0）を受けます。2026.7.1から同一パスポートで複数の伝票を一括検証できます。請求書の発行月の翌月から3か月以内にEUを出る必要があります。',
+          zh: '流程：购买时出示护照并领取电子发票（含 OTELLO 代码），在最终离开欧盟的机场接受海关确认（OTELLO 2.0）。2026.7.1起同一护照可一次验证多张单据。须在发票开具当月的第三个后续月底内离开欧盟。' },
+        { ko: '실수령액: 대행사가 부가세의 약 20~45%를 수수료로 떼어요. 표시 금액은 세액의 약 70% 기준 추정이며 실제로는 세액의 55~80%(구매가의 약 10~14%) 범위예요.',
+          en: 'Actual payout: operators keep about 20–45% of the VAT as a fee. The shown amount assumes about 70% of the tax; in practice it ranges from 55% to 80% of the tax (about 10–14% of the purchase price).',
+          ja: '実際の受取額：代行会社が付加価値税の約20〜45%を手数料として差し引きます。表示額は税額の約70%想定の推定で、実際は税額の55〜80%（購入価格の約10〜14%）の範囲です。',
+          zh: '实际到手：代理公司会扣除增值税的约20~45%作为手续费。所示金额按税额的约70%估算，实际在税额的55~80%（购买价的约10~14%）之间。' }
+      ]
+    },
+    es: {
+      name: { ko: '스페인', en: 'Spain', ja: 'スペイン', zh: '西班牙' },
+      dl: { ko: '구매 후 3개월 이내 EU 출국', en: 'Leave the EU within 3 months of purchase', ja: '購入から3か月以内にEUを出国', zh: '购买后3个月内离开欧盟' },
+      method: { ko: 'DIVA 전자 확인 후 대행사·매장 환급', en: 'DIVA digital validation, then operator or store refund', ja: 'DIVA 電子確認後、代行会社・店舗から還付', zh: 'DIVA 电子确认后由代理公司或商店退税' },
+      notes: [
+        { ko: '최소 구매 없음: 스페인 본토·발레아레스 제도에서 산 개인용 물품은 금액 제한 없이 환급 대상이에요(2018년 이후). 표준 부가세(IVA) 21%. 단, 카나리아 제도·세우타·멜리야에서의 구매는 제외돼요.',
+          en: 'No minimum purchase: personal goods bought in mainland Spain or the Balearic Islands are refundable at any amount (since 2018). Standard VAT (IVA) 21%. Purchases in the Canary Islands, Ceuta and Melilla are excluded.',
+          ja: '最低購入なし：スペイン本土・バレアレス諸島で買った個人用商品は金額制限なく還付対象です（2018年以降）。標準付加価値税（IVA）21%。ただしカナリア諸島・セウタ・メリージャでの購入は除外です。',
+          zh: '无最低购买额：在西班牙本土·巴利阿里群岛购买的个人自用商品不限金额均可退税（2018年起）。标准增值税（IVA）21%。但在加那利群岛·休达·梅利利亚的购买不在范围内。' },
+        { ko: '절차: 매장에서 여권을 제시하고 전자 환급서(DIVA/DER)를 발급받아, EU 출국 공항에서 전자 확인을 받으세요. 승인된 대행사(Global Blue·Planet 등) 또는 매장에서 직접 환급받아요. 구매 후 3개월 안에 EU를 떠나야 해요. 서비스·차량 부품·연료·상업용 물품은 제외돼요.',
+          en: 'Procedure: show your passport at the store and get the electronic refund document (DIVA/DER); validate it electronically at your EU exit airport. Refund via an authorised operator (Global Blue, Planet, etc.) or directly from the store. Leave the EU within 3 months of purchase. Services, vehicle parts, fuel and commercial goods are excluded.',
+          ja: '手続き：店舗でパスポートを提示して電子還付書類（DIVA/DER）を受け取り、EU出国空港で電子的に確認を受けます。認可された代行会社（Global Blue・Planet など）または店舗から直接還付されます。購入から3か月以内にEUを出る必要があります。サービス・車両部品・燃料・商用商品は除外です。',
+          zh: '流程：在商店出示护照并领取电子退税单（DIVA/DER），在离开欧盟的机场完成电子确认。通过授权代理公司（Global Blue、Planet 等）或商店直接退税。须在购买后3个月内离开欧盟。服务·车辆配件·燃料·商用商品不在范围内。' },
+        { ko: '실수령액: 스페인 관광청은 최대 약 15.7%(구매가 기준)까지 받을 수 있다고 안내해요. 표시 금액은 세액의 약 70% 기준 추정이며 실제로는 세액의 50~80%(구매가의 약 9~16%) 범위예요.',
+          en: 'Actual payout: Spain’s tourism board says refunds can reach about 15.7% of the purchase price. The shown amount assumes about 70% of the tax; in practice it ranges from 50% to 80% of the tax (about 9–16% of the purchase price).',
+          ja: '実際の受取額：スペイン観光局は最大で購入価格の約15.7%まで受け取れると案内しています。表示額は税額の約70%想定の推定で、実際は税額の50〜80%（購入価格の約9〜16%）の範囲です。',
+          zh: '实际到手：西班牙旅游局介绍最高可退回约占购买价15.7%的金额。所示金额按税额的约70%估算，实际在税额的50~80%（购买价的约9~16%）之间。' }
+      ]
+    },
+    th: {
+      name: { ko: '태국', en: 'Thailand', ja: 'タイ', zh: '泰国' },
+      dl: { ko: '구매일부터 60일 이내 (국제선 공항)', en: 'Within 60 days of purchase (international airport)', ja: '購入日から60日以内（国際線空港）', zh: '自购买日起60天内（国际机场）' },
+      method: { ko: '공항 세관 확인 후 환급 창구에서 수령', en: 'Airport customs check, then collect at the refund counter', ja: '空港税関確認後、還付窓口で受取', zh: '机场海关查验后在退税柜台领取' },
+      notes: [
+        { ko: '최소 구매: 1일 1매장 세금 포함 2,000바트 이상. 부가세(VAT) 7%(2027.9.30까지 연장). 매장에서 당일 여권 원본을 제시하고 P.P.10 양식과 원본 세금계산서를 받으세요. 총 구매 20,000바트 이상은 체크인 전 세관 검사가 필요해요.',
+          en: 'Minimum purchase: 2,000 THB or more tax-included per store per day. VAT 7% (extended to 2027.9.30). Show your original passport at the store and get the P.P.10 form with original tax invoices the same day. Purchases totalling 20,000 THB or more need a customs check before check-in.',
+          ja: '最低購入：1日1店舗あたり税込2,000バーツ以上。付加価値税（VAT）7%（2027.9.30まで延長）。購入当日に店舗でパスポート原本を提示し、P.P.10用紙と原本の税務請求書を受け取ります。合計20,000バーツ以上はチェックイン前の税関検査が必要です。',
+          zh: '最低购买：同一天同一店铺含税满2,000泰铢。增值税（VAT）7%（延长至2027.9.30）。当天在店里出示护照原件并领取 P.P.10 表格和原始税务发票。合计满20,000泰铢须在值机前接受海关查验。' },
+        { ko: '출국 조건: 구매일부터 60일 안에 국제선 공항으로 출국(육로·해로 불가). 고가품(개당 40,000바트 이상 지정 품목, 휴대품 100,000바트 이상)은 출국장 안에서 한 번 더 검사받아요. 호텔·식사·서비스는 대상이 아니에요.',
+          en: 'Exit conditions: depart by air from an international airport within 60 days of purchase (land and sea exits do not qualify). High-value items (listed items of 40,000 THB+ each, carry-on goods 100,000 THB+) need a second inspection after immigration. Hotels, meals and services are excluded.',
+          ja: '出国条件：購入日から60日以内に国際線空港から出国（陸路・海路は不可）。高額品（1点40,000バーツ以上の指定品目、携帯品は100,000バーツ以上）は出国審査後にもう一度検査を受けます。ホテル・食事・サービスは対象外です。',
+          zh: '出境条件：须在购买日起60天内从国际机场乘机出境（陆路·海路不行）。高价商品（单件40,000泰铢以上的指定商品、随身物品100,000泰铢以上）须在出境审查后再查验一次。酒店·餐饮·服务不在范围内。' },
+        { ko: '환급표: 구매 금액 구간별 정액표(2013.9 시행)로 지급돼요. 예: 2,000바트→80바트, 5,000바트→250바트, 10,000바트→500바트, 100,000바트→5,980바트, 200,000바트 이상은 6.1%. 현금 환급은 100바트 수수료가 차감되고, 표시 금액은 공개된 구간표 시작점을 보간한 추정이에요.',
+          en: 'Refund table: paid from the official banded table (since Sept 2013). Examples: 2,000 THB → 80 THB, 5,000 → 250, 10,000 → 500, 100,000 → 5,980; 200,000 THB and over → 6.1%. Cash refunds deduct a 100 THB fee. The shown amount is an estimate interpolated from the published table’s band starts.',
+          ja: '還付表：購入金額の区分別定額表（2013.9施行）で支払われます。例：2,000バーツ→80バーツ、5,000→250、10,000→500、100,000→5,980、200,000バーツ以上は6.1%。現金還付は100バーツの手数料が差し引かれます。表示額は公開区分表の開始点を補間した推定です。',
+          zh: '退税表：按购买金额分段定额表（2013.9起施行）支付。例如：2,000泰铢→80泰铢，5,000→250，10,000→500，100,000→5,980，200,000泰铢以上为6.1%。现金退税会扣除100泰铢手续费。所示金额为根据公开分段表起点插值的估算。' }
+      ]
+    },
+    sg: {
+      name: { ko: '싱가포르', en: 'Singapore', ja: 'シンガポール', zh: '新加坡' },
+      dl: { ko: '구매일부터 2개월 이내 (창이·셀레타 공항)', en: 'Within 2 months of purchase (Changi or Seletar Airport)', ja: '購入日から2か月以内（チャンギ・セレター空港）', zh: '自购买日起2个月内（樟宜·实里达机场）' },
+      method: { ko: 'eTRS 키오스크 신청 후 카드·알리페이 환급', en: 'Apply at eTRS kiosk; refund to card or Alipay', ja: 'eTRS キオスクで申請、カード・Alipay へ還付', zh: '在 eTRS 自助机申请后退回银行卡或支付宝' },
+      notes: [
+        { ko: '최소 구매: eTRS 참여 매장에서 세금 포함 S$100 이상. 같은 날·같은 매장(GST 등록번호 동일) 영수증을 최대 3장까지 합산할 수 있어요. GST 9%. 만 16세 이상 비시민권·비영주권자, 개인용 미소비 물품이 대상이에요.',
+          en: 'Minimum purchase: S$100 or more tax-included at an eTRS participating retailer. Up to 3 same-day receipts from the same shop (same GST registration number and name) can be combined. GST 9%. For non-citizens/non-PRs aged 16+, personal goods not consumed in Singapore.',
+          ja: '最低購入：eTRS参加店舗で税込S$100以上。同日・同一店舗（GST登録番号が同一）のレシートを最大3枚まで合算できます。GST 9%。16歳以上の非市民・非永住者、個人的用途で未消費の商品が対象です。',
+          zh: '最低购买：在 eTRS 参与店铺含税满 S$100。同一天·同一店铺（GST 注册号相同）最多可合并3张收据。GST 9%。适用于年满16岁的非公民·非永久居民的个人自用、未在新加坡消费的商品。' },
+        { ko: '절차: 구매 시 여권 원본을 제시해 eTRS 전표를 받고, 창이 또는 셀레타 공항 출국장 eTRS 키오스크에서 신청하세요. 구매일부터 2개월 안에 항공으로 출국, 승인 후 12시간 안에 출국, 승인일부터 2개월 안에 환급을 받아야 해요.',
+          en: 'Procedure: show your original passport at purchase for an eTRS transaction, then apply at the eTRS kiosk in the Changi or Seletar departure hall. Depart by air within 2 months of purchase and within 12 hours of approval; collect the refund within 2 months of approval.',
+          ja: '手続き：購入時にパスポート原本を提示してeTRS取引を登録し、チャンギまたはセレター空港の出発ロビーにあるeTRSキオスクで申請します。購入から2か月以内に航空便で出国し、承認から12時間以内に出発、承認日から2か月以内に還付を受け取ります。',
+          zh: '流程：购买时出示护照原件办理 eTRS 登记，然后在樟宜或实里达机场出发大厅的 eTRS 自助机申请。须在购买起2个月内乘机离境、批准后12小时内离境，并在批准日起2个月内领取退税款。' },
+        { ko: '실수령액: IRAS는 고정 수수료율을 정하지 않고 매장·중앙환급대행사(Global Tax Free Pte Ltd)·환급 카운터가 GST에서 수수료를 뺀다고 안내해요. 표시 금액은 GST의 약 80% 기준 추정이며 실제로는 GST의 70~90% 범위예요. 싱가포르에서 소비한 물품·사업용·화물 운송은 제외돼요.',
+          en: 'Actual payout: IRAS sets no fixed fee rate; the retailer, central refund agency (Global Tax Free Pte Ltd) or refund counter deducts a handling fee from the GST. The shown amount assumes about 80% of the GST; in practice it ranges from 70% to 90%. Goods consumed in Singapore, business purchases and freight exports are excluded.',
+          ja: '実際の受取額：IRASは固定手数料率を定めておらず、店舗・中央還付代行会社（Global Tax Free Pte Ltd）・還付カウンターがGSTから手数料を差し引くと案内しています。表示額はGSTの約80%想定の推定で、実際はGSTの70〜90%の範囲です。シンガポールで消費した商品・事業用・貨物輸出は除きます。',
+          zh: '实际到手：IRAS 未规定固定手续费率，由店铺、中央退税代理公司（Global Tax Free Pte Ltd）或退税柜台从 GST 中扣除手续费。所示金额按 GST 的约80%估算，实际在 GST 的70~90%之间。在新加坡消费的商品·商用·货运出口不在范围内。' }
+      ]
+    },
+    uk: {
+      name: { ko: '영국(그레이트브리튼)', en: 'United Kingdom (Great Britain)', ja: 'イギリス（グレートブリテン）', zh: '英国（大不列颠）' },
+      dl: { ko: '—', en: '—', ja: '—', zh: '—' },
+      method: { ko: '—', en: '—', ja: '—', zh: '—' },
+      sum: {
+        ko: '잉글랜드·스코틀랜드·웨일스(그레이트브리튼)에서는 2021.1.1부터 외국인 관광객의 매장 VAT 환급(VAT Retail Export Scheme)과 공항 면세 판매가 폐지되어, 매장에서 산 물품을 직접 들고 귀국할 때는 VAT를 돌려받을 수 없어요. 해외 주소로 직접 배송(수출)하는 경우에만 VAT가 면제될 수 있으며 매장에 문의해야 해요. 북아일랜드는 예외로 비EU 거주자에 대한 VAT 환급이 계속 운영됩니다. (2026.9 기준 · 정책 변경 논의 보도 있음)',
+        en: 'In England, Scotland and Wales (Great Britain), the VAT Retail Export Scheme and airside tax-free sales were withdrawn on 2021.1.1, so overseas visitors cannot reclaim VAT on goods they carry home from shops. VAT relief is possible only when the shop ships the goods directly to an overseas address — ask the retailer. Northern Ireland is the exception: VAT refunds for non-EU visitors continue there. (As of Sept 2026; restoration has been discussed.)',
+        ja: 'イングランド・スコットランド・ウェールズ（グレートブリテン）では2021.1.1から外国人観光客の店舗VAT還付（VAT Retail Export Scheme）と空港免税販売が廃止され、店舗で買った商品を自分で持ち帰る場合はVATを取り戻せません。海外の住所へ直接配送（輸出）する場合のみVAT免除の可能性があり、店舗への確認が必要です。北アイルランドは例外で、非EU居住者へのVAT還付が続いています。（2026.9時点・制度復活の議論報道あり）',
+        zh: '在英格兰·苏格兰·威尔士（大不列颠），自2021.1.1起取消了面向外国游客的店内增值税退税（VAT Retail Export Scheme）和机场免税销售，因此从商店购买并自行带回的商品无法退回增值税。只有在商店直接寄送到海外地址（出口）时才可能免征增值税，需向商家确认。北爱尔兰为例外，继续对非欧盟居民提供增值税退税。（2026.9 基准）'
+      },
+      notes: [
+        { ko: '그레이트브리튼(잉글랜드·스코틀랜드·웨일스): 2021.1.1부터 VAT Retail Export Scheme과 출국장 면세 판매가 폐지되어, 일반 매장 구매 후 공항에서 VAT 환급을 받을 수 없어요.',
+          en: 'Great Britain (England, Scotland, Wales): since 2021.1.1 the VAT Retail Export Scheme and airside tax-free sales were withdrawn, so there is no airport VAT refund after buying in a regular shop.',
+          ja: 'グレートブリテン（イングランド・スコットランド・ウェールズ）：2021.1.1からVAT Retail Export Schemeと出国エリアの免税販売が廃止され、一般店舗での購入後に空港でVAT還付を受けることはできません。',
+          zh: '大不列颠（英格兰·苏格兰·威尔士）：自2021.1.1起取消 VAT Retail Export Scheme 和出境区免税销售，普通商店购物后无法在机场办理增值税退税。' },
+        { ko: '예외: 해외 주소로 직송하는 수출 판매는 VAT 면제가 가능해요(매장 문의). 북아일랜드는 비EU·북아일랜드 밖 거주자 조건으로 VAT 환급이 계속 운영돼요.',
+          en: 'Exception: export sales shipped directly to an overseas address can be VAT-free (ask the retailer). In Northern Ireland, VAT refunds continue for visitors from outside the EU and Northern Ireland.',
+          ja: '例外：海外の住所へ直接配送する輸出販売はVAT免除が可能です（店舗に確認）。北アイルランドでは非EU・北アイルランド外の居住者を対象にVAT還付が続いています。',
+          zh: '例外：直接寄往海外地址的出口销售可免征增值税（请咨询商家）。北爱尔兰继续对非欧盟且不在北爱尔兰居住的访客提供增值税退税。' },
+        { ko: '참고: 2026.9 영국 보수당이 관광객 면세 제도 부활을 공약했으나 아직 시행되지 않았어요. 여행 전 최신 제도를 확인하세요.',
+          en: 'Note: in Sept 2026 the UK Conservatives pledged to restore tax-free shopping, but it has not been implemented. Check the latest rules before you travel.',
+          ja: '参考：2026.9に英国保守党が観光客免税制度の復活を公約しましたが、まだ施行されていません。旅行前に最新制度を確認してください。',
+          zh: '参考：2026.9 英国保守党承诺恢复游客免税制度，但尚未实施。出行前请确认最新规定。' }
+      ]
+    }
+  };
+
+  function t(k) {
+    var v = I18N[state.lang] && I18N[state.lang][k];
+    if (v !== undefined) return v;
+    v = I18N.ko[k];
+    return v !== undefined ? v : k;
+  }
+  function fill(s, o) {
+    return String(s).replace(/\{([a-z]+)\}/g, function (m, k) {
+      return (o && o[k] !== undefined) ? o[k] : m;
+    });
+  }
+  function countryById(id) {
+    for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === id) return COUNTRIES[i];
+    return null;
+  }
+
+  var els = {};
+
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function fmtInt(n) {
+    var x = Number(n);
+    if (!isFinite(x)) x = 0;
+    var v = Math.round(Math.abs(x));
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function yen(n) { return (n < 0 ? '−¥' : '¥') + fmtInt(n); }
+  function won(n) { return (n < 0 ? '−₩' : '₩') + fmtInt(n); }
+  function fmtRate(r) { return String(Math.round(Number(r) * 100) / 100); }
+  function roundDp(n, dp) {
+    if (!isFinite(n)) return 0;
+    if (!dp) return Math.floor(n + 1e-9);
+    return Math.floor(n * 100 + 1e-8) / 100;
+  }
+  function fmtMoney(n, c) {
+    n = Number(n);
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var sym = c ? c.cur : '';
+    if (c && (c.id === 'kr' || c.id === 'th' || c.id === 'jp')) {
+      return (neg ? '−' : '') + sym + fmtInt(Math.round(a));
+    }
+    var v = Math.round(a * 100) / 100;
+    var whole = Math.floor(v + 1e-9);
+    var cents = Math.round((v - whole) * 100);
+    return (neg ? '−' : '') + sym + fmtInt(whole) + '.' + (cents < 10 ? '0' + cents : String(cents));
+  }
+
+  /* ---------- 계산 핵심 ---------- */
+  /* 세금 포함 금액 -> 포함된 세액: 10/110, 8/108, 1/101 (1엔 미만 절사) */
+  function taxIncluded(inc, rate) {
+    inc = Number(inc); rate = Number(rate);
+    if (!isFinite(inc) || inc <= 0 || !isFinite(rate) || rate <= 0) return 0;
+    var t = Math.floor(inc * rate / (100 + rate) + 1e-9);
+    return isFinite(t) ? t : 0;
+  }
+  /* 세금 포함 금액 -> 세전 금액 */
+  function excludedOf(inc, rate) {
+    inc = Number(inc); rate = Number(rate);
+    if (!isFinite(inc) || inc <= 0 || !isFinite(rate) || rate <= 0) return 0;
+    var e = Math.floor(inc * 100 / (100 + rate) + 1e-9);
+    return isFinite(e) ? e : 0;
+  }
+  function afterFee(tax, feePct) {
+    if (tax <= 0) return 0;
+    if (feePct <= 0) return tax;
+    if (feePct >= 100) return 0;
+    return Math.floor(tax * (100 - feePct) / 100 + 1e-9);
+  }
+  function yenToWon(y, rate) {
+    y = Number(y); rate = Number(rate);
+    if (!isFinite(y) || !isFinite(rate) || y <= 0 || rate <= 0) return 0;
+    var w = Math.round((y * rate) / 100 + 1e-9);
+    return isFinite(w) ? w : 0;
+  }
+
+  function scenario(gen, food, foodRate, rate, fee) {
+    gen = clampAmt(gen);
+    food = clampAmt(food);
+    rate = safeRate(rate);
+    fee = clampFee(fee);
+    foodRate = (foodRate === RATE_FOOD_LATE) ? RATE_FOOD_LATE : RATE_FOOD_EARLY;
+    var gTax = taxIncluded(gen, RATE_GEN);
+    var fTax = taxIncluded(food, foodRate);
+    var gExcl = excludedOf(gen, RATE_GEN);
+    var fExcl = excludedOf(food, foodRate);
+    var excl = gExcl + fExcl;
+    var eligible = excl >= THRESHOLD;
+    var gross = gTax + fTax;
+    var gNet = afterFee(gTax, fee);
+    var fNet = afterFee(fTax, fee);
+    var net = eligible ? (gNet + fNet) : 0;
+    return {
+      foodRate: foodRate, gTax: gTax, fTax: fTax, gExcl: gExcl, fExcl: fExcl,
+      excl: excl, eligible: eligible, short: Math.max(0, THRESHOLD - excl),
+      gross: gross, gNet: gNet, fNet: fNet,
+      foodPart: eligible ? fNet : 0,
+      net: net, won: yenToWon(net, rate),
+      feeYen: eligible ? (gross - net) : 0
+    };
+  }
+
+  /* ---------- 일반 국가 계산 ---------- */
+  function interp(anchors, x, step) {
+    step = step || 1;
+    if (x <= anchors[0][0]) return anchors[0][1];
+    var last = anchors[anchors.length - 1];
+    if (x >= last[0]) return last[1];
+    for (var i = 1; i < anchors.length; i++) {
+      if (x <= anchors[i][0]) {
+        var a = anchors[i - 1], b = anchors[i];
+        var ratio = (x - a[0]) / (b[0] - a[0]);
+        return Math.floor((a[1] + (b[1] - a[1]) * ratio) / step) * step;
+      }
+    }
+    return last[1];
+  }
+  function krRefund(amount) {
+    amount = Number(amount);
+    if (!isFinite(amount) || amount < 15000) return 0;
+    if (amount >= 6000000) return Math.floor(taxIncluded(amount, 10) * 0.9 + 1e-9);
+    for (var i = 0; i < KR_TABLE.length; i++) {
+      if (amount >= KR_TABLE[i][0] && amount <= KR_TABLE[i][1]) return KR_TABLE[i][2];
+    }
+    return Math.max(75000, interp(KR_ANCHORS, amount, 100));
+  }
+  function thRefund(amount) {
+    amount = Number(amount);
+    if (!isFinite(amount) || amount < 2000) return 0;
+    if (amount >= 200000) return Math.floor(amount * 0.061 + 1e-9);
+    return Math.max(80, interp(TH_ANCHORS, amount, 10));
+  }
+  function calcGeneric(c, amount) {
+    amount = Number(amount);
+    if (!isFinite(amount) || amount <= 0) amount = 0;
+    var dp = (c.id === 'kr' || c.id === 'th') ? 0 : 2;
+    var tax = 0;
+    if (amount > 0) tax = roundDp(amount * c.rate / (100 + c.rate), dp);
+    var excl = amount > 0 ? roundDp(amount - tax, dp) : 0;
+    var min = c.min || 0;
+    var eligible = amount > 0 && (min <= 0 || amount >= min);
+    var short = (min > 0 && amount < min) ? roundDp(min - amount, dp) : 0;
+    var net = 0, lo = 0, hi = 0, hasRange = false;
+    if (eligible) {
+      if (c.netType === 'kr') {
+        net = krRefund(amount);
+      } else if (c.netType === 'th') {
+        net = Math.max(0, thRefund(amount) - 100);
+      } else {
+        net = roundDp(tax * c.typ, dp);
+        lo = roundDp(tax * c.lo, dp);
+        hi = roundDp(tax * c.hi, dp);
+        hasRange = true;
+      }
+    }
+    return { amount: amount, tax: tax, excl: excl, eligible: eligible, short: short, min: min, net: net, lo: lo, hi: hi, hasRange: hasRange };
+  }
+
+  function autoWhen() {
+    try {
+      var d = new Date();
+      var k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+      if (k >= 20270401 && k < 20290401) return 'late';
+    } catch (e) {}
+    return 'early';
+  }
+  /* 숫자 검증: NaN·Infinity·음수 → 0, 상한 엄격 적용 */
+  function clampAmt(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return 0;
+    n = Math.floor(n);
+    return n > MAX_AMT ? MAX_AMT : n;
+  }
+  function clampAmtFloat(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return 0;
+    n = Math.round(n * 100) / 100;
+    return n > MAX_AMT ? MAX_AMT : n;
+  }
+  function clampFee(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return 0;
+    if (n >= 100) return 100;
+    return Math.round(n * 100) / 100;
+  }
+  function safeRate(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return 0;
+    return n > 100000 ? 100000 : n;
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    when: autoWhen(), gen: 30000, food: 10000, rate: DEFAULT_RATE, fee: 0,
+    lang: DEFAULT_LANG, country: DEFAULT_COUNTRY, amt: 0, filter: 'all', favs: []
+  };
+
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function storeDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  function loadState() {
+    var w = storeGet('tf27.when');
+    if (w === 'early' || w === 'late') state.when = w;
+    var g = storeGet('tf27.gen');
+    if (g !== null) state.gen = clampAmt(String(g).replace(/[^0-9]/g, ''));
+    var f = storeGet('tf27.food');
+    if (f !== null) state.food = clampAmt(String(f).replace(/[^0-9]/g, ''));
+    var r = storeGet('tf27.rate');
+    if (r !== null) { var rr = safeRate(parseFloat(r)); if (rr > 0) state.rate = rr; }
+    var fe = storeGet('tf27.fee');
+    if (fe !== null) { var fn = parseFloat(fe); if (isFinite(fn)) state.fee = clampFee(fn); }
+    var lg = storeGet('tf27.lang');
+    if (lg && LANGS.indexOf(lg) >= 0) state.lang = lg;
+    var cc = storeGet('tf27.country');
+    if (cc && countryById(cc)) state.country = cc;
+    var am = storeGet('tf27.amt');
+    if (am !== null) state.amt = clampAmtFloat(String(am).replace(/[^0-9.]/g, ''));
+    var fl = storeGet('tf27.filter');
+    if (fl === 'fav' || fl === 'all') state.filter = fl;
+    var fv = storeGet('tf27.favs');
+    if (fv) {
+      var list = String(fv).split(',');
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var id = list[i];
+        if (id && countryById(id) && out.indexOf(id) < 0) out.push(id);
+      }
+      state.favs = out;
+    }
+  }
+
+  function cacheEls() {
+    [
+      'segEarly', 'segLate', 'inGen', 'inFood', 'inRate', 'inFee', 'btnReset', 'stamp', 'stampTxt',
+      'heroYen', 'heroWon', 'heroWhen', 'heroBadge', 'heroBadgeTxt', 'heroNote', 'oneLiner',
+      'genEcho', 'foodEcho', 'cmpEYen', 'cmpEWon', 'cmpENote', 'cmpLYen', 'cmpLWon', 'cmpLNote',
+      'diffFoodTxt', 'diffFoodPct', 'diffTotalTxt', 'barE', 'barL', 'feePill',
+      'bGenExcl', 'bFoodExcl', 'bGenE', 'bGenL', 'bFoodE', 'bFoodL', 'bGrossE', 'bGrossL',
+      'bFeeSub', 'bFeeE', 'bFeeL', 'bNetE', 'bNetL', 'bExclE', 'bExclL', 'bOkE', 'bOkL',
+      'langKo', 'langEn', 'langJa', 'langZh', 'btnResetFav', 'btnResetAll',
+      'filterAll', 'filterFav', 'favCount', 'favEmpty', 'jpPanel', 'gPanel', 'gCalcWrap',
+      'gName', 'gMeta', 'gNet', 'gMax', 'gStamp', 'gStampTxt', 'gRange', 'gBadge', 'gBadgeTxt',
+      'gMinBadge', 'gNote', 'gWarn', 'gOneLiner', 'inAmt', 'gCur', 'gAmtSub2', 'gEcho',
+      'gRowTaxV', 'gRowNetV', 'gRowRangeV', 'gRowMinV', 'gRowMethodV', 'gRowDeadlineV',
+      'gNotes', 'gNotice', 'ukBody', 'gSrcWrap'
+    ].forEach(function (id) { els[id] = document.getElementById(id); });
+  }
+
+  /* ---------- 일본 패널: 한 줄 요약 ---------- */
+  function oneLiner(early, late, cur) {
+    if (state.gen <= 0 && state.food <= 0) return t('oneEmpty');
+    if (!cur.eligible) {
+      var tail = fill(t('oneShort'), { excl: fmtInt(cur.excl), short: fmtInt(cur.short) });
+      if (state.when === 'early' && late.eligible) return tail + t('oneShortLater');
+      return tail;
+    }
+    var drop = (early.eligible && late.eligible && early.foodPart > 0)
+      ? Math.round((early.foodPart - late.foodPart) / early.foodPart * 100) : 0;
+    if (state.when === 'late') {
+      if (early.eligible && early.foodPart > late.foodPart) {
+        return fill(t('oneLateDrop'), { a: fmtInt(early.foodPart), b: fmtInt(late.foodPart), drop: drop });
+      }
+      if (!early.eligible && late.eligible) {
+        return fill(t('oneLateCross'), { net: fmtInt(late.net) });
+      }
+      return fill(t('oneLateNet'), { net: fmtInt(late.net) });
+    }
+    if (early.eligible && late.eligible) {
+      if (early.foodPart > 0 && early.foodPart !== late.foodPart) {
+        return fill(t('oneEarlyDrop'), { a: fmtInt(early.foodPart), b: fmtInt(late.foodPart), drop: drop });
+      }
+      if (early.foodPart > 0) {
+        return fill(t('oneEarlyNet'), { net: fmtInt(early.net) });
+      }
+      return fill(t('oneEarlyNetFood'), { net: fmtInt(early.net) });
+    }
+    return fill(t('oneEarlyNet'), { net: fmtInt(early.net) });
+  }
+
+  /* ---------- 일본 패널 렌더 ---------- */
+  function renderJp() {
+    var early = scenario(state.gen, state.food, RATE_FOOD_EARLY, state.rate, state.fee);
+    var late = scenario(state.gen, state.food, RATE_FOOD_LATE, state.rate, state.fee);
+    var cur = state.when === 'late' ? late : early;
+    var isEn = state.lang === 'en';
+
+    els.segEarly.classList.toggle('is-on', state.when === 'early');
+    els.segLate.classList.toggle('is-on', state.when === 'late');
+    els.segEarly.setAttribute('aria-pressed', state.when === 'early' ? 'true' : 'false');
+    els.segLate.setAttribute('aria-pressed', state.when === 'late' ? 'true' : 'false');
+
+    els.heroYen.textContent = yen(cur.net);
+    els.heroWon.textContent = '≈ ' + won(cur.won);
+    els.heroWhen.textContent = state.when === 'late' ? t('heroWhenLate') : t('heroWhenEarly');
+
+    if (cur.eligible) {
+      els.heroBadge.className = 'badge is-ok';
+      els.heroBadgeTxt.textContent = t('badgeOk');
+      els.heroNote.textContent = fill(t('noteOk'), { excl: fmtInt(cur.excl), rate: cur.foodRate });
+    } else {
+      els.heroBadge.className = 'badge is-off';
+      els.heroBadgeTxt.textContent = t('badgeOff');
+      els.heroNote.textContent = fill(t('noteOff'), { excl: fmtInt(cur.excl), short: fmtInt(cur.short) });
+    }
+
+    if (cur.eligible) {
+      els.stamp.classList.remove('is-off');
+      els.stampTxt.textContent = t('stampOk');
+    } else {
+      els.stamp.classList.add('is-off');
+      els.stampTxt.textContent = t('stampOff');
+    }
+    els.stamp.classList.toggle('is-wide', isEn);
+    var popKey = (cur.eligible ? '1' : '0') + state.when + '|' + state.lang;
+    if (els.stamp.getAttribute('data-k') !== popKey) {
+      els.stamp.setAttribute('data-k', popKey);
+      els.stamp.classList.remove('is-pop');
+      void els.stamp.offsetWidth; /* 애니메이션 재시작 */
+      els.stamp.classList.add('is-pop');
+    }
+
+    els.oneLiner.textContent = oneLiner(early, late, cur);
+
+    els.genEcho.textContent = fill(t('echoGen'), { excl: fmtInt(early.gExcl), tax: fmtInt(early.gTax) });
+    els.foodEcho.textContent = fill(t('echoFood'), { e: fmtInt(early.fExcl), l: fmtInt(late.fExcl), et: fmtInt(early.fTax), lt: fmtInt(late.fTax) });
+
+    els.cmpEYen.textContent = yen(early.net);
+    els.cmpEWon.textContent = won(early.won);
+    els.cmpENote.textContent = early.eligible
+      ? fill(t('cmpMix'), { g: fmtInt(early.gNet), f: fmtInt(early.foodPart) })
+      : fill(t('cmpShort'), { excl: fmtInt(early.excl), short: fmtInt(early.short) });
+    els.cmpLYen.textContent = yen(late.net);
+    els.cmpLWon.textContent = won(late.won);
+    els.cmpLNote.textContent = late.eligible
+      ? fill(t('cmpMix'), { g: fmtInt(late.gNet), f: fmtInt(late.foodPart) })
+      : fill(t('cmpShort'), { excl: fmtInt(late.excl), short: fmtInt(late.short) });
+
+    var a = early.foodPart, b = late.foodPart;
+    els.diffFoodTxt.textContent = state.food <= 0
+      ? t('noFood')
+      : '¥' + fmtInt(a) + ' → ¥' + fmtInt(b);
+    var word;
+    if (state.food <= 0) word = t('pctNone');
+    else if (!early.eligible && !late.eligible) word = t('pctNone');
+    else if (!early.eligible && late.eligible) word = t('pctCross');
+    else if (early.eligible && late.eligible) {
+      if (a === 0 && b === 0) word = t('pctSame');
+      else if (a > 0) word = '−' + Math.round((a - b) / a * 100) + '%';
+      else word = '+';
+    } else word = '−100%';
+    els.diffFoodPct.textContent = word;
+    els.diffFoodPct.classList.toggle('is-word', !/^[−+]\d+%$/.test(word));
+
+    var maxBar = Math.max(early.net, late.net, 1);
+    els.barE.style.width = Math.round(early.net / maxBar * 100) + '%';
+    els.barL.style.width = Math.round(late.net / maxBar * 100) + '%';
+
+    var dY = late.net - early.net;
+    var msg;
+    if (dY === 0) {
+      msg = fill(t('diffSameTotal'), { net: fmtInt(early.net) });
+    } else if (dY < 0) {
+      var pct = early.net > 0 ? Math.round(Math.abs(dY) / early.net * 100) : 0;
+      msg = fill(t('diffDownTotal'), { e: fmtInt(early.net), l: fmtInt(late.net), d: yen(dY), pct: pct });
+    } else {
+      msg = fill(t('diffUpTotal'), { e: fmtInt(early.net), l: fmtInt(late.net), d: fmtInt(dY) });
+    }
+    els.diffTotalTxt.textContent = msg;
+
+    els.feePill.textContent = state.fee > 0 ? fill(t('feePill'), { fee: fmtRate(state.fee) }) : t('feeNone');
+    els.bGenExcl.textContent = fill(t('bGenExcl'), { excl: fmtInt(early.gExcl) });
+    els.bFoodExcl.textContent = fill(t('bFoodExcl'), { e: fmtInt(early.fExcl), l: fmtInt(late.fExcl) });
+    els.bGenE.textContent = yen(early.gTax);
+    els.bGenL.textContent = yen(late.gTax);
+    els.bFoodE.textContent = yen(early.fTax);
+    els.bFoodL.textContent = yen(late.fTax);
+    els.bGrossE.textContent = yen(early.gross);
+    els.bGrossL.textContent = yen(late.gross);
+    els.bFeeSub.textContent = fill(t('feeSub'), { fee: fmtRate(state.fee) });
+    els.bFeeE.textContent = early.feeYen > 0 ? '−' + yen(early.feeYen) : '¥0';
+    els.bFeeL.textContent = late.feeYen > 0 ? '−' + yen(late.feeYen) : '¥0';
+    els.bNetE.textContent = yen(early.net);
+    els.bNetL.textContent = yen(late.net);
+    els.bExclE.textContent = '¥' + fmtInt(early.excl);
+    els.bExclL.textContent = '¥' + fmtInt(late.excl);
+    els.bOkE.textContent = early.eligible ? t('okWord') : t('lowWord');
+    els.bOkL.textContent = late.eligible ? t('okWord') : t('lowWord');
+    els.bOkE.className = 'v ' + (early.eligible ? 'ok' : 'off');
+    els.bOkL.className = 'v ' + (late.eligible ? 'ok' : 'off');
+  }
+
+  /* ---------- 국가 선택 바 렌더 ---------- */
+  function renderCountryBar() {
+    var favN = state.favs.length;
+    if (els.favCount) els.favCount.textContent = String(favN);
+    $$('.cty-item').forEach(function (it, i) {
+      var cc = it.getAttribute('data-cc');
+      var favIdx = state.favs.indexOf(cc);
+      var isFav = favIdx >= 0;
+      it.style.order = String(isFav ? favIdx : (1000 + i));
+      it.classList.toggle('is-hide', state.filter === 'fav' && !isFav);
+      var btn = it.querySelector('.cty-btn');
+      if (btn) {
+        var on = state.country === cc;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      var st = it.querySelector('.star-btn');
+      if (st) {
+        st.textContent = isFav ? '★' : '☆';
+        st.classList.toggle('is-fav', isFav);
+        st.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+        var nm = CDATA[cc] ? CDATA[cc].name[state.lang] || CDATA[cc].name.ko : cc;
+        st.setAttribute('aria-label', (isFav ? t('starRemove') : t('starAdd')) + nm);
+      }
+    });
+    els.filterAll.classList.toggle('is-on', state.filter === 'all');
+    els.filterFav.classList.toggle('is-on', state.filter === 'fav');
+    els.filterAll.setAttribute('aria-selected', state.filter === 'all' ? 'true' : 'false');
+    els.filterFav.setAttribute('aria-selected', state.filter === 'fav' ? 'true' : 'false');
+    els.favEmpty.hidden = !(state.filter === 'fav' && favN === 0);
+  }
+
+  /* ---------- 일반 국가 패널 렌더 ---------- */
+  function renderGeneric() {
+    var c = countryById(state.country) || COUNTRIES[0];
+    var isJp = c.kind === 'jp';
+    els.jpPanel.hidden = !isJp;
+    els.gPanel.hidden = isJp;
+    if (isJp) return;
+
+    var cd = CDATA[c.id];
+    var nm = cd.name[state.lang] || cd.name.ko;
+    $$('.src').forEach(function (ul) {
+      var grp = ul.getAttribute('data-src-for');
+      if (grp) ul.hidden = grp !== c.id;
+    });
+
+    els.gName.textContent = c.flag + ' ' + nm;
+
+    var notes = cd.notes ? (cd.notes.map(function (n) { return n[state.lang] || n.ko; })) : [];
+    els.gNotes.textContent = '';
+    notes.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      els.gNotes.appendChild(li);
+    });
+
+    var notice = c.kind === 'notice';
+    els.gNotice.hidden = !notice;
+    els.gCalcWrap.hidden = notice;
+    if (notice) {
+      els.ukBody.textContent = cd.sum ? (cd.sum[state.lang] || cd.sum.ko) : '';
+      return;
+    }
+
+    var r = calcGeneric(c, state.amt);
+    var min = c.min || 0;
+    var amt = r.amount;
+    var dp = (c.id === 'kr' || c.id === 'th') ? 0 : 2;
+
+    els.gCur.textContent = c.cur;
+    els.gAmtSub2.textContent = t('inclWord') + ' · ' + c.code;
+    els.gMeta.textContent = t('rateWord') + ' ' + c.rate + '% · ' + (min > 0 ? t('minWord') + ' ' + fmtMoney(min, c) : t('gMinBadgeNone'));
+
+    els.gNet.textContent = fmtMoney(r.eligible ? r.net : 0, c);
+    els.gMax.textContent = fill(t('gMaxLine'), { max: fmtMoney(r.tax, c) });
+    els.gRange.textContent = !r.eligible ? '—' : (r.hasRange
+      ? fill(t('gRangeLine'), { lo: fmtMoney(r.lo, c), hi: fmtMoney(r.hi, c), lopct: Math.round(c.lo * 100), hipct: Math.round(c.hi * 100) })
+      : t('gRangeTable'));
+
+    els.gBadge.className = 'badge ' + (r.eligible ? 'is-ok' : 'is-off');
+    els.gBadgeTxt.textContent = r.eligible ? t('gBadgeOk') : t('gBadgeLow');
+    els.gMinBadge.textContent = min > 0 ? fill(t('gMinBadge'), { min: fmtMoney(min, c) }) : t('gMinBadgeNone');
+    els.gNote.textContent = fill(t('gNoteLine'), { excl: fmtMoney(r.excl, c), tax: fmtMoney(r.tax, c), rate: c.rate });
+
+    els.gStamp.classList.toggle('is-off', !r.eligible);
+    els.gStampTxt.textContent = r.eligible ? t('gStampOk') : t('gStampLow');
+    els.gStamp.classList.toggle('is-wide', state.lang === 'en');
+
+    if (c.id === 'kr' && amt >= 1000000) {
+      els.gWarn.hidden = false;
+      els.gWarn.textContent = t('krBigWarn');
+    } else {
+      els.gWarn.hidden = true;
+      els.gWarn.textContent = '';
+    }
+
+    if (amt <= 0) els.gOneLiner.textContent = t('gEmpty');
+    else if (!r.eligible) els.gOneLiner.textContent = fill(t('gOneLow'), { country: nm, min: fmtMoney(min, c), short: fmtMoney(r.short, c) });
+    else els.gOneLiner.textContent = fill(t('gOne'), { country: nm, amt: fmtMoney(amt, c), net: fmtMoney(r.net, c), tax: fmtMoney(r.tax, c) });
+
+    els.gEcho.textContent = fill(t('gNoteLine'), { excl: fmtMoney(r.excl, c), tax: fmtMoney(r.tax, c), rate: c.rate });
+
+    els.gRowTaxV.textContent = fmtMoney(r.tax, c);
+    els.gRowNetV.textContent = fmtMoney(r.net, c);
+    els.gRowRangeV.textContent = r.hasRange && r.eligible ? fmtMoney(r.lo, c) + ' ~ ' + fmtMoney(r.hi, c) : (r.eligible ? t('gRangeTable') : '—');
+    if (min > 0) {
+      els.gRowMinV.textContent = r.eligible
+        ? fill(t('gMinOk'), { min: fmtMoney(min, c) })
+        : fill(t('gMinLow'), { short: fmtMoney(r.short, c) });
+    } else {
+      els.gRowMinV.textContent = t('gMinRowNone');
+    }
+    els.gRowMethodV.textContent = cd.method[state.lang] || cd.method.ko;
+    els.gRowDeadlineV.textContent = cd.dl[state.lang] || cd.dl.ko;
+  }
+
+  function render() {
+    renderJp();
+    renderCountryBar();
+    renderGeneric();
+  }
+
+  /* ---------- 언어 ---------- */
+  function applyLang() {
+    var root = document.documentElement;
+    root.setAttribute('lang', state.lang === 'zh' ? 'zh-CN' : state.lang);
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('.lang-btn').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === state.lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.cty-item').forEach(function (it) {
+      var cc = it.getAttribute('data-cc');
+      var nm = it.querySelector('.cty-nm');
+      if (nm && CDATA[cc]) nm.textContent = CDATA[cc].name[state.lang] || CDATA[cc].name.ko;
+    });
+    var cm = document.getElementById('copyMsg');
+    if (cm) cm.textContent = '';
+    render();
+  }
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) l = DEFAULT_LANG;
+    state.lang = l;
+    storeSet('tf27.lang', l);
+    applyLang();
+  }
+
+  /* ---------- 조작 ---------- */
+  function setWhen(w) {
+    state.when = (w === 'late') ? 'late' : 'early';
+    storeSet('tf27.when', state.when);
+    render();
+  }
+  function setCountry(cc) {
+    if (!countryById(cc)) return;
+    state.country = cc;
+    storeSet('tf27.country', cc);
+    render();
+  }
+  function setFilter(f) {
+    state.filter = (f === 'fav') ? 'fav' : 'all';
+    storeSet('tf27.filter', state.filter);
+    render();
+  }
+  function saveFavs() {
+    if (state.favs.length) storeSet('tf27.favs', state.favs.join(','));
+    else storeDel('tf27.favs');
+  }
+  function toggleFav(cc) {
+    if (!countryById(cc)) return;
+    var i = state.favs.indexOf(cc);
+    if (i >= 0) {
+      state.favs.splice(i, 1);
+      saveFavs();
+      if (state.filter === 'fav' && state.country === cc) {
+        if (state.favs.length) {
+          state.country = state.favs[0];
+          storeSet('tf27.country', state.country);
+        } else {
+          state.filter = 'all';
+          storeDel('tf27.filter');
+        }
+      }
+    } else {
+      state.favs.push(cc);
+      saveFavs();
+    }
+    render();
+  }
+  function resetFavs() {
+    state.favs = [];
+    storeDel('tf27.favs');
+    if (state.filter === 'fav') {
+      state.filter = 'all';
+      storeDel('tf27.filter');
+    }
+    render();
+  }
+  function resetAll() {
+    state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
+    state.when = autoWhen(); state.country = DEFAULT_COUNTRY; state.amt = 0; state.filter = 'all';
+    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when', 'tf27.country', 'tf27.amt', 'tf27.filter', 'tf27.ask'].forEach(storeDel);
+    els.inGen.value = String(state.gen);
+    els.inFood.value = String(state.food);
+    els.inRate.value = fmtRate(state.rate);
+    els.inFee.value = fmtRate(state.fee);
+    els.inAmt.value = '';
+    render();
+  }
+
+  function cleanDigits(v, max) {
+    var s = String(v == null ? '' : v).trim();
+    if (s.indexOf('-') >= 0 || s.indexOf('\u2212') >= 0) return '';
+    return s.replace(/[^0-9]/g, '').slice(0, max);
+  }
+  function cleanDecimal(v, max) {
+    var s = String(v == null ? '' : v).trim();
+    if (s.indexOf('-') >= 0 || s.indexOf('\u2212') >= 0) return '';
+    s = s.replace(',', '.').replace(/[^0-9.]/g, '');
+    var p = s.split('.');
+    if (p.length > 2) s = p[0] + '.' + p.slice(1).join('');
+    if (s.length > max) s = s.slice(0, max);
+    return s;
+  }
+  function cleanAmtStr(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (s.indexOf('-') >= 0 || s.indexOf('\u2212') >= 0) return '';
+    s = s.replace(/[^0-9.]/g, '');
+    var p = s.split('.');
+    if (p.length > 2) s = p[0] + '.' + p.slice(1).join('');
+    var q = s.split('.');
+    if (q[0].length > 8) q[0] = q[0].slice(0, 8);
+    if (q.length > 1) q[1] = q[1].slice(0, 2);
+    s = q.join('.');
+    return s;
+  }
+  function fmtAmtInput(n) { return String(Math.round(Number(n) * 100) / 100); }
+
+  function bind() {
+    els.segEarly.addEventListener('click', function () { setWhen('early'); });
+    els.segLate.addEventListener('click', function () { setWhen('late'); });
+
+    [els.langKo, els.langEn, els.langJa, els.langZh].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+    $$('.cty-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setCountry(b.getAttribute('data-cc')); });
+    });
+    $$('.star-btn').forEach(function (b) {
+      b.addEventListener('click', function () { toggleFav(b.getAttribute('data-fav')); });
+    });
+    els.filterAll.addEventListener('click', function () { setFilter('all'); });
+    els.filterFav.addEventListener('click', function () { setFilter('fav'); });
+    els.btnResetFav.addEventListener('click', resetFavs);
+    els.btnResetAll.addEventListener('click', resetAll);
+
+    els.inGen.addEventListener('input', function () {
+      var d = cleanDigits(els.inGen.value, 8);
+      if (String(els.inGen.value) !== d) els.inGen.value = d;
+      state.gen = clampAmt(d === '' ? 0 : parseInt(d, 10));
+      storeSet('tf27.gen', d);
+      render();
+    });
+    els.inFood.addEventListener('input', function () {
+      var d = cleanDigits(els.inFood.value, 8);
+      if (String(els.inFood.value) !== d) els.inFood.value = d;
+      state.food = clampAmt(d === '' ? 0 : parseInt(d, 10));
+      storeSet('tf27.food', d);
+      render();
+    });
+    els.inRate.addEventListener('input', function () {
+      var s = cleanDecimal(els.inRate.value, 8);
+      if (String(els.inRate.value) !== s) els.inRate.value = s;
+      var v = parseFloat(s);
+      if (isFinite(v) && v > 0) {
+        state.rate = safeRate(v);
+        storeSet('tf27.rate', s);
+        render();
+      }
+    });
+    els.inRate.addEventListener('blur', function () {
+      els.inRate.value = fmtRate(state.rate);
+    });
+    els.inFee.addEventListener('input', function () {
+      var s = cleanDecimal(els.inFee.value, 4);
+      if (String(els.inFee.value) !== s) els.inFee.value = s;
+      var v = parseFloat(s);
+      if (!isFinite(v)) v = 0;
+      state.fee = clampFee(v);
+      storeSet('tf27.fee', s === '' ? '0' : String(state.fee));
+      render();
+    });
+    els.inFee.addEventListener('blur', function () {
+      els.inFee.value = fmtRate(state.fee);
+    });
+
+    els.inAmt.addEventListener('input', function () {
+      var s = cleanAmtStr(els.inAmt.value);
+      if (String(els.inAmt.value) !== s) els.inAmt.value = s;
+      var v = parseFloat(s);
+      state.amt = clampAmtFloat(s === '' ? 0 : v);
+      storeSet('tf27.amt', s);
+      render();
+    });
+
+    $$('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var g = clampAmt(c.getAttribute('data-gen') || 0);
+        var f = clampAmt(c.getAttribute('data-food') || 0);
+        state.gen = g; state.food = f;
+        els.inGen.value = String(g); els.inFood.value = String(f);
+        storeSet('tf27.gen', String(g)); storeSet('tf27.food', String(f));
+        render();
+      });
+    });
+
+    els.btnReset.addEventListener('click', function () {
+      state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
+      state.when = autoWhen();
+      ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when'].forEach(storeDel);
+      els.inGen.value = String(state.gen);
+      els.inFood.value = String(state.food);
+      els.inRate.value = fmtRate(state.rate);
+      els.inFee.value = fmtRate(state.fee);
+      render();
+    });
+  }
+
+  function boot() {
+    cacheEls();
+    loadState();
+    els.inGen.value = String(state.gen);
+    els.inFood.value = String(state.food);
+    els.inRate.value = fmtRate(state.rate);
+    els.inFee.value = fmtRate(state.fee);
+    els.inAmt.value = state.amt > 0 ? fmtAmtInput(state.amt) : '';
+
+    var root = document.documentElement;
+    var dark = false;
+    try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) {}
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+    bind();
+    applyLang();
+
+    window.__tf = {
+      state: state, scenario: scenario, taxIncluded: taxIncluded, excludedOf: excludedOf,
+      afterFee: afterFee, yenToWon: yenToWon, clampAmt: clampAmt, clampFee: clampFee,
+      safeRate: safeRate, render: render, renderJp: renderJp, applyLang: applyLang, setLang: setLang,
+      setCountry: setCountry, setFilter: setFilter, toggleFav: toggleFav, resetFavs: resetFavs,
+      calcGeneric: calcGeneric, krRefund: krRefund, thRefund: thRefund, fmtMoney: fmtMoney,
+      countryById: countryById, countries: COUNTRIES, i18n: I18N, cdata: CDATA, t: t, fill: fill
+    };
+  }
+
+  boot();
+
+
+    /* ---------- AI 질문 문장 1탭 복사 (공개 웹 전용) ---------- */
+  var AI_TEXTS = {
+    ko: {
+      jpHead: '일본 면세 사후환급(2027년 식료품 소비세 1%) 계산 결과를 확인해 줘.',
+      jpPeriod: '- 여행 시기: {when}',
+      jpWhenEarly: '2027.03.31까지 구매 (식료품 8% 기준)',
+      jpWhenLate: '2027.04.01 이후 구매 (식료품 1% 기준)',
+      jpGen: '- 일반 물품(10%): ¥{gen} → 세전 ¥{excl} · 세액 ¥{tax}',
+      jpFood: '- 식료품(8%→1%): ¥{food} → 세전 ¥{e} / ¥{l} · 세액 ¥{et} / ¥{lt}',
+      jpRate: '- 환율: 100엔 = ₩{rate} · 수수료율 {fee}%',
+      jpRefund: '- 예상 환급액: ¥{net} (≈ ₩{won}) · {elig} (세전 합계 ¥{excl})',
+      jpEligible: '면세 가능', jpNotEligible: '면세 대상 아님',
+      jpCompare: '- 4월 1일 전: ¥{e} (₩{ew}) / 4월 1일 후: ¥{l} (₩{lw})',
+      jpAsk: '이 조건에서 5,000엔 기준·세관 확인·수수료에서 놓치기 쉬운 점과, 최종 시행령에 따라 달라질 수 있는 부분을 알려 줘. (확인일 2026-12-16 기준)',
+      gHead: '{country} 면세 환급 계산 결과를 확인해 줘.',
+      gAmt: '- 구매 금액(세금 포함): {amt}',
+      gRate: '- 세율: {rate}% · 최소 구매: {min}',
+      gTax: '- 포함된 세액(이론상 최대): {tax}',
+      gRefund: '- 예상 환급액(수수료 차감 후 추정): {net}',
+      gRange: ' (예상 범위 {lo} ~ {hi})', gLow: ' · 최소 구매 미달',
+      gMethod: '- 환급 방식: {method} · 반출 기한: {dl}',
+      gNotice: '- 이 국가는 매장 VAT 환급 제도가 없습니다(해외 직송 수출만 가능).',
+      gAsk: '이 조건에서 2026-12-16 기준 규정으로 환급 절차와 놓치기 쉬운 주의점, 절약 팁을 알려 줘.'
+    },
+    en: {
+      jpHead: 'Please review my Japan tax-free refund estimate (2027 food consumption tax cut to 1%).',
+      jpPeriod: '- Purchase period: {when}',
+      jpWhenEarly: 'purchases up to 2027.03.31 (food 8%)',
+      jpWhenLate: 'purchases from 2027.04.01 (food 1%)',
+      jpGen: '- General goods (10%): ¥{gen} → pre-tax ¥{excl} · tax ¥{tax}',
+      jpFood: '- Food (8%→1%): ¥{food} → pre-tax ¥{e} / ¥{l} · tax ¥{et} / ¥{lt}',
+      jpRate: '- Exchange rate: 100 JPY = ₩{rate} · Fee {fee}%',
+      jpRefund: '- Estimated refund: ¥{net} (≈ ₩{won}) · {elig} (pre-tax total ¥{excl})',
+      jpEligible: 'eligible for tax-free', jpNotEligible: 'not eligible',
+      jpCompare: '- Before Apr 1: ¥{e} (₩{ew}) / From Apr 1: ¥{l} (₩{lw})',
+      jpAsk: 'What should I watch out for with the ¥5,000 threshold, customs confirmation and fees, and which parts may change under the final enforcement decree? (Checked 2026-12-16)',
+      gHead: 'Please check my tax-free refund estimate for {country}.',
+      gAmt: '- Purchase amount (tax included): {amt}',
+      gRate: '- Tax rate: {rate}% · Minimum purchase: {min}',
+      gTax: '- Tax included (theoretical max): {tax}',
+      gRefund: '- Estimated refund (after fees): {net}',
+      gRange: ' (estimated range {lo} ~ {hi})', gLow: ' · below minimum',
+      gMethod: '- Refund method: {method} · Export deadline: {dl}',
+      gNotice: '- This country has no in-store VAT refund scheme for visitors (only direct export shipping may be VAT-free).',
+      gAsk: 'Based on the rules as of 2026-12-16, tell me the refund steps, common pitfalls and money-saving tips for this case.'
+    },
+    ja: {
+      jpHead: '日本の免税事後還付（2027年 食料品消費税1%）の計算結果を確認してください。',
+      jpPeriod: '- 購入時期: {when}',
+      jpWhenEarly: '2027.03.31までの購入（食料品8%基準）',
+      jpWhenLate: '2027.04.01以降の購入（食料品1%基準）',
+      jpGen: '- 一般物品(10%): ¥{gen} → 税抜 ¥{excl}・税額 ¥{tax}',
+      jpFood: '- 食料品(8%→1%): ¥{food} → 税抜 ¥{e} / ¥{l}・税額 ¥{et} / ¥{lt}',
+      jpRate: '- 為替レート: 100円 = ₩{rate}・手数料率 {fee}%',
+      jpRefund: '- 予想還付額: ¥{net}（≈ ₩{won}）・{elig}（税抜合計 ¥{excl}）',
+      jpEligible: '免税可能', jpNotEligible: '免税対象外',
+      jpCompare: '- 4月1日前: ¥{e}（₩{ew}）/ 4月1日以降: ¥{l}（₩{lw}）',
+      jpAsk: 'この条件で、5,000円基準・税関確認・手数料で見落としやすい点と、最終施行令で変わり得る点を教えてください。（確認日 2026-12-16基準）',
+      gHead: '{country} の免税還付の計算結果を確認してください。',
+      gAmt: '- 購入金額（税込）: {amt}',
+      gRate: '- 税率: {rate}%・最低購入金額: {min}',
+      gTax: '- 含まれる税額（理論上の上限）: {tax}',
+      gRefund: '- 予想還付額（手数料差引後の推定）: {net}',
+      gRange: '（予想範囲 {lo}〜{hi}）', gLow: '・最低購入金額に不足',
+      gMethod: '- 還付方法: {method}・持ち出し期限: {dl}',
+      gNotice: '- この国には店舗でのVAT還付制度がありません（海外への直接配送輸出のみ免税の場合あり）。',
+      gAsk: '2026-12-16基準のルールで、この条件の還付手続きと見落としやすい注意点、節約のコツを教えてください。'
+    },
+    zh: {
+      jpHead: '请核对我的日本免税事后退税（2027年食品消费税1%）计算结果。',
+      jpPeriod: '- 旅行时间：{when}',
+      jpWhenEarly: '2027.03.31前购买（食品8%标准）',
+      jpWhenLate: '2027.04.01起购买（食品1%标准）',
+      jpGen: '- 一般商品(10%)：¥{gen} → 不含税 ¥{excl} · 税额 ¥{tax}',
+      jpFood: '- 食品(8%→1%)：¥{food} → 不含税 ¥{e} / ¥{l} · 税额 ¥{et} / ¥{lt}',
+      jpRate: '- 汇率：100日元 = ₩{rate} · 手续费率 {fee}%',
+      jpRefund: '- 预计退税额：¥{net}（≈ ₩{won}）· {elig}（不含税合计 ¥{excl}）',
+      jpEligible: '可退税', jpNotEligible: '不属退税对象',
+      jpCompare: '- 4月1日前：¥{e}（₩{ew}）/ 4月1日后：¥{l}（₩{lw}）',
+      jpAsk: '按此条件，5,000日元标准、海关确认、手续费方面有哪些容易忽略的地方？最终施行令可能有哪些变化？（核对日 2026-12-16）',
+      gHead: '请核对我的 {country} 免税退税计算结果。',
+      gAmt: '- 购买金额（含税）：{amt}',
+      gRate: '- 税率：{rate}% · 最低购买金额：{min}',
+      gTax: '- 所含税额（理论最高）：{tax}',
+      gRefund: '- 预计退税额（扣除手续费后估算）：{net}',
+      gRange: '（预计范围 {lo} ~ {hi}）', gLow: ' · 未达最低金额',
+      gMethod: '- 退税方式：{method} · 出境期限：{dl}',
+      gNotice: '- 该国没有店内增值税退税制度（仅直接寄送海外的出口可能免税）。',
+      gAsk: '按2026-12-16的规则，请告诉我这个条件下退税的流程、容易忽略的注意事项和省钱技巧。'
+    }
+  };
+
+  function buildAiText() {
+    var c = countryById(state.country) || COUNTRIES[0];
+    var P = AI_TEXTS[state.lang] || AI_TEXTS.ko;
+    var lines = [];
+    if (c.kind === 'jp') {
+      var early = scenario(state.gen, state.food, RATE_FOOD_EARLY, state.rate, state.fee);
+      var late = scenario(state.gen, state.food, RATE_FOOD_LATE, state.rate, state.fee);
+      var cur = state.when === 'late' ? late : early;
+      lines.push(P.jpHead);
+      lines.push(fill(P.jpPeriod, { when: state.when === 'late' ? P.jpWhenLate : P.jpWhenEarly }));
+      lines.push(fill(P.jpGen, { gen: fmtInt(state.gen), excl: fmtInt(early.gExcl), tax: fmtInt(early.gTax) }));
+      lines.push(fill(P.jpFood, { food: fmtInt(state.food), e: fmtInt(early.fExcl), l: fmtInt(late.fExcl), et: fmtInt(early.fTax), lt: fmtInt(late.fTax) }));
+      lines.push(fill(P.jpRate, { rate: fmtRate(state.rate), fee: fmtRate(state.fee) }));
+      lines.push(fill(P.jpRefund, { net: fmtInt(cur.net), won: fmtInt(cur.won), elig: cur.eligible ? P.jpEligible : P.jpNotEligible, excl: fmtInt(cur.excl) }));
+      lines.push(fill(P.jpCompare, { e: fmtInt(early.net), ew: fmtInt(early.won), l: fmtInt(late.net), lw: fmtInt(late.won) }));
+      lines.push(P.jpAsk);
+      return lines.join('\n');
+    }
+    var nm = CDATA[c.id].name[state.lang] || CDATA[c.id].name.ko;
+    lines.push(fill(P.gHead, { country: nm }));
+    if (c.kind === 'notice') {
+      lines.push(P.gNotice);
+      lines.push(P.gAsk);
+      return lines.join('\n');
+    }
+    var r = calcGeneric(c, state.amt);
+    var minTxt = c.min > 0 ? fmtMoney(c.min, c) : '—';
+    lines.push(fill(P.gAmt, { amt: fmtMoney(r.amount, c) }));
+    lines.push(fill(P.gRate, { rate: c.rate, min: minTxt }));
+    lines.push(fill(P.gTax, { tax: fmtMoney(r.tax, c) }));
+    var ref = fill(P.gRefund, { net: fmtMoney(r.eligible ? r.net : 0, c) });
+    if (!r.eligible) ref += P.gLow;
+    else if (r.hasRange) ref += fill(P.gRange, { lo: fmtMoney(r.lo, c), hi: fmtMoney(r.hi, c) });
+    lines.push(ref);
+    lines.push(fill(P.gMethod, { method: CDATA[c.id].method[state.lang] || CDATA[c.id].method.ko, dl: CDATA[c.id].dl[state.lang] || CDATA[c.id].dl.ko }));
+    lines.push(P.gAsk);
+    return lines.join('\n');
+  }
+
+  function copyToClipboard(text, done) {
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        try { if (typeof ta.focus === 'function') ta.focus(); if (typeof ta.select === 'function') ta.select(); } catch (e) {}
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+        try { document.body.removeChild(ta); } catch (e) {}
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') { p.then(function () { done(true); }, fallback); return; }
+        done(true); return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  function onCopyAi() {
+    var btn = document.getElementById('btnCopyAi');
+    var msg = document.getElementById('copyMsg');
+    var text = buildAiText();
+    copyToClipboard(text, function (ok) {
+      if (msg) msg.textContent = ok ? t('aiCopied') : t('aiCopyFail');
+      if (btn) btn.classList.toggle('is-ok', !!ok);
+    });
+  }
+
+  (function () {
+    var btn = document.getElementById('btnCopyAi');
+    if (btn) btn.addEventListener('click', onCopyAi);
+  })();
+
+  window.__webAi = { buildAiText: buildAiText, copyToClipboard: copyToClipboard, onCopyAi: onCopyAi };
+})();
+</script>
+</body>
+</html>
