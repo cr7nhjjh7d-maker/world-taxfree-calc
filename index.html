@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -375,6 +375,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   padding:11px 13px;font-size:11px;line-height:1.62;color:var(--ink2);
 }
 .disc b{display:inline-block;font-size:11.5px;color:var(--ink);margin-bottom:2px}
+.disc-short{margin-top:6px;font-weight:700;color:var(--ink)}
 .src{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.45}
 .src a{text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 .src span{color:var(--muted);font-family:var(--mono);font-size:9.5px;margin-left:4px;white-space:nowrap}
@@ -404,6 +405,80 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
 .src{gap:0}
 .src li{display:flex;flex-wrap:wrap;align-items:center;min-height:44px}
 .src a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- 실시간 환율 ---------- */
+.rate-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-live{
+  appearance:none;-webkit-appearance:none;border:1px solid var(--line2);background:var(--paper2);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  font-size:12px;font-weight:700;padding:0 14px;border-radius:999px;line-height:1.25;white-space:nowrap;
+  transition:transform .1s,border-color .15s;
+}
+.btn-live:active{transform:scale(.97)}
+.btn-live[disabled]{opacity:.55}
+.rate-msg{flex:1 1 160px;min-width:0;font-size:10.5px;line-height:1.5;color:var(--muted);margin:0}
+.rate-msg.is-ok{color:var(--ok);font-weight:600}
+.rate-msg.is-warn{color:var(--warn);font-weight:600}
+
+/* ---------- 영수증 장바구니 ---------- */
+.cart-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cart-add{
+  appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 auto;
+  font-size:13px;font-weight:700;padding:0 16px;border-radius:12px;line-height:1.25;
+}
+.cart-add:active{transform:scale(.98)}
+.cart-add[disabled]{opacity:.5}
+.cart-msg{font-size:11.5px;font-weight:600;color:var(--ok);margin:7px 0 0;line-height:1.45}
+.cart-msg:empty{display:none}
+.cart-msg.is-err{color:var(--warn)}
+.cart-empty{font-size:12px;color:var(--ink2);line-height:1.55;margin:10px 0 0;background:var(--paper2);border:1px dashed var(--line2);border-radius:12px;padding:10px 12px}
+.cart-list{list-style:none;padding:0;margin:8px 0 0}
+.cart-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.cart-item:first-child{border-top:0}
+.cart-idx{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--red);color:var(--paper);
+  font-family:var(--num);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1;
+}
+.cart-item-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cart-item-amt{font-family:var(--num);font-size:19px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.cart-item-sub{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.cart-item-sub.is-low{color:var(--warn);font-weight:600}
+.cart-del{
+  flex:0 0 auto;width:44px;height:44px;border:1px solid var(--line2);background:var(--paper2);color:var(--ink2);
+  border-radius:12px;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.cart-del:active{transform:scale(.95);border-color:var(--red);color:var(--red)}
+.cart-sum{margin-top:10px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:8px 12px 10px}
+.cs-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--ink2)}
+.cs-row span{min-width:0}
+.cs-val{font-family:var(--num);font-size:18px;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}
+.cs-val.big{font-size:27px;color:var(--ok)}
+.cs-val.big.off{color:var(--warn)}
+.cs-val.ok{color:var(--ok)}
+.cs-val.off{color:var(--warn)}
+.cs-won{font-family:var(--mono);font-size:10.5px;color:var(--ink2);margin:6px 0 0;line-height:1.5}
+.cart-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin:7px 0 0;word-break:keep-all}
+
+/* ---------- 백업 · 복원 ---------- */
+.bk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn-bk{
+  appearance:none;-webkit-appearance:none;border:1px solid var(--line2);background:var(--paper2);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 140px;min-height:44px;
+  font-size:12.5px;font-weight:700;padding:0 12px;border-radius:12px;line-height:1.3;text-align:center;cursor:pointer;
+}
+.btn-bk.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-bk:active{transform:scale(.98)}
+.bk-lab{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin:12px 0 0}
+.bk-in{
+  display:block;width:100%;min-height:70px;margin-top:5px;border:1.5px solid var(--line2);border-radius:12px;
+  background:var(--paper2);padding:9px 10px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink);
+  resize:vertical;word-break:break-all;
+}
+.bk-in:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.bk-msg{font-size:11.5px;font-weight:600;color:var(--ok);margin:7px 0 0;line-height:1.5;word-break:keep-all}
+.bk-msg:empty{display:none}
+.bk-msg.is-err{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -558,8 +633,13 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
           <span class="opt-in"><input id="inFee" type="text" inputmode="decimal" autocomplete="off" maxlength="4" aria-label="환급액에서 차감할 수수료율(%)" data-i18n-aria="ariaFee"><span class="unit">%</span></span>
         </label>
       </div>
+      <div class="rate-live">
+        <button type="button" class="btn-live" id="btnLiveRate" data-i18n="rateLiveBtn">🔄 실시간 환율 불러오기</button>
+        <p class="rate-msg" id="rateLiveMsg" role="status" aria-live="polite"></p>
+      </div>
       <p class="hint" data-i18n="hint">기본 환율 825.58원 = 2026-12-16 한국수출입은행 매매기준율(100엔). 직접 고쳐도 돼요. 수수료율은 환급액 기준 단순 계산이며, 매장에 따라 세전 가격·세액·건당 정액 기준으로 다를 수 있어요.</p>
     </section>
+    <div id="cartSlotJp"></div>
 
     <section class="card" aria-labelledby="h-cmp">
       <div class="card-h">
@@ -690,6 +770,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
         </div>
         <p class="f-echo" id="gEcho">세전 ₩0 · 세액 ₩0 (10%)</p>
       </section>
+      <div id="cartSlotG"></div>
 
       <section class="card" aria-labelledby="h-gdet">
         <div class="card-h"><h2 id="h-gdet" data-i18n="gDetTitle">환급 상세</h2><span class="pill" data-i18n="gPill">2026.12 기준</span></div>
@@ -756,10 +837,56 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     </section>
   </div>
 
+  <!-- ===================== RECEIPT CART (공용 · 현재 국가 기준) ===================== -->
+  <section class="card cart-card" id="cartCard" aria-labelledby="h-cart" hidden>
+    <div class="card-h">
+      <h2 id="h-cart" data-i18n="cartTitle">🧾 영수증 장바구니</h2>
+      <span class="pill" id="cartCount">0</span>
+    </div>
+    <p class="card-sub" data-i18n="cartSub">가게·영수증을 여러 장 담아 합계로 면세 최소 기준과 총 환급액·실부담액을 확인해요.</p>
+    <div class="cart-actions">
+      <button type="button" class="cart-add" id="btnAddReceipt" data-i18n="cartAdd">+ 영수증 추가</button>
+      <button type="button" class="linkbtn" id="btnClearCart" data-i18n="cartClear">장바구니 비우기</button>
+    </div>
+    <p class="cart-msg" id="cartMsg" role="status" aria-live="polite"></p>
+    <ul class="cart-list" id="cartList"></ul>
+    <p class="cart-empty" id="cartEmpty" data-i18n="cartEmpty">아직 담은 영수증이 없어요. 금액을 입력하고 "+ 영수증 추가"를 눌러 보세요.</p>
+    <div class="cart-sum" id="cartSum" hidden>
+      <div class="cs-row"><span data-i18n="cartTotalPaid">합계 금액 (세금 포함)</span><b class="cs-val" id="csPaid">—</b></div>
+      <div class="cs-row"><span data-i18n="cartMinLabel">면세 최소 기준 (합계)</span><b class="cs-val" id="csMin">—</b></div>
+      <div class="cs-row"><span data-i18n="cartTotalRefund">총 예상 환급액</span><b class="cs-val big" id="csRefund">—</b></div>
+      <div class="cs-row"><span data-i18n="cartTotalOut">총 실부담액 (환급 반영)</span><b class="cs-val" id="csOut">—</b></div>
+      <p class="cs-won" id="csWon" hidden></p>
+      <p class="cart-note" id="cartNote"></p>
+    </div>
+  </section>
+
+  <!-- ===================== 내 설정 백업 · 복원 ===================== -->
+  <section class="card bk-card" id="backupCard" aria-labelledby="h-backup">
+    <div class="card-h">
+      <h2 id="h-backup" data-i18n="bkTitle">💾 내 설정 백업 · 복원</h2>
+      <span class="pill" data-i18n="bkPill">로그인 없음 · 무료</span>
+    </div>
+    <p class="card-sub" data-i18n="bkSub">즐겨찾기 국가·영수증 장바구니·환율·수수료를 JSON 파일이나 짧은 코드로 보관하고 되돌려요. 서버로 보내지 않고 이 화면에서만 처리해요.</p>
+    <div class="bk-row">
+      <button type="button" class="btn-bk primary" id="btnBkFile" data-i18n="bkFileSave">⬇️ JSON 파일로 저장</button>
+      <button type="button" class="btn-bk" id="btnBkCode" data-i18n="bkCodeCopy">📋 백업 코드 복사</button>
+    </div>
+    <label class="bk-lab" for="bkInput" data-i18n="bkInputLab">백업 코드 또는 JSON 붙여넣기</label>
+    <textarea id="bkInput" class="bk-in" rows="2" spellcheck="false" autocomplete="off" maxlength="20000" data-i18n-ph="bkPh" placeholder="TF1-… 또는 {&quot;app&quot;:&quot;taxfree&quot;,…}"></textarea>
+    <div class="bk-row">
+      <button type="button" class="btn-bk" id="btnBkRestore" data-i18n="bkRestore">⬆️ 붙여넣은 내용 복원</button>
+      <label class="btn-bk" for="bkFile" data-i18n="bkFilePick">📂 파일에서 복원</label>
+      <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+    <p class="bk-msg" id="bkMsg" role="status" aria-live="polite"></p>
+  </section>
+
   <footer class="foot">
     <div class="disc">
       <b data-i18n="discTitle">확인일 2026-12-16 · 참고용 안내</b>
       <p data-i18n="discBody">이 계산기는 일본 국세청·관광청·세관, 한국 국세청·관세청·한국관광공사, 각국 세무·세관·관광 당국의 공개 자료와 보도를 바탕으로 만든 참고용 도구이며 세무·법률 자문이 아닙니다. 식료품 1% 세율의 면세 환급 적용을 포함한 최종 시행령·세부 기준과 각국 최소 구매액·세율·수수료는 공식 공고에 따라 달라질 수 있어요. 실제 환급액은 매장·환급대행사의 수수료와 절사 방식에 따라 달라지며, 최종 금액과 면세 자격은 매장·세관 안내가 기준입니다.</p>
+      <p class="disc-short" data-i18n="discShort">참고용 추정치 · 최종 환급액은 매장/공항 공식 안내 확인</p>
     </div>
     <ul class="src">
       <li><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="src1">일본 관광청 — 리펀드 방식 여행자 안내</a><span data-i18n="srcDate">확인 2026-12-16</span></li>
@@ -879,12 +1006,12 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       n5: '과자·음료·도시락·마트 식품이 대상이에요. 외식(매장 식사·카페)과 술은 10% 그대로라 일반 물품 칸에 넣어야 해요. 2029.4.1부터 식료품 세율은 8%로 돌아가요.',
       n6t: '4월 전에 계약·결제한 정기배송·통신판매는 8%일 수 있어요',
       n6: '2027.1.1 전에 맺은 정기공급계약(대금 선결제분)과 통신판매(신청분)는 경과조치로 4월 1일 이후 인도분에도 8%가 적용될 수 있어요.',
-      discTitle: '확인일 2026-12-16 · 참고용 안내',
+      discTitle: '확인일 2026-12-16 · 참고용 안내', discShort: '참고용 추정치 · 최종 환급액은 매장/공항 공식 안내 확인',
       discBody: '이 계산기는 일본 국세청·관광청·세관, 한국 국세청·관세청·한국관광공사, 각국 세무·세관·관광 당국의 공개 자료와 보도를 바탕으로 만든 참고용 도구이며 세무·법률 자문이 아닙니다. 식료품 1% 세율의 면세 환급 적용을 포함한 최종 시행령·세부 기준과 각국 최소 구매액·세율·수수료는 공식 공고에 따라 달라질 수 있어요. 실제 환급액은 매장·환급대행사의 수수료와 절사 방식에 따라 달라지며, 최종 금액과 면세 자격은 매장·세관 안내가 기준입니다.',
       src1: '일본 관광청 — 리펀드 방식 여행자 안내', src2: '일본 국세청 — 리펀드 방식 Q&A',
       src3: '일본 세관 — Tax Exemption (Refund) Program', src4: '일본 국세청 — 식료품 1% 세율 인하 Q&A',
       src5: 'NHK — 2026.12.14 소비세 감세 관련법 성립 보도', srcDate: '확인 2026-12-16',
-      copyLine: '© 2026 Tax-Free 2027 · 개인정보 수집 없음 · 입력값은 이 화면의 저장소에만 저장하며 외부로 보내지 않습니다.',
+      copyLine: '© 2026 Tax-Free 2027 · 개인정보 수집 없음 · 입력값은 이 화면의 저장소에만 저장하며 외부로 보내지 않습니다. 실시간 환율을 누르면 환율 조회만 open.er-api.com·api.frankfurter.dev로 요청하고 개인정보는 보내지 않아요.',
       /* JP 동적 */
       heroWhenEarly: '2027.03.31까지 구매 · 식료품 8% 기준', heroWhenLate: '2027.04.01부터 구매 · 식료품 1% 기준',
       badgeOk: '면세 가능', badgeOff: '5,000엔 미만 · 면세 대상 아님',
@@ -933,7 +1060,43 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       cfTitleFav: '즐겨찾기를 초기화할까요?', cfBodyFav: '즐겨찾기한 국가가 모두 해제돼요. 계속할까요?',
       cfTitleAll: '계산기를 초기화할까요?', cfBodyAll: '입력한 금액·환율·수수료·여행 시기와 선택한 국가가 기본값으로 돌아가요. 즐겨찾기는 그대로 남아요. 계속할까요?',
       cfTitleDef: '기본값으로 되돌릴까요?', cfBodyDef: '입력한 영수증 금액·환율·수수료·여행 시기가 기본값으로 돌아가요. 계속할까요?',
-      mCancel: '취소', mConfirm: '초기화'
+      mCancel: '취소', mConfirm: '초기화',
+      /* 장바구니 */
+      cartTitle: '🧾 영수증 장바구니', cartCount: '{n}장', cartSub: '가게·영수증을 여러 장 담아 합계로 면세 최소 기준과 총 환급액·실부담액을 확인해요.',
+      cartAdd: '+ 영수증 추가', cartClear: '장바구니 비우기',
+      cartEmpty: '아직 담은 영수증이 없어요. 금액을 입력하고 "+ 영수증 추가"를 눌러 보세요.',
+      cartAdded: '영수증을 담았어요 · 장바구니 {n}장', cartNeedAmt: '먼저 위에 영수증 금액을 입력해 주세요.', cartFull: '장바구니는 국가당 50장까지 담을 수 있어요.',
+      cartMinLabel: '면세 최소 기준 (합계)', cartMinNone: '최소 금액 없음', cartMinOk: '충족 ✓', cartMinShort: '{short} 부족',
+      cartTotalPaid: '합계 금액 (세금 포함)', cartTotalRefund: '총 예상 환급액', cartTotalOut: '총 실부담액 (환급 반영)',
+      cartWonLine: '≈ 환급 {won} · 실부담 {out} (100엔 = {rate}원 적용)',
+      cartNoteJp: '일본은 원칙적으로 같은 매장·같은 날 영수증만 합산돼요. 다른 매장 영수증은 참고용 합계로 봐 주세요. (세전 5,000엔 기준)',
+      cartNoteG: '최소 구매 금액은 원칙적으로 영수증 1장(매장·거래)마다 적용돼요. 합계가 기준을 넘어도 영수증별로 미달이면 환급되지 않아요. 총 환급액은 영수증별 계산의 합계예요.',
+      cartMixedNote: '합계는 기준을 넘지만 영수증 {n}장이 각각 최소 금액 미달이라 그 영수증은 환급 대상이 아니에요. 최소 구매 금액은 원칙적으로 영수증 1장마다 적용돼요.',
+      cartItemGen: '일반 {v}', cartItemFood: '식품 {v}', cartItemTax: '세전 {excl} · 세액 {tax}', cartItemLow: '최소 미달', cartDelAria: '영수증 {n} 삭제',
+      cfTitleCart: '장바구니를 비울까요?', cfBodyCart: '{country} 장바구니에 담은 영수증 {n}장이 모두 삭제돼요. 계속할까요?', mClear: '비우기',
+      /* 실시간 환율 */
+      rateLiveBtn: '🔄 실시간 환율 불러오기', rateLiveLoading: '환율을 불러오는 중…',
+      rateLiveOk: '실시간 환율 {rate}원 = 100엔 · {src} · 기준 {time}',
+      rateLiveFail: '실시간 환율을 불러오지 못했어요. 지금 환율({rate}원 = 100엔)로 계속 계산해요. 오프라인이거나 인앱 브라우저에서 잠시 막힐 수 있어요.',
+      rateDefaultMsg: '지금 환율은 {rate}원(100엔)이에요. 내장 기본값은 2026-12-16 기준이며, 실시간 환율을 불러오거나 직접 고칠 수 있어요.',
+      rateMiniNote: '앱(오프라인) 버전은 내장 기본 환율(2026-12-16 기준)과 입력한 환율로 계산해요. 지금 {rate}원 = 100엔 · 실시간 환율은 공개 웹에서 불러올 수 있어요.',
+      rateMiniTap: '지금은 입력한 환율({rate}원 = 100엔)로 계산해요. 실시간 환율은 공개 웹(인터넷 연결)에서 불러올 수 있어요.',
+      /* 백업 · 복원 */
+      bkTitle: '💾 내 설정 백업 · 복원', bkPill: '로그인 없음 · 무료',
+      bkSub: '즐겨찾기 국가·영수증 장바구니·환율·수수료를 JSON 파일이나 짧은 코드로 보관하고 되돌려요. 서버로 보내지 않고 이 화면에서만 처리해요.',
+      bkFileSave: '⬇️ JSON 파일로 저장', bkCodeCopy: '📋 백업 코드 복사',
+      bkInputLab: '백업 코드 또는 JSON 붙여넣기', bkPh: 'TF1-… 또는 {"app":"taxfree",…}',
+      bkRestore: '⬆️ 붙여넣은 내용 복원', bkFilePick: '📂 파일에서 복원',
+      bkCodeCopied: '백업 코드를 복사했어요. 메모장 등에 붙여넣어 보관하세요.',
+      bkCodeFail: '복사가 안 돼 입력칸에 코드를 넣었어요. 길게 눌러 직접 복사해 보관하세요.',
+      bkSaved: 'JSON 파일로 내보냈어요. 파일 앱·메모에 보관해 두세요.',
+      bkSavedBox: '이 브라우저에서는 파일 저장이 막혀 입력칸에 JSON을 넣었어요. 길게 눌러 복사해 보관하세요.',
+      bkErrEmpty: '복원할 백업 코드나 JSON을 먼저 붙여넣어 주세요.',
+      bkErrFormat: '백업 형식이 올바르지 않아요. 코드가 잘렸거나 다른 내용이 섞이지 않았는지 확인해 주세요.',
+      bkErrVersion: '이 버전에서 읽을 수 없는 백업이에요. (지원 버전 1)',
+      bkErrSize: '입력이 너무 길어요. 백업 코드는 20,000자 이내여야 해요.',
+      bkRestored: '백업을 복원했어요 (즐겨찾기 {f}개 · 영수증 {c}장 · 환율 {rate}원).',
+      cfTitleRestore: '백업을 복원할까요?', cfBodyRestore: '즐겨찾기 국가·영수증 장바구니·환율·수수료가 백업 내용으로 덮어써져요. 지금 설정은 사라져요. 계속할까요?', mRestore: '복원'
     },
     en: {
       pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-16', ariaLang: 'Select language',
@@ -977,12 +1140,12 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       n5: 'Snacks, drinks, bento and supermarket food qualify. Dining (eat-in, cafés) and alcohol stay at 10% and should be entered as general goods. From 2029.4.1, food returns to 8%.',
       n6t: 'Subscriptions or online orders contracted/paid before April may still be 8%',
       n6: 'Under transitional measures, subscriptions (paid in advance) contracted before 2027.1.1 and online sales (ordered before) may still be taxed at 8% even when delivered after April 1.',
-      discTitle: 'Checked 2026-12-16 · For reference',
+      discTitle: 'Checked 2026-12-16 · For reference', discShort: 'Estimates for reference only · Confirm the final refund with the store or airport official guidance',
       discBody: 'This calculator is a reference tool based on public materials and news reports from Japan’s National Tax Agency, Japan Tourism Agency and Customs, Korea’s National Tax Service, Customs and Tourism Organization, and the tax, customs and tourism authorities of other countries, and is not tax or legal advice. The final enforcement decree and detailed criteria — including whether the 1% food rate applies to tax-free refunds — and each country’s minimum purchase, rates and fees may vary with official announcements. Actual refunds depend on store or refund-agency fees and rounding; the final amount and eligibility are determined by the store or customs guidance.',
       src1: 'Japan Tourism Agency — Refund method guide for travelers', src2: 'Japan National Tax Agency — Refund method Q&A',
       src3: 'Japan Customs — Tax Exemption (Refund) Program', src4: 'Japan National Tax Agency — Food 1% rate Q&A',
       src5: 'NHK — 2026.12.14 report on passage of the consumption tax cut bill', srcDate: 'Checked 2026-12-16',
-      copyLine: '© 2026 Tax-Free 2027 · No personal data collected · Inputs are saved only in this screen’s storage and never sent elsewhere.',
+      copyLine: '© 2026 Tax-Free 2027 · No personal data collected · Inputs are saved only in this screen’s storage and never sent elsewhere. A live-rate lookup sends only open.er-api.com and api.frankfurter.dev the exchange-rate request, with no personal data.',
       heroWhenEarly: 'Purchases up to 2027.03.31 · food at 8%', heroWhenLate: 'Purchases from 2027.04.01 · food at 1%',
       badgeOk: 'Tax-free eligible', badgeOff: 'Under ¥5,000 · not eligible',
       noteOk: 'Pre-tax total ¥{excl} · general 10% + food {rate}%',
@@ -1029,7 +1192,40 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       cfTitleFav: 'Reset favorites?', cfBodyFav: 'All your favorite countries will be removed. Continue?',
       cfTitleAll: 'Reset the calculator?', cfBodyAll: 'The amounts, exchange rate, fee, trip timing and selected country will return to defaults. Your favorites stay as they are. Continue?',
       cfTitleDef: 'Restore default values?', cfBodyDef: 'The receipt amounts, exchange rate, fee and trip timing will return to their defaults. Continue?',
-      mCancel: 'Cancel', mConfirm: 'Reset'
+      mCancel: 'Cancel', mConfirm: 'Reset',
+      cartTitle: '🧾 Receipt cart', cartCount: '{n} in cart', cartSub: 'Add receipts from one or more stores to check the tax-free minimum, total refund and net cost at a glance.',
+      cartAdd: '+ Add receipt', cartClear: 'Clear cart',
+      cartEmpty: 'No receipts yet. Enter an amount and tap "+ Add receipt".',
+      cartAdded: 'Receipt added · {n} in cart', cartNeedAmt: 'Enter a receipt amount above first.', cartFull: 'The cart holds up to 50 receipts per country.',
+      cartMinLabel: 'Tax-free minimum (total)', cartMinNone: 'No minimum', cartMinOk: 'Met ✓', cartMinShort: '{short} short',
+      cartTotalPaid: 'Total paid (tax incl.)', cartTotalRefund: 'Total estimated refund', cartTotalOut: 'Net cost after refund',
+      cartWonLine: '≈ Refund {won} · net cost {out} (at {rate} KRW per 100 JPY)',
+      cartNoteJp: 'In Japan, only same-store, same-day receipts are combined in principle; receipts from other stores are shown as a reference total. (¥5,000 pre-tax threshold)',
+      cartNoteG: 'In principle the minimum purchase applies to each receipt (store/transaction). Receipts below it get no refund even if the total clears the threshold; the total refund is the sum calculated per receipt.',
+      cartMixedNote: 'The total clears the threshold, but {n} receipt(s) are each below the minimum and not eligible. The minimum purchase applies per receipt in principle.',
+      cartItemGen: 'General {v}', cartItemFood: 'Food {v}', cartItemTax: 'Pre-tax {excl} · tax {tax}', cartItemLow: 'Below min.', cartDelAria: 'Remove receipt {n}',
+      cfTitleCart: 'Clear the cart?', cfBodyCart: 'All {n} receipt(s) in the {country} cart will be removed. Continue?', mClear: 'Clear',
+      rateLiveBtn: '🔄 Fetch live rate', rateLiveLoading: 'Fetching the exchange rate…',
+      rateLiveOk: 'Live rate {rate} KRW = 100 JPY · {src} · updated {time}',
+      rateLiveFail: 'Could not fetch the live rate. Continuing with the current rate ({rate} KRW = 100 JPY). You may be offline or the in-app browser blocked it.',
+      rateDefaultMsg: 'Current rate is {rate} KRW per 100 JPY. The built-in default is as of 2026-12-16; fetch the live rate or edit it yourself.',
+      rateMiniNote: 'The offline app version calculates with the built-in default (checked 2026-12-16) and the rate you enter. Now {rate} KRW = 100 JPY · live rates are fetched on the public web version.',
+      rateMiniTap: 'Calculating with the entered rate ({rate} KRW = 100 JPY). Live rates are available on the public web version with internet access.',
+      bkTitle: '💾 Backup & restore my settings', bkPill: 'No sign-in · Free',
+      bkSub: 'Keep your favorite countries, receipt cart, rate and fee as a JSON file or short code, and restore them anytime. Processed only on this screen — never sent to a server.',
+      bkFileSave: '⬇️ Save JSON file', bkCodeCopy: '📋 Copy backup code',
+      bkInputLab: 'Paste a backup code or JSON', bkPh: 'TF1-… or {"app":"taxfree",…}',
+      bkRestore: '⬆️ Restore pasted', bkFilePick: '📂 Restore from file',
+      bkCodeCopied: 'Backup code copied. Paste it into a note to keep it.',
+      bkCodeFail: 'Copy failed, so the code is in the box. Press and hold to copy it manually.',
+      bkSaved: 'Exported as a JSON file. Keep it in your Files app or notes.',
+      bkSavedBox: 'File download is blocked here, so the JSON is in the box instead. Press and hold to copy it.',
+      bkErrEmpty: 'Paste a backup code or JSON first.',
+      bkErrFormat: 'This backup is not valid. Check that the code was not cut off or mixed with other text.',
+      bkErrVersion: 'This backup version is not supported here (supported: 1).',
+      bkErrSize: 'Input is too long. A backup code must be under 20,000 characters.',
+      bkRestored: 'Backup restored ({f} favorites · {c} receipts · rate {rate} KRW).',
+      cfTitleRestore: 'Restore this backup?', cfBodyRestore: 'Your favorite countries, receipt cart, rate and fee will be overwritten with the backup. Current settings will be lost. Continue?', mRestore: 'Restore'
     },
     ja: {
       pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-16', ariaLang: '言語の選択',
@@ -1073,12 +1269,12 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       n5: 'お菓子・飲料・弁当・スーパー食品が対象です。外食（店内飲食・カフェ）と酒は10%のままで、一般物品の欄に入力してください。2029.4.1から食料品の税率は8%に戻ります。',
       n6t: '4月前に契約・決済した定期購入・通信販売は8%の場合があります',
       n6: '2027.1.1より前に結んだ定期供給契約（代金前払い分）と通信販売（申込分）は、経過措置により4月1日以降の引渡分でも8%が適用される場合があります。',
-      discTitle: '確認日 2026-12-16・参考情報',
+      discTitle: '確認日 2026-12-16・参考情報', discShort: '参考値の推定 · 最終還付額は店舗・空港の公式案内でご確認ください',
       discBody: 'この計算機は日本の国税庁・観光庁・税関、韓国の国税庁・関税庁・韓国観光公社、各国の税務・税関・観光当局の公開資料と報道をもとに作った参考ツールであり、税務・法律相談ではありません。食料品1%税率の免税還付への適用を含む最終施行令・詳細基準、各国の最低購入額・税率・手数料は公式発表により変わる場合があります。実際の還付額は店舗・還付代行会社の手数料や端数処理によって異なり、最終金額と免税資格は店舗・税関の案内が基準です。',
       src1: '日本観光庁 — リファンド方式 旅行者向け案内', src2: '日本国税庁 — リファンド方式 Q&A',
       src3: '日本税関 — Tax Exemption (Refund) Program', src4: '日本国税庁 — 食料品1%税率引き下げ Q&A',
       src5: 'NHK — 2026.12.14 消費税減税関連法成立の報道', srcDate: '確認 2026-12-16',
-      copyLine: '© 2026 Tax-Free 2027 · 個人情報の収集なし · 入力値はこの画面のストレージにのみ保存し、外部には送りません。',
+      copyLine: '© 2026 Tax-Free 2027 · 個人情報の収集なし · 入力値はこの画面のストレージにのみ保存し、外部には送りません。リアルタイム為替の取得時は open.er-api.com・api.frankfurter.dev に為替照会のみ送信し、個人情報は送りません。',
       heroWhenEarly: '2027.03.31までの購入・食料品8%基準', heroWhenLate: '2027.04.01以降の購入・食料品1%基準',
       badgeOk: '免税可能', badgeOff: '5,000円未満・免税対象外',
       noteOk: '税抜合計 ¥{excl} · 一般 10% + 食料品 {rate}%',
@@ -1125,7 +1321,40 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       cfTitleFav: 'お気に入りを初期化しますか？', cfBodyFav: 'お気に入りに登録した国がすべて解除されます。続けますか？',
       cfTitleAll: '計算機を初期化しますか？', cfBodyAll: '入力した金額・為替レート・手数料・旅行時期と選択した国が初期値に戻ります。お気に入りはそのまま残ります。続けますか？',
       cfTitleDef: '初期値に戻しますか？', cfBodyDef: '入力したレシートの金額・為替レート・手数料・旅行時期が初期値に戻ります。続けますか？',
-      mCancel: 'キャンセル', mConfirm: '初期化'
+      mCancel: 'キャンセル', mConfirm: '初期化',
+      cartTitle: '🧾 レシートかご', cartCount: '{n}枚', cartSub: '複数の店舗・レシートを入れて、免税最低基準・合計還付額・実負担額をまとめて確認します。',
+      cartAdd: '+ レシート追加', cartClear: 'かごを空にする',
+      cartEmpty: 'まだレシートがありません。金額を入れて「+ レシート追加」を押してください。',
+      cartAdded: 'レシートを追加しました · かご {n}枚', cartNeedAmt: '先に上のレシート金額を入力してください。', cartFull: 'かごは国ごとに50枚までです。',
+      cartMinLabel: '免税最低基準（合計）', cartMinNone: '最低金額なし', cartMinOk: 'クリア ✓', cartMinShort: '{short} 不足',
+      cartTotalPaid: '合計金額（税込）', cartTotalRefund: '合計予想還付額', cartTotalOut: '実負担額（還付反映）',
+      cartWonLine: '≈ 還付 {won}・実負担 {out}（100円 = {rate}ウォン適用）',
+      cartNoteJp: '日本では原則として同一店舗・同日のレシートのみ合算されます。他店舗分は参考合計としてご覧ください。（税抜5,000円基準）',
+      cartNoteG: '最低購入金額は原則としてレシート1枚（店舗・取引）ごとに適用されます。合計が基準を超えても、レシートごとに未達なら還付されません。合計還付額は各レシート計算の合計です。',
+      cartMixedNote: '合計は基準を超えていますが、レシート{n}枚がそれぞれ最低金額未達のため還付対象外です。最低購入金額は原則としてレシート1枚ごとに適用されます。',
+      cartItemGen: '一般 {v}', cartItemFood: '食品 {v}', cartItemTax: '税抜 {excl}・税額 {tax}', cartItemLow: '最低未達', cartDelAria: 'レシート{n}を削除',
+      cfTitleCart: 'かごを空にしますか？', cfBodyCart: '{country}のかごに入れたレシート{n}枚がすべて削除されます。続けますか？', mClear: '空にする',
+      rateLiveBtn: '🔄 リアルタイム為替を取得', rateLiveLoading: '為替レートを取得中…',
+      rateLiveOk: 'リアルタイム為替 {rate}ウォン = 100円 · {src} · 基準 {time}',
+      rateLiveFail: 'リアルタイム為替を取得できませんでした。今のレート（{rate}ウォン = 100円）で引き続き計算します。オフラインやアプリ内ブラウザでは一時的に遮断される場合があります。',
+      rateDefaultMsg: '今のレートは {rate}ウォン（100円）です。内蔵初期値は2026-12-16基準で、リアルタイム為替を取得するか直接編集できます。',
+      rateMiniNote: 'アプリ（オフライン）版は内蔵レート（2026-12-16基準）と入力したレートで計算します。現在 {rate}ウォン = 100円 · リアルタイム為替は公開ウェブ版で取得できます。',
+      rateMiniTap: '現在は入力したレート（{rate}ウォン = 100円）で計算します。リアルタイム為替は公開ウェブ版（ネット接続）で取得できます。',
+      bkTitle: '💾 設定のバックアップ・復元', bkPill: 'ログイン不要・無料',
+      bkSub: 'お気に入りの国・レシートかご・為替・手数料をJSONファイルや短いコードで保存し、元に戻せます。サーバーには送信せず、この画面内だけで処理します。',
+      bkFileSave: '⬇️ JSONファイルで保存', bkCodeCopy: '📋 バックアップコードをコピー',
+      bkInputLab: 'バックアップコードまたはJSONを貼り付け', bkPh: 'TF1-… または {"app":"taxfree",…}',
+      bkRestore: '⬆️ 貼り付けた内容を復元', bkFilePick: '📂 ファイルから復元',
+      bkCodeCopied: 'バックアップコードをコピーしました。メモなどに貼り付けて保管してください。',
+      bkCodeFail: 'コピーできなかったため入力欄にコードを入れました。長押しで手動コピーして保管してください。',
+      bkSaved: 'JSONファイルとして書き出しました。ファイルアプリやメモに保管してください。',
+      bkSavedBox: 'このブラウザではファイル保存ができないため、入力欄にJSONを入れました。長押しでコピーして保管してください。',
+      bkErrEmpty: '先に復元するバックアップコードかJSONを貼り付けてください。',
+      bkErrFormat: 'バックアップ形式が正しくありません。コードが途中で切れていないか、別の文字が混ざっていないか確認してください。',
+      bkErrVersion: 'このバージョンでは読めないバックアップです。（対応バージョン 1）',
+      bkErrSize: '入力が長すぎます。バックアップコードは20,000文字以内です。',
+      bkRestored: 'バックアップを復元しました（お気に入り {f}件・レシート {c}枚・為替 {rate}ウォン）。',
+      cfTitleRestore: 'バックアップを復元しますか？', cfBodyRestore: 'お気に入りの国・レシートかご・為替・手数料がバックアップの内容で上書きされます。今の設定は失われます。続けますか？', mRestore: '復元'
     },
     zh: {
       pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-16', ariaLang: '选择语言',
@@ -1169,12 +1398,12 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       n5: '零食·饮料·便当·超市食品适用。餐饮（堂食·咖啡）和酒类仍为10%，需填入一般商品栏。2029.4.1起食品税率恢复为8%。',
       n6t: '4月前签约·付款的定期配送·网购可能仍为8%',
       n6: '2027.1.1前签订的定期供应合同（预付款部分）和网购（申请部分）适用过渡措施，4月1日以后交付的商品也可能仍按8%计税。',
-      discTitle: '核对日 2026-12-16 · 仅供参考',
+      discTitle: '核对日 2026-12-16 · 仅供参考', discShort: '仅供参考的估算值 · 最终退税额请以店铺/机场官方说明为准',
       discBody: '本计算器是根据日本国税厅·观光厅·海关、韩国国税厅·关税厅·韩国观光公社以及各国税务·海关·观光当局的公开资料和报道制作的参考工具，不构成税务或法律咨询。包括食品1%税率是否适用于免税退税在内的最终施行令·详细标准，以及各国最低购买额·税率·手续费，可能随官方公告而变化。实际退税额因店铺·退税代理公司的手续费和舍入方式而异，最终金额和免税资格以店铺·海关的说明为准。',
       src1: '日本观光厅 — 退税方式旅行者指南', src2: '日本国税厅 — 退税方式 Q&A',
       src3: '日本海关 — Tax Exemption (Refund) Program', src4: '日本国税厅 — 食品1%税率下调 Q&A',
       src5: 'NHK — 2026.12.14 消费税减税相关法案成立报道', srcDate: '核对 2026-12-16',
-      copyLine: '© 2026 Tax-Free 2027 · 不收集个人信息 · 输入值仅保存在本屏幕的存储中，不会发送到外部。',
+      copyLine: '© 2026 Tax-Free 2027 · 不收集个人信息 · 输入值仅保存在本屏幕的存储中，不会发送到外部。获取实时汇率时仅向 open.er-api.com、api.frankfurter.dev 发送汇率查询，不发送个人信息。',
       heroWhenEarly: '截至2027.03.31购买 · 食品8%标准', heroWhenLate: '2027.04.01起购买 · 食品1%标准',
       badgeOk: '可退税', badgeOff: '不满5,000日元 · 不属退税对象',
       noteOk: '不含税合计 ¥{excl} · 一般 10% + 食品 {rate}%',
@@ -1221,7 +1450,40 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       cfTitleFav: '要重置收藏吗？', cfBodyFav: '收藏的国家将全部取消。要继续吗？',
       cfTitleAll: '要重置计算器吗？', cfBodyAll: '输入的金额、汇率、手续费、旅行时期和选择的国家将恢复默认值。收藏会保留。要继续吗？',
       cfTitleDef: '要恢复默认值吗？', cfBodyDef: '输入的小票金额、汇率、手续费、旅行时期将恢复默认值。要继续吗？',
-      mCancel: '取消', mConfirm: '重置'
+      mCancel: '取消', mConfirm: '重置',
+      cartTitle: '🧾 小票购物车', cartCount: '{n}张', cartSub: '添加多家店铺·多张小票，一眼查看免税最低标准、预计退税总额和实际支出。',
+      cartAdd: '+ 添加小票', cartClear: '清空购物车',
+      cartEmpty: '还没有添加小票。输入金额后点击“+ 添加小票”。',
+      cartAdded: '已添加小票 · 购物车 {n} 张', cartNeedAmt: '请先在上方输入小票金额。', cartFull: '每个国家的购物车最多可放50张小票。',
+      cartMinLabel: '免税最低标准（合计）', cartMinNone: '无最低金额', cartMinOk: '已达标 ✓', cartMinShort: '差 {short}',
+      cartTotalPaid: '合计金额（含税）', cartTotalRefund: '预计退税总额', cartTotalOut: '实际支出（扣除退税）',
+      cartWonLine: '≈ 退税 {won} · 实际支出 {out}（按 100日元 = {rate}韩元）',
+      cartNoteJp: '在日本，原则上只合并同一店铺·同一天的小票；其他店铺的小票仅作参考合计。（不含税满5,000日元标准）',
+      cartNoteG: '最低购买金额原则上按每张小票（店铺·交易）适用。即使合计超过标准，单张未达标也无法退税；预计退税总额为各张小票计算之和。',
+      cartMixedNote: '合计已超过标准，但有 {n} 张小票各自未达最低金额，无法退税。最低购买金额原则上按每张小票适用。',
+      cartItemGen: '一般 {v}', cartItemFood: '食品 {v}', cartItemTax: '不含税 {excl} · 税额 {tax}', cartItemLow: '未达门槛', cartDelAria: '删除第{n}张小票',
+      cfTitleCart: '要清空购物车吗？', cfBodyCart: '将删除{country}购物车中的全部 {n} 张小票。要继续吗？', mClear: '清空',
+      rateLiveBtn: '🔄 获取实时汇率', rateLiveLoading: '正在获取汇率…',
+      rateLiveOk: '实时汇率 {rate}韩元 = 100日元 · {src} · 基准 {time}',
+      rateLiveFail: '未能获取实时汇率，继续按当前汇率（{rate}韩元 = 100日元）计算。离线或应用内浏览器可能暂时拦截请求。',
+      rateDefaultMsg: '当前汇率为 {rate}韩元（100日元）。内置默认值以 2026-12-16 为准，可获取实时汇率或自行修改。',
+      rateMiniNote: '应用（离线）版使用内置汇率（2026-12-16 基准）和你输入的汇率计算。现在 {rate}韩元 = 100日元 · 实时汇率可在公开网页版获取。',
+      rateMiniTap: '当前按你输入的汇率（{rate}韩元 = 100日元）计算。实时汇率需在公开网页版（联网）获取。',
+      bkTitle: '💾 备份与恢复我的设置', bkPill: '无需登录 · 免费',
+      bkSub: '将收藏国家、小票购物车、汇率和手续费保存为 JSON 文件或短代码，随时恢复。仅在当前页面处理，不会发送到服务器。',
+      bkFileSave: '⬇️ 保存为 JSON 文件', bkCodeCopy: '📋 复制备份码',
+      bkInputLab: '粘贴备份码或 JSON', bkPh: 'TF1-… 或 {"app":"taxfree",…}',
+      bkRestore: '⬆️ 恢复粘贴内容', bkFilePick: '📂 从文件恢复',
+      bkCodeCopied: '已复制备份码，请粘贴到备忘录等处保存。',
+      bkCodeFail: '复制失败，已将备份码放入输入框。请长按手动复制保存。',
+      bkSaved: '已导出为 JSON 文件，请保存到文件应用或备忘录。',
+      bkSavedBox: '此浏览器禁止文件下载，已将 JSON 放入输入框。请长按复制保存。',
+      bkErrEmpty: '请先粘贴要恢复的备份码或 JSON。',
+      bkErrFormat: '备份格式不正确。请检查代码是否被截断或混入了其他内容。',
+      bkErrVersion: '此版本无法读取该备份。（支持版本 1）',
+      bkErrSize: '输入过长。备份码须在 20,000 字符以内。',
+      bkRestored: '已恢复备份（收藏 {f} 个 · 小票 {c} 张 · 汇率 {rate}韩元）。',
+      cfTitleRestore: '要恢复此备份吗？', cfBodyRestore: '收藏国家、小票购物车、汇率和手续费将被备份内容覆盖，当前设置会消失。要继续吗？', mRestore: '恢复'
     }
   };
 
@@ -1583,10 +1845,545 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     return n > 100000 ? 100000 : n;
   }
 
+  /* ---------- 실시간 환율 상태 · 메시지 ---------- */
+  function fmtRateTime(ts) {
+    var n = Number(ts);
+    if (!isFinite(n) || n <= 0) return '—';
+    try {
+      var d = new Date(n);
+      function p2(x) { return (x < 10 ? '0' : '') + x; }
+      return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    } catch (e) { return '—'; }
+  }
+  function getRateLive() {
+    var raw = storeGet('tf27.rateLive');
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && isFinite(o.rate) && o.rate > 0 && isFinite(o.ts)) {
+        return { rate: Number(o.rate), ts: Number(o.ts), src: String(o.src || '') };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function applyLiveRate(rate, meta) {
+    var r = safeRate(rate);
+    if (!(r > 0)) return false;
+    var m = { rate: r, ts: (meta && isFinite(meta.ts)) ? Number(meta.ts) : Date.now(), src: (meta && meta.src) ? String(meta.src) : '' };
+    state.rate = r;
+    state.rateLive = { ts: m.ts, src: m.src };
+    state.rateBusy = false;
+    storeDel('tf27.rateManual');
+    storeSet('tf27.rate', fmtRate(r));
+    storeSet('tf27.rateLive', JSON.stringify(m));
+    if (els.inRate) els.inRate.value = fmtRate(r);
+    render();
+    return true;
+  }
+  function setRateMsgText(msg, cls) {
+    if (!els.rateLiveMsg) return;
+    els.rateLiveMsg.textContent = msg || '';
+    els.rateLiveMsg.className = 'rate-msg' + (cls ? ' ' + cls : '');
+  }
+  function renderRateMsg() {
+    if (!els.rateLiveMsg) return;
+    if (state.rateBusy) { setRateMsgText(t('rateLiveLoading'), ''); return; }
+    if (state.rateLive && state.rateLive.ts) {
+      setRateMsgText(fill(t('rateLiveOk'), { rate: fmtRate(state.rate), src: state.rateLive.src || '—', time: fmtRateTime(state.rateLive.ts) }), 'is-ok');
+      return;
+    }
+    if (window.__webRate) setRateMsgText(fill(t('rateDefaultMsg'), { rate: fmtRate(state.rate) }), '');
+    else setRateMsgText(fill(t('rateMiniNote'), { rate: fmtRate(state.rate) }), '');
+  }
+  function onLiveRateClick() {
+    if (window.__webRate && typeof window.__webRate.onClick === 'function') { window.__webRate.onClick(); return; }
+    setRateMsgText(fill(t('rateMiniTap'), { rate: fmtRate(state.rate) }), 'is-warn');
+  }
+
+  /* ---------- 영수증 장바구니 (국가별 · 영수증 1장 = 저장 키 1개) ---------- */
+  var CART_PREFIX = 'tf27.cart.';
+  var CART_MAX = 50;
+  var cartSeq = 0;
+  function cartKey(cc, id) { return CART_PREFIX + cc + '.' + id; }
+  function newCartId() {
+    cartSeq += 1;
+    return 'r' + (Date.now ? Date.now() : 0).toString(36) + '-' + cartSeq;
+  }
+  function cartItems(cc) {
+    if (!state.carts[cc]) state.carts[cc] = [];
+    return state.carts[cc];
+  }
+  function sanitizeCartItem(cc, o, id) {
+    if (!o || typeof o !== 'object') return null;
+    var ts = Number(o.ts); if (!isFinite(ts) || ts < 0) ts = 0;
+    var iid = String(id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+    if (cc === 'jp') {
+      var g = clampAmt(o.gen), f = clampAmt(o.food);
+      if (g + f <= 0) return null;
+      return { id: iid, ts: ts, gen: g, food: f };
+    }
+    var a = clampAmtFloat(o.amt);
+    if (a <= 0) return null;
+    return { id: iid, ts: ts, amt: a };
+  }
+  function localKeysWithPrefix(prefix) {
+    var out = [];
+    try {
+      var ls = window.localStorage;
+      if (ls && typeof ls.length === 'number' && typeof ls.key === 'function') {
+        for (var i = 0; i < ls.length; i++) {
+          var k = ls.key(i);
+          if (k && k.indexOf(prefix) === 0) out.push(k);
+        }
+      }
+    } catch (e) { out = []; }
+    out.sort();
+    return out;
+  }
+  function loadCarts() {
+    state.carts = {};
+    for (var i = 0; i < COUNTRIES.length; i++) state.carts[COUNTRIES[i].id] = [];
+    var keys = localKeysWithPrefix(CART_PREFIX);
+    for (var j = 0; j < keys.length; j++) {
+      var rest = keys[j].slice(CART_PREFIX.length);
+      var dot = rest.indexOf('.');
+      if (dot <= 0) continue;
+      var cc = rest.slice(0, dot);
+      var id = rest.slice(dot + 1);
+      if (!countryById(cc) || cc === 'uk' || !id) continue;
+      var raw = storeGet(keys[j]);
+      if (!raw) continue;
+      try {
+        var item = sanitizeCartItem(cc, JSON.parse(raw), id);
+        if (item) state.carts[cc].push(item);
+      } catch (e) {}
+    }
+    for (var cc2 in state.carts) {
+      if (!Object.prototype.hasOwnProperty.call(state.carts, cc2)) continue;
+      state.carts[cc2].sort(function (a, b) { return (a.ts - b.ts) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    }
+  }
+  function addReceiptToCart() {
+    var c = countryById(state.country);
+    if (!c || c.kind === 'notice') return;
+    var items = cartItems(c.id);
+    if (items.length >= CART_MAX) { setCartMsg(t('cartFull'), true); return; }
+    var item = null;
+    if (c.kind === 'jp') {
+      if (state.gen + state.food <= 0) { setCartMsg(t('cartNeedAmt'), true); return; }
+      item = { id: newCartId(), ts: Date.now(), gen: clampAmt(state.gen), food: clampAmt(state.food) };
+    } else {
+      if (!(state.amt > 0)) { setCartMsg(t('cartNeedAmt'), true); return; }
+      item = { id: newCartId(), ts: Date.now(), amt: clampAmtFloat(state.amt) };
+    }
+    items.push(item);
+    storeSet(cartKey(c.id, item.id), JSON.stringify(item));
+    renderCart();
+    setCartMsg(fill(t('cartAdded'), { n: items.length }), false);
+  }
+  function removeReceiptFromCart(cc, id) {
+    var items = cartItems(cc);
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) {
+        items.splice(i, 1);
+        storeDel(cartKey(cc, id));
+        renderCart();
+        return;
+      }
+    }
+  }
+  function clearCart(cc) {
+    var items = cartItems(cc);
+    for (var i = 0; i < items.length; i++) storeDel(cartKey(cc, items[i].id));
+    state.carts[cc] = [];
+    renderCart();
+  }
+  function clearAllCartKeys() {
+    var ks = localKeysWithPrefix(CART_PREFIX);
+    for (var i = 0; i < ks.length; i++) storeDel(ks[i]);
+    for (var cc in state.carts) {
+      if (Object.prototype.hasOwnProperty.call(state.carts, cc)) state.carts[cc] = [];
+    }
+  }
+  function setCartMsg(text, isErr) {
+    if (!els.cartMsg) return;
+    els.cartMsg.textContent = text || '';
+    els.cartMsg.className = 'cart-msg' + (isErr ? ' is-err' : '');
+  }
+  function cartTotals(cc) {
+    var c = countryById(cc);
+    var items = cartItems(cc);
+    var out = { count: items.length, paid: 0, net: 0, out: 0, eligible: false, short: 0, hasMin: false, mixLow: false, lowCount: 0, wonNet: 0, wonOut: 0, excl: 0 };
+    if (!c || !items.length) return out;
+    if (c.kind === 'jp') {
+      var g = 0, f = 0;
+      for (var i = 0; i < items.length; i++) { g += items[i].gen; f += items[i].food; }
+      g = clampAmt(g); f = clampAmt(f);
+      var cur = scenario(g, f, state.when === 'late' ? RATE_FOOD_LATE : RATE_FOOD_EARLY, state.rate, state.fee);
+      out.paid = g + f;
+      out.net = cur.net;
+      out.out = out.paid - cur.net;
+      out.wonNet = cur.won;
+      out.wonOut = yenToWon(out.out, state.rate);
+      out.eligible = cur.eligible;
+      out.short = cur.short;
+      out.excl = cur.excl;
+      out.hasMin = true;
+    } else {
+      var min = c.min || 0, dp = (c.id === 'kr' || c.id === 'th') ? 0 : 2;
+      for (var j = 0; j < items.length; j++) {
+        var r = calcGeneric(c, items[j].amt);
+        out.paid += r.amount;
+        out.net += r.net;
+        if (min > 0 && !r.eligible) out.lowCount += 1;
+      }
+      out.paid = Math.round(out.paid * 100) / 100;
+      out.net = Math.round(out.net * 100) / 100;
+      out.out = Math.round((out.paid - out.net) * 100) / 100;
+      out.hasMin = min > 0;
+      out.eligible = out.hasMin ? (out.paid >= min) : true;
+      out.short = (out.hasMin && out.paid < min) ? roundDp(min - out.paid, dp) : 0;
+      out.mixLow = out.hasMin && out.eligible && out.lowCount > 0;
+    }
+    return out;
+  }
+  function renderCart() {
+    if (!els.cartCard) return;
+    var c = countryById(state.country) || COUNTRIES[0];
+    if (c.kind === 'notice') {
+      els.cartCard.hidden = true;
+    } else {
+      var slot = c.kind === 'jp' ? els.cartSlotJp : els.cartSlotG;
+      if (slot && els.cartCard.parentElement !== slot) slot.appendChild(els.cartCard);
+      els.cartCard.hidden = false;
+    }
+    var items = state.carts[c.id] || [];
+    if (els.cartCount) els.cartCount.textContent = fill(t('cartCount'), { n: items.length });
+    if (els.btnClearCart) els.btnClearCart.disabled = items.length === 0;
+    if (els.cartList) els.cartList.textContent = '';
+    for (var i = 0; i < items.length; i++) {
+      (function (item, idx) {
+        var li = document.createElement('li');
+        li.className = 'cart-item';
+        var badge = document.createElement('span');
+        badge.className = 'cart-idx';
+        badge.textContent = String(idx + 1);
+        var main = document.createElement('div');
+        main.className = 'cart-item-main';
+        var amtEl = document.createElement('b');
+        amtEl.className = 'cart-item-amt';
+        var subEl = document.createElement('span');
+        subEl.className = 'cart-item-sub';
+        if (c.kind === 'jp') {
+          amtEl.textContent = yen(item.gen + item.food);
+          var parts = [];
+          if (item.gen > 0) parts.push(fill(t('cartItemGen'), { v: yen(item.gen) }));
+          if (item.food > 0) parts.push(fill(t('cartItemFood'), { v: yen(item.food) }));
+          subEl.textContent = parts.join(' · ');
+        } else {
+          var r = calcGeneric(c, item.amt);
+          amtEl.textContent = fmtMoney(item.amt, c);
+          var sub = fill(t('cartItemTax'), { excl: fmtMoney(r.excl, c), tax: fmtMoney(r.tax, c) });
+          if (c.min > 0 && !r.eligible) { sub += ' · ' + t('cartItemLow'); subEl.className = 'cart-item-sub is-low'; }
+          subEl.textContent = sub;
+        }
+        main.appendChild(amtEl); main.appendChild(subEl);
+        var del = document.createElement('button');
+        del.setAttribute('type', 'button');
+        del.className = 'cart-del';
+        del.setAttribute('aria-label', fill(t('cartDelAria'), { n: idx + 1 }));
+        del.textContent = '✕';
+        del.addEventListener('click', function () { removeReceiptFromCart(c.id, item.id); });
+        li.appendChild(badge); li.appendChild(main); li.appendChild(del);
+        els.cartList.appendChild(li);
+      })(items[i], i);
+    }
+    var has = items.length > 0;
+    if (els.cartEmpty) els.cartEmpty.hidden = has;
+    if (els.cartSum) els.cartSum.hidden = !has;
+    if (els.csWon) els.csWon.hidden = true;
+    if (!has) return;
+    var tt = cartTotals(c.id);
+    if (c.kind === 'jp') {
+      els.csPaid.textContent = yen(tt.paid);
+      els.csMin.textContent = tt.eligible ? t('cartMinOk') : fill(t('cartMinShort'), { short: yen(tt.short) });
+      els.csMin.className = 'cs-val ' + (tt.eligible ? 'ok' : 'off');
+      els.csRefund.textContent = yen(tt.net);
+      els.csRefund.className = 'cs-val big' + (tt.eligible ? ' ok' : ' off');
+      els.csOut.textContent = yen(tt.out);
+      if (els.csWon) {
+        els.csWon.hidden = false;
+        els.csWon.textContent = fill(t('cartWonLine'), { won: won(tt.wonNet), out: won(tt.wonOut), rate: fmtRate(state.rate) });
+      }
+      els.cartNote.textContent = t('cartNoteJp');
+    } else {
+      els.csPaid.textContent = fmtMoney(tt.paid, c);
+      if (!tt.hasMin) { els.csMin.textContent = t('cartMinNone'); els.csMin.className = 'cs-val'; }
+      else if (tt.eligible) { els.csMin.textContent = t('cartMinOk'); els.csMin.className = 'cs-val ok'; }
+      else { els.csMin.textContent = fill(t('cartMinShort'), { short: fmtMoney(tt.short, c) }); els.csMin.className = 'cs-val off'; }
+      els.csRefund.textContent = fmtMoney(tt.net, c);
+      els.csRefund.className = 'cs-val big' + (tt.net > 0 ? ' ok' : ' off');
+      els.csOut.textContent = fmtMoney(tt.out, c);
+      els.cartNote.textContent = tt.mixLow ? fill(t('cartMixedNote'), { n: tt.lowCount }) : t('cartNoteG');
+    }
+  }
+
+  /* ---------- 내 설정 백업 · 복원 (로그인 없음 · 서버 전송 없음) ---------- */
+  var BK_APP = 'taxfree';
+  var BK_V = 1;
+  var BK_PREFIX = 'TF1-';
+  var BK_MAX = 20000;
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function b64uEncode(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var cp = str.charCodeAt(i);
+      if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < str.length) {
+        var lo = str.charCodeAt(i + 1);
+        if (lo >= 0xDC00 && lo <= 0xDFFF) { cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00); i++; }
+      }
+      if (cp < 0x80) bytes.push(cp);
+      else if (cp < 0x800) bytes.push(0xC0 | (cp >> 6), 0x80 | (cp & 63));
+      else if (cp < 0x10000) bytes.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      else bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    }
+    var o = '';
+    for (var j = 0; j < bytes.length; j += 3) {
+      var a = bytes[j], b = j + 1 < bytes.length ? bytes[j + 1] : 0, c = j + 2 < bytes.length ? bytes[j + 2] : 0;
+      o += B64.charAt(a >> 2) + B64.charAt(((a & 3) << 4) | (b >> 4));
+      if (j + 1 < bytes.length) o += B64.charAt(((b & 15) << 2) | (c >> 6));
+      if (j + 2 < bytes.length) o += B64.charAt(c & 63);
+    }
+    return o;
+  }
+  function b64uDecode(s) {
+    s = String(s).replace(/[^A-Za-z0-9_-]/g, '');
+    if (!s.length || (s.length % 4) === 1) return null;
+    var bytes = [];
+    var buf = 0, bits = 0;
+    for (var i = 0; i < s.length; i++) {
+      var v = B64.indexOf(s.charAt(i));
+      if (v < 0) return null;
+      buf = ((buf << 6) | v) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; bytes.push((buf >> bits) & 255); }
+    }
+    var out = '';
+    for (var j = 0; j < bytes.length;) {
+      var b = bytes[j], cp = 0, n = 0;
+      if (b < 0x80) { cp = b; n = 1; }
+      else if ((b & 0xE0) === 0xC0 && j + 1 < bytes.length) { cp = ((b & 31) << 6) | (bytes[j + 1] & 63); n = 2; }
+      else if ((b & 0xF0) === 0xE0 && j + 2 < bytes.length) { cp = ((b & 15) << 12) | ((bytes[j + 1] & 63) << 6) | (bytes[j + 2] & 63); n = 3; }
+      else if ((b & 0xF8) === 0xF0 && j + 3 < bytes.length) { cp = ((b & 7) << 18) | ((bytes[j + 1] & 63) << 12) | ((bytes[j + 2] & 63) << 6) | (bytes[j + 3] & 63); n = 4; }
+      else return null;
+      if (n === 4) {
+        if (cp > 0x10FFFF) return null;
+        cp -= 0x10000;
+        out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023));
+      } else out += String.fromCharCode(cp);
+      j += n;
+    }
+    return out;
+  }
+  function buildBackupObj() {
+    var carts = {};
+    for (var i = 0; i < COUNTRIES.length; i++) {
+      var cc = COUNTRIES[i].id;
+      if (cc === 'uk') continue;
+      var items = state.carts[cc] || [];
+      if (!items.length) continue;
+      var arr = [];
+      for (var j = 0; j < items.length; j++) {
+        arr.push(cc === 'jp' ? { gen: items[j].gen, food: items[j].food } : { amt: items[j].amt });
+      }
+      carts[cc] = arr;
+    }
+    return { app: BK_APP, v: BK_V, date: '2026-12-16', favs: state.favs.slice(), rate: state.rate, fee: state.fee, carts: carts };
+  }
+  function buildBackupJson() { return JSON.stringify(buildBackupObj()); }
+  function buildBackupCode() { return BK_PREFIX + b64uEncode(buildBackupJson()); }
+  function parseBackupText(text) {
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!s) return { ok: false, err: 'bkErrEmpty' };
+    if (s.length > BK_MAX) return { ok: false, err: 'bkErrSize' };
+    var json = s;
+    if (s.slice(0, BK_PREFIX.length).toUpperCase() === BK_PREFIX) {
+      json = b64uDecode(s.slice(BK_PREFIX.length).replace(/\s+/g, ''));
+      if (json === null) return { ok: false, err: 'bkErrFormat' };
+    }
+    if (json.length > BK_MAX) return { ok: false, err: 'bkErrSize' };
+    var o;
+    try { o = JSON.parse(json); } catch (e) { return { ok: false, err: 'bkErrFormat' }; }
+    if (!o || typeof o !== 'object' || Object.prototype.toString.call(o) === '[object Array]') return { ok: false, err: 'bkErrFormat' };
+    if (o.app !== BK_APP) return { ok: false, err: 'bkErrFormat' };
+    if (o.v !== BK_V) return { ok: false, err: 'bkErrVersion' };
+    var data = { favs: [], rate: null, fee: null, carts: {} };
+    if (o.favs !== undefined) {
+      if (Object.prototype.toString.call(o.favs) !== '[object Array]') return { ok: false, err: 'bkErrFormat' };
+      for (var i = 0; i < o.favs.length && data.favs.length < 9; i++) {
+        var cc = String(o.favs[i]);
+        if (countryById(cc) && data.favs.indexOf(cc) < 0) data.favs.push(cc);
+      }
+    }
+    if (o.rate !== undefined) {
+      var r = Number(o.rate);
+      if (!isFinite(r) || r <= 0 || r > 100000) return { ok: false, err: 'bkErrFormat' };
+      data.rate = r;
+    }
+    if (o.fee !== undefined) {
+      var f = Number(o.fee);
+      if (!isFinite(f) || f < 0) return { ok: false, err: 'bkErrFormat' };
+      data.fee = clampFee(f);
+    }
+    if (o.carts !== undefined) {
+      if (!o.carts || typeof o.carts !== 'object' || Object.prototype.toString.call(o.carts) === '[object Array]') return { ok: false, err: 'bkErrFormat' };
+      for (var key in o.carts) {
+        if (!Object.prototype.hasOwnProperty.call(o.carts, key)) continue;
+        var c = countryById(key);
+        if (!c || c.kind === 'notice') continue;
+        var arr0 = o.carts[key];
+        if (Object.prototype.toString.call(arr0) !== '[object Array]') return { ok: false, err: 'bkErrFormat' };
+        var list = [];
+        for (var j = 0; j < arr0.length && list.length < CART_MAX; j++) {
+          var it = sanitizeCartItem(key, arr0[j], '');
+          if (it) list.push(it);
+        }
+        if (list.length) data.carts[key] = list;
+      }
+    }
+    return { ok: true, data: data };
+  }
+  function applyBackup(data) {
+    if (!data) return;
+    state.favs = data.favs ? data.favs.slice() : [];
+    saveFavs();
+    if (state.filter === 'fav') {
+      if (!state.favs.length) { state.filter = 'all'; storeDel('tf27.filter'); }
+      else if (state.favs.indexOf(state.country) < 0) { state.country = state.favs[0]; storeSet('tf27.country', state.country); }
+    }
+    if (data.rate !== null && data.rate !== undefined) {
+      var r = safeRate(data.rate);
+      if (r > 0) {
+        state.rate = r; state.rateLive = null; state.rateBusy = false;
+        storeSet('tf27.rate', fmtRate(r));
+        storeSet('tf27.rateManual', '1');
+        storeDel('tf27.rateLive');
+        if (els.inRate) els.inRate.value = fmtRate(r);
+      }
+    }
+    if (data.fee !== null && data.fee !== undefined) {
+      state.fee = clampFee(data.fee);
+      storeSet('tf27.fee', String(state.fee));
+      if (els.inFee) els.inFee.value = fmtRate(state.fee);
+    }
+    clearAllCartKeys();
+    var cartsTotal = 0;
+    var now = Date.now();
+    for (var cc in data.carts) {
+      if (!Object.prototype.hasOwnProperty.call(data.carts, cc)) continue;
+      var arr = data.carts[cc];
+      for (var i = 0; i < arr.length; i++) {
+        var src = arr[i];
+        var item = cc === 'jp'
+          ? { id: newCartId(), ts: now + i, gen: clampAmt(src.gen), food: clampAmt(src.food) }
+          : { id: newCartId(), ts: now + i, amt: clampAmtFloat(src.amt) };
+        if (cc === 'jp' ? (item.gen + item.food <= 0) : !(item.amt > 0)) continue;
+        state.carts[cc].push(item);
+        storeSet(cartKey(cc, item.id), JSON.stringify(item));
+        cartsTotal += 1;
+      }
+    }
+    render();
+    setBkMsg(fill(t('bkRestored'), { f: state.favs.length, c: cartsTotal, rate: fmtRate(state.rate) }), false);
+  }
+  function setBkMsg(text, isErr) {
+    if (!els.bkMsg) return;
+    els.bkMsg.textContent = text || '';
+    els.bkMsg.className = 'bk-msg' + (isErr ? ' is-err' : '');
+  }
+  function restoreFromBackupText(text) {
+    var res = parseBackupText(text);
+    if (!res.ok) { setBkMsg(t(res.err), true); return false; }
+    setBkMsg('', false);
+    askConfirm('restore', function () { applyBackup(res.data); });
+    return true;
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        try { if (typeof ta.focus === 'function') ta.focus(); if (typeof ta.select === 'function') ta.select(); } catch (e) {}
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+        try { document.body.removeChild(ta); } catch (e) {}
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') { p.then(function () { done(true); }, fallback); return; }
+        done(true); return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  function copyBackupCode() {
+    var code = buildBackupCode();
+    copyText(code, function (ok) {
+      if (ok) { setBkMsg(t('bkCodeCopied'), false); }
+      else { if (els.bkInput) els.bkInput.value = code; setBkMsg(t('bkCodeFail'), true); }
+    });
+  }
+  function exportBackupFile() {
+    var json = buildBackupJson();
+    var okFile = false;
+    try {
+      if (typeof Blob === 'function' && typeof URL === 'function' && typeof URL.createObjectURL === 'function') {
+        var blob = new Blob([json], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'taxfree-backup-2026-12-16.json';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        if (typeof a.click === 'function') a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        okFile = true;
+      }
+    } catch (e) { okFile = false; }
+    if (okFile) { setBkMsg(t('bkSaved'), false); }
+    else { if (els.bkInput) els.bkInput.value = json; setBkMsg(t('bkSavedBox'), false); }
+  }
+  function onBackupFileChosen() {
+    var f = els.bkFile && els.bkFile.files && els.bkFile.files[0];
+    if (!f) return;
+    if (Number(f.size) > 200000) { setBkMsg(t('bkErrSize'), true); return; }
+    try {
+      if (typeof FileReader === 'function') {
+        var fr = new FileReader();
+        fr.onload = function () { restoreFromBackupText(String(fr.result || '')); };
+        fr.onerror = function () { setBkMsg(t('bkErrFormat'), true); };
+        fr.readAsText(f);
+      } else if (typeof f.text === 'function') {
+        f.text().then(function (txt) { restoreFromBackupText(String(txt || '')); }, function () { setBkMsg(t('bkErrFormat'), true); });
+      } else { setBkMsg(t('bkErrFormat'), true); }
+    } catch (e) { setBkMsg(t('bkErrFormat'), true); }
+    if (els.bkFile) els.bkFile.value = '';
+  }
+
   /* ---------- 상태 ---------- */
   var state = {
     when: autoWhen(), gen: 30000, food: 10000, rate: DEFAULT_RATE, fee: 0,
-    lang: DEFAULT_LANG, country: DEFAULT_COUNTRY, amt: 0, filter: 'all', favs: []
+    lang: DEFAULT_LANG, country: DEFAULT_COUNTRY, amt: 0, filter: 'all', favs: [],
+    carts: {}, rateLive: null, rateBusy: false
   };
 
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -1622,6 +2419,10 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       }
       state.favs = out;
     }
+    if (storeGet('tf27.rateManual') !== '1') {
+      var rl = getRateLive();
+      if (rl && rl.rate > 0) { state.rate = safeRate(rl.rate); state.rateLive = rl; }
+    }
   }
 
   function cacheEls() {
@@ -1638,7 +2439,11 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       'gMinBadge', 'gNote', 'gWarn', 'gOneLiner', 'inAmt', 'gCur', 'gAmtSub2', 'gEcho',
       'gRowTaxV', 'gRowNetV', 'gRowRangeV', 'gRowMinV', 'gRowMethodV', 'gRowDeadlineV',
       'gNotes', 'gNotice', 'ukBody', 'gSrcWrap',
-      'confirmModal', 'confirmTitle', 'confirmBody', 'confirmOk', 'confirmCancel'
+      'confirmModal', 'confirmTitle', 'confirmBody', 'confirmOk', 'confirmCancel',
+      'btnLiveRate', 'rateLiveMsg', 'cartCard', 'cartSlotJp', 'cartSlotG', 'cartCount', 'btnAddReceipt',
+      'btnClearCart', 'cartMsg', 'cartList', 'cartEmpty', 'cartSum', 'csPaid', 'csMin', 'csRefund',
+      'csOut', 'csWon', 'cartNote', 'backupCard', 'btnBkFile', 'btnBkCode', 'bkInput', 'btnBkRestore',
+      'bkFile', 'bkMsg'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
   }
 
@@ -1906,6 +2711,8 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     renderJp();
     renderCountryBar();
     renderGeneric();
+    renderCart();
+    renderRateMsg();
   }
 
   /* ---------- 언어 ---------- */
@@ -1914,6 +2721,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     root.setAttribute('lang', state.lang === 'zh' ? 'zh-CN' : state.lang);
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     $$('.lang-btn').forEach(function (b) {
       var on = b.getAttribute('data-lang') === state.lang;
       b.classList.toggle('is-on', on);
@@ -1990,7 +2798,8 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   function resetAll() {
     state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
     state.when = autoWhen(); state.country = DEFAULT_COUNTRY; state.amt = 0; state.filter = 'all';
-    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when', 'tf27.country', 'tf27.amt', 'tf27.filter', 'tf27.ask'].forEach(storeDel);
+    state.rateLive = null; state.rateBusy = false;
+    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when', 'tf27.country', 'tf27.amt', 'tf27.filter', 'tf27.ask', 'tf27.rateLive', 'tf27.rateManual'].forEach(storeDel);
     els.inGen.value = String(state.gen);
     els.inFood.value = String(state.food);
     els.inRate.value = fmtRate(state.rate);
@@ -2001,7 +2810,8 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   function resetDefaults() {
     state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
     state.when = autoWhen();
-    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when'].forEach(storeDel);
+    state.rateLive = null; state.rateBusy = false;
+    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when', 'tf27.rateLive', 'tf27.rateManual'].forEach(storeDel);
     els.inGen.value = String(state.gen);
     els.inFood.value = String(state.food);
     els.inRate.value = fmtRate(state.rate);
@@ -2013,15 +2823,26 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   var pendingConfirm = null;
   var pendingConfirmKind = '';
   function confirmKeys(kind) {
-    if (kind === 'fav') return { t: 'cfTitleFav', b: 'cfBodyFav' };
-    if (kind === 'all') return { t: 'cfTitleAll', b: 'cfBodyAll' };
-    return { t: 'cfTitleDef', b: 'cfBodyDef' };
+    if (kind === 'fav') return { t: 'cfTitleFav', b: 'cfBodyFav', ok: 'mConfirm' };
+    if (kind === 'all') return { t: 'cfTitleAll', b: 'cfBodyAll', ok: 'mConfirm' };
+    if (kind === 'cart') return { t: 'cfTitleCart', b: 'cfBodyCart', ok: 'mClear' };
+    if (kind === 'restore') return { t: 'cfTitleRestore', b: 'cfBodyRestore', ok: 'mRestore' };
+    return { t: 'cfTitleDef', b: 'cfBodyDef', ok: 'mConfirm' };
   }
   function refreshConfirmText() {
     if (!els.confirmModal || els.confirmModal.hidden) return;
     var k = confirmKeys(pendingConfirmKind);
     if (els.confirmTitle) els.confirmTitle.textContent = t(k.t);
-    if (els.confirmBody) els.confirmBody.textContent = t(k.b);
+    if (els.confirmBody) {
+      var vars = {};
+      if (pendingConfirmKind === 'cart') {
+        var cc = state.country;
+        vars.n = (state.carts[cc] || []).length;
+        vars.country = (CDATA[cc] && CDATA[cc].name) ? (CDATA[cc].name[state.lang] || CDATA[cc].name.ko) : cc;
+      }
+      els.confirmBody.textContent = fill(t(k.b), vars);
+    }
+    if (els.confirmOk) els.confirmOk.textContent = t(k.ok || 'mConfirm');
   }
   function closeConfirm() {
     pendingConfirm = null;
@@ -2154,11 +2975,25 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     });
 
     els.btnReset.addEventListener('click', function () { askConfirm('def', resetDefaults); });
+
+    /* 실시간 환율 · 장바구니 · 백업 */
+    if (els.btnLiveRate) els.btnLiveRate.addEventListener('click', onLiveRateClick);
+    if (els.btnAddReceipt) els.btnAddReceipt.addEventListener('click', addReceiptToCart);
+    if (els.btnClearCart) els.btnClearCart.addEventListener('click', function () {
+      var cc = state.country;
+      if (!cartItems(cc).length) return;
+      askConfirm('cart', function () { clearCart(cc); setCartMsg('', false); });
+    });
+    if (els.btnBkFile) els.btnBkFile.addEventListener('click', exportBackupFile);
+    if (els.btnBkCode) els.btnBkCode.addEventListener('click', copyBackupCode);
+    if (els.btnBkRestore) els.btnBkRestore.addEventListener('click', function () { restoreFromBackupText(els.bkInput ? els.bkInput.value : ''); });
+    if (els.bkFile) els.bkFile.addEventListener('change', onBackupFileChosen);
   }
 
   function boot() {
     cacheEls();
     loadState();
+    loadCarts();
     els.inGen.value = String(state.gen);
     els.inFood.value = String(state.food);
     els.inRate.value = fmtRate(state.rate);
@@ -2181,12 +3016,125 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       resetAll: resetAll, resetDefaults: resetDefaults, askConfirm: askConfirm, acceptConfirm: acceptConfirm, closeConfirm: closeConfirm,
       confirmOpen: function () { return !!(els.confirmModal && !els.confirmModal.hidden); },
       calcGeneric: calcGeneric, krRefund: krRefund, thRefund: thRefund, fmtMoney: fmtMoney,
-      countryById: countryById, countries: COUNTRIES, i18n: I18N, cdata: CDATA, t: t, fill: fill
+      countryById: countryById, countries: COUNTRIES, i18n: I18N, cdata: CDATA, t: t, fill: fill,
+      fmtRate: fmtRate, fmtRateTime: fmtRateTime, getRateLive: getRateLive, applyLiveRate: applyLiveRate,
+      setRateMsgText: setRateMsgText, renderRateMsg: renderRateMsg, onLiveRateClick: onLiveRateClick,
+      cartItems: cartItems, cartTotals: cartTotals, addReceiptToCart: addReceiptToCart,
+      removeReceiptFromCart: removeReceiptFromCart, clearCart: clearCart, renderCart: renderCart,
+      buildBackupObj: buildBackupObj, buildBackupJson: buildBackupJson, buildBackupCode: buildBackupCode,
+      parseBackupText: parseBackupText, restoreFromBackupText: restoreFromBackupText, applyBackup: applyBackup,
+      exportBackupFile: exportBackupFile, copyBackupCode: copyBackupCode, b64uEncode: b64uEncode, b64uDecode: b64uDecode
     };
   }
 
   boot();
 
+
+    /* ---------- 실시간 환율 (공개 웹 전용 · 무료 공개 API · 실패 시 내장 기본 환율) ---------- */
+  var RATE_API_ER = 'https://open.er-api.com/v6/latest/KRW';
+  var RATE_API_FR = 'https://api.frankfurter.dev/v1/latest?from=KRW&to=JPY';
+  var RATE_TTL_MS = 3600000;
+  var RATE_TIMEOUT_MS = 6000;
+  var RATE_MIN = 50;
+  var RATE_MAX = 5000;
+
+  function parseErRate(d) {
+    if (!d || d.result !== 'success' || d.base_code !== 'KRW' || !d.rates) return null;
+    var jpy = Number(d.rates.JPY);
+    if (!isFinite(jpy) || jpy <= 0) return null;
+    var rate = Math.round((100 / jpy) * 100) / 100;
+    if (!(rate >= RATE_MIN && rate <= RATE_MAX)) return null;
+    var ts = Number(d.time_last_update_unix);
+    if (!(ts > 0)) ts = Date.now();
+    return { rate: rate, ts: ts * 1000, src: 'open.er-api.com' };
+  }
+  function parseFrRate(d) {
+    if (!d || d.base !== 'KRW' || !d.rates) return null;
+    var jpy = Number(d.rates.JPY);
+    if (!isFinite(jpy) || jpy <= 0) return null;
+    var rate = Math.round((100 / jpy) * 100) / 100;
+    if (!(rate >= RATE_MIN && rate <= RATE_MAX)) return null;
+    var ts = 0;
+    if (d.date) {
+      var t = Date.parse(String(d.date) + 'T00:00:00Z');
+      if (isFinite(t)) ts = t;
+    }
+    if (!(ts > 0)) ts = Date.now();
+    return { rate: rate, ts: ts, src: 'api.frankfurter.dev' };
+  }
+
+  function rateGetJson(url, ok, fail) {
+    var done = false;
+    var timer = null;
+    function finish(fn, arg) {
+      if (done) return;
+      done = true;
+      try { if (timer !== null) clearTimeout(timer); } catch (e) {}
+      fn(arg);
+    }
+    try { timer = setTimeout(function () { finish(fail, 'timeout'); }, RATE_TIMEOUT_MS); } catch (e) {}
+    try {
+      if (typeof fetch !== 'function') { finish(fail, 'nofetch'); return; }
+      var p = fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', headers: { Accept: 'application/json' } });
+      if (!p || typeof p.then !== 'function') { finish(fail, 'nofetch'); return; }
+      p.then(function (res) {
+        if (!res || !res.ok) { finish(fail, 'status'); return; }
+        var jp = null;
+        try { jp = res.json(); } catch (e) { finish(fail, 'json'); return; }
+        if (!jp || typeof jp.then !== 'function') { finish(fail, 'json'); return; }
+        jp.then(function (data) { finish(ok, data); }, function () { finish(fail, 'json'); });
+      }, function () { finish(fail, 'net'); });
+    } catch (e) { finish(fail, 'throw'); }
+  }
+
+  function fetchRate(cb) {
+    function tryFr() {
+      rateGetJson(RATE_API_FR, function (d2) {
+        var m2 = parseFrRate(d2);
+        cb(m2 || null);
+      }, function () { cb(null); });
+    }
+    rateGetJson(RATE_API_ER, function (d) {
+      var m = parseErRate(d);
+      if (m) cb(m); else tryFr();
+    }, function () { tryFr(); });
+  }
+
+  function showFail() {
+    render();
+    setRateMsgText(fill(t('rateLiveFail'), { rate: fmtRate(state.rate) }), 'is-warn');
+  }
+
+  function onClick() {
+    if (state.rateBusy) return;
+    state.rateBusy = true;
+    if (els.btnLiveRate) els.btnLiveRate.disabled = true;
+    renderRateMsg();
+    fetchRate(function (meta) {
+      state.rateBusy = false;
+      if (els.btnLiveRate) els.btnLiveRate.disabled = false;
+      if (meta && meta.rate > 0) { applyLiveRate(meta.rate, meta); }
+      else { showFail(); }
+    });
+  }
+
+  function init() {
+    if (storeGet('tf27.rateManual') === '1') { renderRateMsg(); return; }
+    var cache = getRateLive();
+    var now = Date.now();
+    if (cache && cache.rate > 0 && (now - cache.ts) < RATE_TTL_MS) {
+      applyLiveRate(cache.rate, cache);
+      return;
+    }
+    onClick();
+  }
+
+  window.__webRate = {
+    init: init, onClick: onClick, fetchRate: fetchRate,
+    parseErRate: parseErRate, parseFrRate: parseFrRate,
+    TTL_MS: RATE_TTL_MS, urls: [RATE_API_ER, RATE_API_FR]
+  };
+  init();
 
     /* ---------- AI 질문 문장 1탭 복사 (공개 웹 전용) ---------- */
   var AI_TEXTS = {
