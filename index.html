@@ -51,7 +51,7 @@ p{margin:0}
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input{font-family:inherit}
 a{color:var(--navy)}
-[hidden]{display:none!important}
+[hidden]{display:none!important;pointer-events:none!important}
 
 /* ---------- header ---------- */
 .hd{display:flex;flex-direction:column;gap:5px;padding:6px 2px 2px}
@@ -348,6 +348,20 @@ a{color:var(--navy)}
 .nlist b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;margin-bottom:1px}
 .nlist small{font-size:10.5px;color:var(--muted)}
 
+/* ---------- 경고 확인 모달 ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));background:rgba(20,14,8,.5);backdrop-filter:blur(2px)}
+.modal-card{width:100%;max-width:360px;background:var(--paper);border:1px solid var(--line2);border-radius:20px;
+  padding:20px 18px 16px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55)}
+.modal-card h2{font-size:20px;line-height:1.3;margin:0 0 8px;word-break:keep-all}
+.modal-card p{font-size:13px;line-height:1.62;color:var(--ink2);margin:0 0 16px;word-break:keep-all}
+.modal-actions{display:flex;gap:8px}
+.modal-actions .m-btn{flex:1;height:46px;border-radius:13px;border:1px solid var(--line2);background:var(--paper2);
+  color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.2}
+.modal-actions .m-btn:active{transform:scale(.98)}
+.modal-actions .m-btn.confirm{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
+
 /* ---------- footer ---------- */
 .foot{margin-top:16px;padding:0 2px}
 .disc{
@@ -446,7 +460,7 @@ a{color:var(--navy)}
       </div>
     </div>
     <p class="fav-empty" id="favEmpty" hidden data-i18n="favEmpty">아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.</p>
-    <p class="hint" data-i18n="favHint">☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 1탭으로 즐겨찾기를 모두 지울 수 있어요.</p>
+    <p class="hint" data-i18n="favHint">☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 초기화 버튼을 누르면 확인 후 즐겨찾기를 모두 지울 수 있어요.</p>
   </section>
 
     <div class="ai-wrap">
@@ -748,6 +762,17 @@ a{color:var(--navy)}
   </footer>
 </main>
 
+<div class="modal-wrap" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody" hidden>
+  <div class="modal-card">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <div class="modal-actions">
+      <button type="button" class="m-btn" id="confirmCancel" data-i18n="mCancel">취소</button>
+      <button type="button" class="m-btn confirm" id="confirmOk" data-i18n="mConfirm">초기화</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -805,7 +830,7 @@ a{color:var(--navy)}
       ctyTitle: '국가 선택', btnResetFav: '즐겨찾기 초기화', btnResetAll: '계산기 초기화',
       filterAll: '전체 국가', filterFav: '⭐ 내 즐겨찾기 국가', ariaFilter: '국가 필터', ariaCtyList: '국가 목록',
       favEmpty: '아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.',
-      favHint: '☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 1탭으로 즐겨찾기를 모두 지울 수 있어요.',
+      favHint: '☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 초기화 버튼을 누르면 확인 후 즐겨찾기를 모두 지울 수 있어요.',
       starAdd: '즐겨찾기 추가: ', starRemove: '즐겨찾기 해제: ',
       whenCap: '여행 시기', whenCapSub: '구매일 기준', foodWord: '식료품',
       heroLab: '돌려받는 세금 · 예상 환급액', badgeMin: '최저 세전 ¥5,000', ariaSummary: '환급 요약', ariaWhenGroup: '여행 시기 선택',
@@ -890,7 +915,11 @@ a{color:var(--navy)}
       rateWord: '세율', minWord: '최저', inclWord: '세금 포함', ariaGTable: '환급 상세',
       krBigWarn: '1회 100만 원 이상 결제는 매장 즉시환급이 불가해요. 공항·항만 또는 시내 환급 창구를 이용하세요.',
       ukTitle: '영국 본토는 관광객 VAT 환급이 없어요',
-      feedbackBtn: '💬 오류 제보 · 의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일·개인정보 수집 없음', feedbackAria: '새 창에서 익명 의견 보내기 양식 열기'
+      feedbackBtn: '💬 오류 제보 · 의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일·개인정보 수집 없음', feedbackAria: '새 창에서 익명 의견 보내기 양식 열기',
+      cfTitleFav: '즐겨찾기를 초기화할까요?', cfBodyFav: '즐겨찾기한 국가가 모두 해제돼요. 계속할까요?',
+      cfTitleAll: '계산기를 초기화할까요?', cfBodyAll: '입력한 금액·환율·수수료·여행 시기와 선택한 국가가 기본값으로 돌아가요. 즐겨찾기는 그대로 남아요. 계속할까요?',
+      cfTitleDef: '기본값으로 되돌릴까요?', cfBodyDef: '입력한 영수증 금액·환율·수수료·여행 시기가 기본값으로 돌아가요. 계속할까요?',
+      mCancel: '취소', mConfirm: '초기화'
     },
     en: {
       pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-16', ariaLang: 'Select language',
@@ -899,7 +928,7 @@ a{color:var(--navy)}
       ctyTitle: 'Choose a country', btnResetFav: 'Reset favorites', btnResetAll: 'Reset calculator',
       filterAll: 'All countries', filterFav: '⭐ My favorite countries', ariaFilter: 'Country filter', ariaCtyList: 'Country list',
       favEmpty: 'No favorites yet. Tap ☆ next to a country to add it.',
-      favHint: 'Tap ☆ to save a favorite; favorites are listed first. Clear all favorites in one tap.',
+      favHint: 'Tap ☆ to save a favorite; favorites are listed first. Press Reset favorites and confirm to clear them all.',
       starAdd: 'Add to favorites: ', starRemove: 'Remove from favorites: ',
       whenCap: 'Travel period', whenCapSub: 'by purchase date', foodWord: 'Food',
       heroLab: 'Tax refunded · estimated amount', badgeMin: 'Min. pre-tax ¥5,000', ariaSummary: 'Refund summary', ariaWhenGroup: 'Select travel period',
@@ -982,7 +1011,11 @@ a{color:var(--navy)}
       rateWord: 'Tax rate', minWord: 'Min.', inclWord: 'tax included', ariaGTable: 'Refund details',
       krBigWarn: 'Purchases of ₩1,000,000 or more cannot use in-store instant refund — use the airport/port or downtown refund counter.',
       ukTitle: 'No tourist VAT refund in Great Britain',
-      feedbackBtn: '💬 Report an error · Send feedback', feedbackNote: 'Anonymous Google Form · no sign-in, email, or personal data collected', feedbackAria: 'Open the anonymous feedback form in a new window'
+      feedbackBtn: '💬 Report an error · Send feedback', feedbackNote: 'Anonymous Google Form · no sign-in, email, or personal data collected', feedbackAria: 'Open the anonymous feedback form in a new window',
+      cfTitleFav: 'Reset favorites?', cfBodyFav: 'All your favorite countries will be removed. Continue?',
+      cfTitleAll: 'Reset the calculator?', cfBodyAll: 'The amounts, exchange rate, fee, trip timing and selected country will return to defaults. Your favorites stay as they are. Continue?',
+      cfTitleDef: 'Restore default values?', cfBodyDef: 'The receipt amounts, exchange rate, fee and trip timing will return to their defaults. Continue?',
+      mCancel: 'Cancel', mConfirm: 'Reset'
     },
     ja: {
       pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-16', ariaLang: '言語の選択',
@@ -991,7 +1024,7 @@ a{color:var(--navy)}
       ctyTitle: '国を選ぶ', btnResetFav: 'お気に入りをリセット', btnResetAll: '計算機をリセット',
       filterAll: 'すべての国', filterFav: '⭐ お気に入りの国', ariaFilter: '国のフィルター', ariaCtyList: '国のリスト',
       favEmpty: 'お気に入りはまだありません。国の横の☆を押して追加してください。',
-      favHint: '☆を押すとお気に入りに保存され、お気に入りの国が先頭に表示されます。1タップですべて消去できます。',
+      favHint: '☆を押すとお気に入りに保存され、お気に入りの国が先頭に表示されます。「お気に入りをリセット」を押して確認すると、すべて解除できます。',
       starAdd: 'お気に入りに追加: ', starRemove: 'お気に入りから外す: ',
       whenCap: '旅行時期', whenCapSub: '購入日基準', foodWord: '食料品',
       heroLab: '戻ってくる税金・予想還付額', badgeMin: '最低 税抜 ¥5,000', ariaSummary: '還付の概要', ariaWhenGroup: '旅行時期の選択',
@@ -1074,7 +1107,11 @@ a{color:var(--navy)}
       rateWord: '税率', minWord: '最低', inclWord: '税込', ariaGTable: '還付の内訳',
       krBigWarn: '1回100万ウォン以上の購入は店内即時還付が使えません。空港・港または市内還付窓口をご利用ください。',
       ukTitle: 'イギリス本土では観光客のVAT還付はありません',
-      feedbackBtn: '💬 誤りを報告・意見を送る', feedbackNote: '匿名 Google フォーム · ログイン・メール・個人情報の収集なし', feedbackAria: '新しいウィンドウで匿名の意見送信フォームを開く'
+      feedbackBtn: '💬 誤りを報告・意見を送る', feedbackNote: '匿名 Google フォーム · ログイン・メール・個人情報の収集なし', feedbackAria: '新しいウィンドウで匿名の意見送信フォームを開く',
+      cfTitleFav: 'お気に入りを初期化しますか？', cfBodyFav: 'お気に入りに登録した国がすべて解除されます。続けますか？',
+      cfTitleAll: '計算機を初期化しますか？', cfBodyAll: '入力した金額・為替レート・手数料・旅行時期と選択した国が初期値に戻ります。お気に入りはそのまま残ります。続けますか？',
+      cfTitleDef: '初期値に戻しますか？', cfBodyDef: '入力したレシートの金額・為替レート・手数料・旅行時期が初期値に戻ります。続けますか？',
+      mCancel: 'キャンセル', mConfirm: '初期化'
     },
     zh: {
       pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-16', ariaLang: '选择语言',
@@ -1083,7 +1120,7 @@ a{color:var(--navy)}
       ctyTitle: '选择国家', btnResetFav: '重置收藏', btnResetAll: '重置计算器',
       filterAll: '全部国家', filterFav: '⭐ 我的收藏国家', ariaFilter: '国家筛选', ariaCtyList: '国家列表',
       favEmpty: '还没有收藏的国家。点击国家旁边的☆添加。',
-      favHint: '点击☆即可保存收藏，收藏的国家会排在最前面。可一键清除全部收藏。',
+      favHint: '点击☆即可保存收藏，收藏的国家会排在最前面。点击重置收藏并确认后，可清除全部收藏。',
       starAdd: '加入收藏：', starRemove: '取消收藏：',
       whenCap: '旅行时间', whenCapSub: '按购买日', foodWord: '食品',
       heroLab: '可退税额 · 预计退税金额', badgeMin: '最低不含税 ¥5,000', ariaSummary: '退税概要', ariaWhenGroup: '选择旅行时间',
@@ -1166,7 +1203,11 @@ a{color:var(--navy)}
       rateWord: '税率', minWord: '最低', inclWord: '含税', ariaGTable: '退税明细',
       krBigWarn: '单次购买满100万韩元无法在店内即时退税，请使用机场/港口或市区退税柜台。',
       ukTitle: '英国本土不提供游客增值税退税',
-      feedbackBtn: '💬 报告错误 · 发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录、邮箱或个人信息', feedbackAria: '在新窗口中打开匿名意见表单'
+      feedbackBtn: '💬 报告错误 · 发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录、邮箱或个人信息', feedbackAria: '在新窗口中打开匿名意见表单',
+      cfTitleFav: '要重置收藏吗？', cfBodyFav: '收藏的国家将全部取消。要继续吗？',
+      cfTitleAll: '要重置计算器吗？', cfBodyAll: '输入的金额、汇率、手续费、旅行时期和选择的国家将恢复默认值。收藏会保留。要继续吗？',
+      cfTitleDef: '要恢复默认值吗？', cfBodyDef: '输入的小票金额、汇率、手续费、旅行时期将恢复默认值。要继续吗？',
+      mCancel: '取消', mConfirm: '重置'
     }
   };
 
@@ -1582,7 +1623,8 @@ a{color:var(--navy)}
       'gName', 'gMeta', 'gNet', 'gMax', 'gStamp', 'gStampTxt', 'gRange', 'gBadge', 'gBadgeTxt',
       'gMinBadge', 'gNote', 'gWarn', 'gOneLiner', 'inAmt', 'gCur', 'gAmtSub2', 'gEcho',
       'gRowTaxV', 'gRowNetV', 'gRowRangeV', 'gRowMinV', 'gRowMethodV', 'gRowDeadlineV',
-      'gNotes', 'gNotice', 'ukBody', 'gSrcWrap'
+      'gNotes', 'gNotice', 'ukBody', 'gSrcWrap',
+      'confirmModal', 'confirmTitle', 'confirmBody', 'confirmOk', 'confirmCancel'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
   }
 
@@ -1870,6 +1912,7 @@ a{color:var(--navy)}
     });
     var cm = document.getElementById('copyMsg');
     if (cm) cm.textContent = '';
+    refreshConfirmText();
     render();
   }
   function setLang(l) {
@@ -1941,6 +1984,49 @@ a{color:var(--navy)}
     els.inAmt.value = '';
     render();
   }
+  function resetDefaults() {
+    state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
+    state.when = autoWhen();
+    ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when'].forEach(storeDel);
+    els.inGen.value = String(state.gen);
+    els.inFood.value = String(state.food);
+    els.inRate.value = fmtRate(state.rate);
+    els.inFee.value = fmtRate(state.fee);
+    render();
+  }
+
+  /* ---------- 경고 확인 모달 (앱 웹뷰는 네이티브 confirm 대화상자를 지원하지 않아 자체 모달 사용) ---------- */
+  var pendingConfirm = null;
+  var pendingConfirmKind = '';
+  function confirmKeys(kind) {
+    if (kind === 'fav') return { t: 'cfTitleFav', b: 'cfBodyFav' };
+    if (kind === 'all') return { t: 'cfTitleAll', b: 'cfBodyAll' };
+    return { t: 'cfTitleDef', b: 'cfBodyDef' };
+  }
+  function refreshConfirmText() {
+    if (!els.confirmModal || els.confirmModal.hidden) return;
+    var k = confirmKeys(pendingConfirmKind);
+    if (els.confirmTitle) els.confirmTitle.textContent = t(k.t);
+    if (els.confirmBody) els.confirmBody.textContent = t(k.b);
+  }
+  function closeConfirm() {
+    pendingConfirm = null;
+    pendingConfirmKind = '';
+    if (els.confirmModal) els.confirmModal.hidden = true;
+  }
+  function askConfirm(kind, fn) {
+    if (!els.confirmModal) return;
+    pendingConfirm = fn;
+    pendingConfirmKind = kind;
+    els.confirmModal.hidden = false;
+    refreshConfirmText();
+    if (els.confirmCancel && els.confirmCancel.focus) { try { els.confirmCancel.focus(); } catch (e) {} }
+  }
+  function acceptConfirm() {
+    var fn = pendingConfirm;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  }
 
   function cleanDigits(v, max) {
     var s = String(v == null ? '' : v).trim();
@@ -1986,8 +2072,12 @@ a{color:var(--navy)}
     });
     els.filterAll.addEventListener('click', function () { setFilter('all'); });
     els.filterFav.addEventListener('click', function () { setFilter('fav'); });
-    els.btnResetFav.addEventListener('click', resetFavs);
-    els.btnResetAll.addEventListener('click', resetAll);
+    els.btnResetFav.addEventListener('click', function () { askConfirm('fav', resetFavs); });
+    els.btnResetAll.addEventListener('click', function () { askConfirm('all', resetAll); });
+    if (els.confirmCancel) els.confirmCancel.addEventListener('click', closeConfirm);
+    if (els.confirmOk) els.confirmOk.addEventListener('click', acceptConfirm);
+    if (els.confirmModal) els.confirmModal.addEventListener('click', function (e) { if (e && e.target === els.confirmModal) closeConfirm(); });
+    if (document.addEventListener) document.addEventListener('keydown', function (e) { if (e && e.key === 'Escape') closeConfirm(); });
 
     els.inGen.addEventListener('input', function () {
       var d = cleanDigits(els.inGen.value, 8);
@@ -2049,16 +2139,7 @@ a{color:var(--navy)}
       });
     });
 
-    els.btnReset.addEventListener('click', function () {
-      state.gen = 30000; state.food = 10000; state.rate = DEFAULT_RATE; state.fee = 0;
-      state.when = autoWhen();
-      ['tf27.gen', 'tf27.food', 'tf27.rate', 'tf27.fee', 'tf27.when'].forEach(storeDel);
-      els.inGen.value = String(state.gen);
-      els.inFood.value = String(state.food);
-      els.inRate.value = fmtRate(state.rate);
-      els.inFee.value = fmtRate(state.fee);
-      render();
-    });
+    els.btnReset.addEventListener('click', function () { askConfirm('def', resetDefaults); });
   }
 
   function boot() {
@@ -2083,6 +2164,8 @@ a{color:var(--navy)}
       afterFee: afterFee, yenToWon: yenToWon, clampAmt: clampAmt, clampFee: clampFee,
       safeRate: safeRate, render: render, renderJp: renderJp, applyLang: applyLang, setLang: setLang,
       setCountry: setCountry, setFilter: setFilter, toggleFav: toggleFav, resetFavs: resetFavs,
+      resetAll: resetAll, resetDefaults: resetDefaults, askConfirm: askConfirm, acceptConfirm: acceptConfirm, closeConfirm: closeConfirm,
+      confirmOpen: function () { return !!(els.confirmModal && !els.confirmModal.hidden); },
       calcGeneric: calcGeneric, krRefund: krRefund, thRefund: thRefund, fmtMoney: fmtMoney,
       countryById: countryById, countries: COUNTRIES, i18n: I18N, cdata: CDATA, t: t, fill: fill
     };
