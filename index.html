@@ -628,6 +628,50 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
   background:var(--navy-soft);color:var(--ink);font-size:12px;font-weight:700;line-height:1.5;word-break:keep-all}
 .kr-notice[hidden]{display:none}
 
+
+  /* ── 2026-12-16 ⭐ 내 즐겨찾기 모아보기 + SVG 미니 도식 ── */
+  .favsum-card{margin-top:12px}
+  .favsum-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+  .favsum-item{display:flex;flex-direction:column;gap:6px;width:100%;min-height:44px;text-align:left;
+    padding:10px 12px;border:1.5px solid var(--line2);border-radius:14px;background:var(--paper2);color:var(--ink);
+    font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+  .favsum-item:active{transform:scale(.99)}
+  .favsum-item.is-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .favsum-item .fs-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .favsum-item .fs-flag{font-size:18px;line-height:1;flex:0 0 auto}
+  .favsum-item .fs-name{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .favsum-item .fs-now{flex:0 0 auto;margin-left:auto;font-style:normal;font-size:10px;font-weight:800;
+    padding:2px 7px;border-radius:999px;background:var(--ink);color:var(--paper)}
+  .favsum-item .fs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .favsum-item .fs-cell{display:flex;flex-direction:column;gap:1px;min-width:0;padding:5px 6px;border-radius:9px;background:var(--paper);border:1px solid var(--line)}
+  .favsum-item .fs-lab{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.25;word-break:keep-all}
+  .favsum-item .fs-val{font-size:11.5px;font-weight:800;line-height:1.3;word-break:break-word}
+  .favsum-item .fs-sub{font-size:9.5px;color:var(--ink2);line-height:1.25;word-break:keep-all}
+  .favsum-empty{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.5}
+  .favsum-kw{font-size:11px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.4}
+  .fav-flow{margin-top:8px}
+  .ff-svg{display:block;width:100%;max-width:340px;height:auto}
+  .ff-box{fill:var(--paper2);stroke:var(--line2);stroke-width:1.4}
+  .ff-on{fill:var(--navy-soft);stroke:var(--navy)}
+  .ff-ico{font-size:17px;fill:var(--ink)}
+  .ff-lbl{font-size:9.5px;font-weight:800;fill:var(--ink2)}
+  .ff-arr{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ff-kw{font-size:11px;font-weight:700;color:var(--ink2);margin-top:2px;line-height:1.4}
+  .seal-flow{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:7px 10px;border-radius:12px;
+    background:var(--warn-soft);border:1px solid rgba(180,83,9,.28);color:var(--warn)}
+  .seal-flow svg{flex:0 0 auto;width:96px;height:30px}
+  .seal-flow .sf-kw{font-size:11.5px;font-weight:800;line-height:1.35;min-width:0}
+  .seal-box{fill:var(--paper);stroke:rgba(180,83,9,.35);stroke-width:1.2}
+  .jp-bar8{fill:currentColor;opacity:.9}
+  .jp-bar1{fill:currentColor;opacity:.45}
+  .seal-step{font-size:10px;font-weight:800;fill:currentColor}
+  .seal-ico{font-size:14px;fill:currentColor}
+  .seal-arr{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .jp-hint .jp-mini{display:inline-flex;align-items:center;gap:7px;flex:1 1 200px;min-width:0}
+  .jp-hint .jp-mini svg{flex:0 0 auto;width:86px;height:26px}
+  .jp-hint .jp-kw{font-size:11.5px;font-weight:800;line-height:1.35;min-width:0}
+  .jp-bar-t{font-size:11px;font-weight:800;fill:currentColor}
+  .jp-bar-p{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -652,8 +696,27 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
   <div class="resume-box" id="resumeBox" hidden></div>
   <button type="button" class="today-task" id="todayTask" hidden></button>
   <div class="pm-badge" id="pmBadge" hidden></div>
-  <p class="seal-badge" id="sealBadge" data-i18n="sealBadge">⚠️ 소모품은 출국까지 밀봉 유지 · 일반 물품도 모두 반출</p>
-  <div class="jp-hint" id="jpHint"><span data-i18n="jpHint">🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.</span> <button type="button" class="jp-quick" id="btnJpQuick" data-i18n="jpQuickBtn">🇯🇵 일본 1% 비교 바로가기</button></div>
+  <div class="seal-flow" id="sealBadge" role="note">
+    <svg viewBox="0 0 96 30" aria-hidden="true">
+      <rect x="1" y="3" width="26" height="24" rx="7" class="seal-box"/><text x="14" y="20" text-anchor="middle" class="seal-ico">🧾</text>
+      <path d="M29 15h6m0 0-2.5-2.5M35 15l-2.5 2.5" class="seal-arr"/>
+      <rect x="37" y="3" width="24" height="24" rx="7" class="seal-box"/><text x="49" y="20" text-anchor="middle" class="seal-ico">🔒</text>
+      <path d="M63 15h6m0 0-2.5-2.5M69 15l-2.5 2.5" class="seal-arr"/>
+      <rect x="71" y="3" width="24" height="24" rx="7" class="seal-box"/><text x="83" y="20" text-anchor="middle" class="seal-ico">🛫</text>
+    </svg>
+    <span class="sf-kw" data-i18n="sealKw">소모품 밀봉 · 전 품목 출국 반출</span>
+  </div>
+  <div class="jp-hint" id="jpHint">
+    <span class="jp-mini">
+      <svg viewBox="0 0 86 26" aria-hidden="true">
+        <rect x="1" y="13" width="26" height="10" rx="3" class="jp-bar8"/><text x="14" y="10" text-anchor="middle" class="jp-bar-t">8%</text>
+        <path d="M31 17h20m0 0-4-3.5M51 17l-4 3.5" class="jp-bar-p"/>
+        <rect x="55" y="21" width="10" height="3" rx="1.5" class="jp-bar1"/><text x="70" y="10" text-anchor="middle" class="jp-bar-t">1%</text>
+        <text x="70" y="23" text-anchor="middle" class="jp-bar-t" style="font-size:9px">2027.4.1</text>
+      </svg>
+      <span class="jp-kw" data-i18n="jpShort">2027.4.1부터 식료품 환급 8% → 1%</span>
+    </span>
+    <button type="button" class="jp-quick" id="btnJpQuick" data-i18n="jpQuickBtn">🇯🇵 일본 1% 비교 바로가기</button></div>
 
   <section class="card cty-card" aria-labelledby="h-cty">
     <div class="card-h">
@@ -712,10 +775,27 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     </div>
     <p class="cty-search-empty" id="ctySearchEmpty" hidden role="status" aria-live="polite"><span id="ctySearchEmptyTxt" data-i18n="ctySearchEmpty">검색 결과가 없어요. 다른 이름이나 국가 코드로 검색해 보세요.</span> <button type="button" class="cty-search-reset" id="ctySearchReset" data-i18n="ctySearchReset">검색어 지우기</button></p>
     <p class="fav-empty" id="favEmpty" hidden data-i18n="favEmpty">아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.</p>
-    <p class="hint" data-i18n="favHint">☆를 누르면 즐겨찾기에 저장되고 즐겨찾기한 국가가 맨 앞에 표시돼요. 초기화 버튼을 누르면 확인 후 즐겨찾기를 모두 지울 수 있어요.</p>
+    <div class="fav-flow" role="note" aria-label="즐겨찾기 사용법" data-i18n-aria="favFlowAria">
+      <svg class="ff-svg" viewBox="0 0 300 58" aria-hidden="true">
+        <rect x="2" y="2" width="84" height="36" rx="10" class="ff-box"/><text x="44" y="26" text-anchor="middle" class="ff-ico">☆</text><text x="44" y="52" text-anchor="middle" class="ff-lbl" data-i18n="ffTap">☆ 누르기</text>
+        <path d="M92 20h14m0 0-4-3.5M106 20l-4 3.5" class="ff-arr"/>
+        <rect x="112" y="2" width="84" height="36" rx="10" class="ff-box ff-on"/><text x="154" y="26" text-anchor="middle" class="ff-ico">★</text><text x="154" y="52" text-anchor="middle" class="ff-lbl" data-i18n="ffPinned">맨 앞 고정</text>
+        <path d="M202 20h14m0 0-4-3.5M216 20l-4 3.5" class="ff-arr"/>
+        <rect x="222" y="2" width="76" height="36" rx="10" class="ff-box"/><text x="260" y="26" text-anchor="middle" class="ff-ico">📊</text><text x="260" y="52" text-anchor="middle" class="ff-lbl" data-i18n="ffCompare">한눈에 비교</text>
+      </svg>
+      <p class="ff-kw" data-i18n="favKw">☆ 누르면 맨 앞 고정 · 다시 누르면 해제 · 초기화는 확인 후</p>
+    </div>
   </section>
 
-
+  <section class="card favsum-card" id="favSumCard" aria-labelledby="h-favsum" hidden>
+    <div class="card-h">
+      <h2 id="h-favsum" data-i18n="favSumTitle">⭐ 내 즐겨찾기 모아보기</h2>
+      <span class="pill" id="favSumCount">0</span>
+    </div>
+    <div class="favsum-list" id="favSumList" role="group" aria-label="즐겨찾기 국가 비교" data-i18n-aria="favSumAria"></div>
+    <p class="favsum-empty" id="favSumEmpty" data-i18n="favSumEmpty">아직 즐겨찾기한 국가가 없어요. 국가 옆 ☆를 누르면 면세 최소금액·환급률·장바구니 합계가 여기에 모여요.</p>
+    <p class="favsum-kw" data-i18n="favSumKw">면세 최소금액 · 환급률 · 장바구니 합계를 한 화면에</p>
+  </section>
 
   <!-- ===================== JAPAN PANEL ===================== -->
   <div id="jpPanel" hidden>
@@ -2552,7 +2632,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     if (els.cartEmpty) els.cartEmpty.hidden = has;
     if (els.cartSum) els.cartSum.hidden = !has;
     if (els.csWon) els.csWon.hidden = true;
-    if (!has) return;
+    if (!has) { renderFavSummary(); return; }
     var tt = cartTotals(c.id);
     if (c.kind === 'jp') {
       els.csPaid.textContent = yen(tt.paid);
@@ -2576,6 +2656,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
       els.csOut.textContent = fmtMoney(tt.out, c);
       els.cartNote.textContent = tt.mixLow ? fill(t('cartMixedNote'), { n: tt.lowCount }) : t('cartNoteG');
     }
+    renderFavSummary();
   }
 
   /* ---------- 내 설정 백업 · 복원 (로그인 없음 · 서버 전송 없음) ---------- */
@@ -2894,7 +2975,8 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
       'btnClearCart', 'cartMsg', 'cartList', 'cartEmpty', 'cartSum', 'csPaid', 'csMin', 'csRefund',
       'csOut', 'csWon', 'cartNote', 'backupCard', 'btnBkFile', 'btnBkCode', 'bkInput', 'btnBkRestore',
       'bkFile', 'bkMsg', 'btnJpQuick', 'sealBadge', 'todayTask', 'krNotice',
-      'ctySearch', 'ctySearchClear', 'ctySearchEmpty', 'ctySearchEmptyTxt', 'ctySearchReset', 'ctyList'
+      'ctySearch', 'ctySearchClear', 'ctySearchEmpty', 'ctySearchEmptyTxt', 'ctySearchReset', 'ctyList',
+      'favSumCard', 'favSumCount', 'favSumList', 'favSumEmpty'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
   }
 
@@ -3201,6 +3283,77 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     els.gRowDeadlineV.textContent = cd.dl[state.lang] || cd.dl.ko;
   }
 
+  /* ---------- 2026-12-16 ⭐ 내 즐겨찾기 모아보기 (최소금액 · 환급률 · 장바구니 합계) ---------- */
+  function favMinText(c) {
+    if (c.kind === 'jp') return '¥' + fmtInt(THRESHOLD);
+    if (c.kind === 'notice') return t('favSumNone');
+    var min = c.min || 0;
+    if (min <= 0) return t('favSumNoMin');
+    return fmtMoney(min, c);
+  }
+  function favRateText(c) {
+    if (c.kind === 'jp') return t('favSumRateJp');
+    if (c.kind === 'notice') return t('favSumRateNone');
+    if (c.netType === 'kr') return t('favSumRateKr');
+    if (c.netType === 'th') return t('favSumRateTh');
+    return fill(t('favSumRateGen'), { tax: c.rate, ref: Math.round((c.typ || 0) * 100) });
+  }
+  function renderFavSummary() {
+    var card = els.favSumCard;
+    if (!card) return;
+    var favs = state.favs || [];
+    if (els.favSumCount) els.favSumCount.textContent = String(favs.length);
+    card.hidden = false;
+    if (els.favSumEmpty) els.favSumEmpty.hidden = favs.length > 0;
+    var host = els.favSumList;
+    if (!host) return;
+    host.hidden = favs.length === 0;
+    host.textContent = '';
+    if (!favs.length) return;
+    favs.forEach(function (cc) {
+      var c = countryById(cc);
+      if (!c) return;
+      var nm = (CDATA[cc] && (CDATA[cc].name[state.lang] || CDATA[cc].name.ko)) || cc;
+      var minTxt = favMinText(c), rateTxt = favRateText(c);
+      var items = cartItems(cc);
+      var tt = items.length ? cartTotals(cc) : null;
+      var cartMain = tt ? fmtMoney(tt.paid, c) : t('favSumNoCart');
+      var cartSub = tt ? (t('favSumNet') + ' ' + fmtMoney(tt.net, c) + ' · ' + fill(t('favSumReceipts'), { n: items.length })) : '';
+      function E(tag, cls, text) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text !== undefined && text !== null) el.textContent = text;
+        return el;
+      }
+      var b = E('button', 'favsum-item' + (state.country === cc ? ' is-on' : ''));
+      b.setAttribute('type', 'button');
+      b.setAttribute('data-cc', cc);
+      b.setAttribute('aria-pressed', state.country === cc ? 'true' : 'false');
+      b.setAttribute('aria-label', fill(t('favSumItemAria'), { name: nm, min: minTxt, rate: rateTxt, cart: cartMain }));
+      var top = E('span', 'fs-top');
+      top.appendChild(E('span', 'fs-flag', c.flag));
+      top.appendChild(E('b', 'fs-name', nm));
+      if (state.country === cc) top.appendChild(E('em', 'fs-now', t('favSumNow')));
+      b.appendChild(top);
+      var grid = E('span', 'fs-grid');
+      var cells = [
+        [t('favSumMin'), minTxt, ''],
+        [t('favSumRate'), rateTxt, ''],
+        [t('favSumCart'), cartMain, cartSub]
+      ];
+      for (var k = 0; k < cells.length; k++) {
+        var cell = E('span', 'fs-cell');
+        cell.appendChild(E('span', 'fs-lab', cells[k][0]));
+        cell.appendChild(E('b', 'fs-val', cells[k][1]));
+        if (cells[k][2]) cell.appendChild(E('span', 'fs-sub', cells[k][2]));
+        grid.appendChild(cell);
+      }
+      b.appendChild(grid);
+      b.addEventListener('click', function () { chooseCty(cc); });
+      host.appendChild(b);
+    });
+  }
+
   function render() {
     renderJp();
     renderCountryBar();
@@ -3216,6 +3369,55 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
   I18N.en.krNotice = 'Korea\u2019s refund rules are for foreign visitors · choose another country below for your trip';
   I18N.ja.krNotice = '韓国は外国人観光客向けの免税基準です · 海外旅行の際は下の国を選んでください';
   I18N.zh.krNotice = '韩国适用外国游客免税标准 · 海外旅行请选择下方国家';
+
+  /* 2026-12-16 ⭐ 내 즐겨찾기 모아보기 · SVG 미니 도식 (4개국어) */
+  I18N.ko.favSumTitle = '⭐ 내 즐겨찾기 모아보기';
+  I18N.en.favSumTitle = '⭐ My favorites at a glance';
+  I18N.ja.favSumTitle = '⭐ お気に入りまとめ';
+  I18N.zh.favSumTitle = '⭐ 我的收藏一览';
+  I18N.ko.favSumAria = '즐겨찾기 국가 비교'; I18N.en.favSumAria = 'Compare favorite countries';
+  I18N.ja.favSumAria = 'お気に入り国の比較'; I18N.zh.favSumAria = '收藏国家对比';
+  I18N.ko.favSumEmpty = '아직 즐겨찾기한 국가가 없어요. 국가 옆 ☆를 누르면 면세 최소금액·환급률·장바구니 합계가 여기에 모여요.';
+  I18N.en.favSumEmpty = 'No favorite countries yet. Tap ☆ next to a country to gather its tax-free minimum, refund rate and cart total here.';
+  I18N.ja.favSumEmpty = 'お気に入りの国はまだありません。国の横の☆を押すと、免税最低金額・還付率・カート合計がここにまとまります。';
+  I18N.zh.favSumEmpty = '还没有收藏的国家。点击国家旁的☆，免税最低金额、退税率和购物车合计就会汇总在这里。';
+  I18N.ko.favSumKw = '면세 최소금액 · 환급률 · 장바구니 합계를 한 화면에';
+  I18N.en.favSumKw = 'Tax-free minimum · refund rate · cart total on one screen';
+  I18N.ja.favSumKw = '免税最低金額・還付率・カート合計を1画面に';
+  I18N.zh.favSumKw = '免税最低金额 · 退税率 · 购物车合计 一屏看清';
+  I18N.ko.favSumMin = '면세 최소금액'; I18N.en.favSumMin = 'Tax-free minimum'; I18N.ja.favSumMin = '免税最低金額'; I18N.zh.favSumMin = '免税最低金额';
+  I18N.ko.favSumRate = '환급률'; I18N.en.favSumRate = 'Refund rate'; I18N.ja.favSumRate = '還付率'; I18N.zh.favSumRate = '退税率';
+  I18N.ko.favSumCart = '현재 장바구니 합계'; I18N.en.favSumCart = 'Cart total now'; I18N.ja.favSumCart = '現在のカート合計'; I18N.zh.favSumCart = '当前购物车合计';
+  I18N.ko.favSumNoCart = '담은 영수증 없음'; I18N.en.favSumNoCart = 'No receipts yet'; I18N.ja.favSumNoCart = 'レシートなし'; I18N.zh.favSumNoCart = '暂无小票';
+  I18N.ko.favSumNoMin = '최소 없음'; I18N.en.favSumNoMin = 'No minimum'; I18N.ja.favSumNoMin = '最低なし'; I18N.zh.favSumNoMin = '无最低金额';
+  I18N.ko.favSumNone = '—'; I18N.en.favSumNone = '—'; I18N.ja.favSumNone = '—'; I18N.zh.favSumNone = '—';
+  I18N.ko.favSumRateJp = '일반 10% · 식품 8→1%'; I18N.en.favSumRateJp = 'General 10% · food 8→1%'; I18N.ja.favSumRateJp = '一般 10%・食料品 8→1%'; I18N.zh.favSumRateJp = '一般 10% · 食品 8→1%';
+  I18N.ko.favSumRateKr = '세액 10% · 최대 약 9%'; I18N.en.favSumRateKr = 'Tax 10% · up to ~9%'; I18N.ja.favSumRateKr = '税 10%・最大約9%'; I18N.zh.favSumRateKr = '税额 10% · 最高约9%';
+  I18N.ko.favSumRateTh = 'VAT 7% · 최대 6.1%'; I18N.en.favSumRateTh = 'VAT 7% · up to 6.1%'; I18N.ja.favSumRateTh = 'VAT 7%・最大6.1%'; I18N.zh.favSumRateTh = 'VAT 7% · 最高6.1%';
+  I18N.ko.favSumRateGen = '세율 {tax}% · 환급 {ref}%'; I18N.en.favSumRateGen = 'Tax {tax}% · refund {ref}%'; I18N.ja.favSumRateGen = '税率 {tax}%・還付 {ref}%'; I18N.zh.favSumRateGen = '税率 {tax}% · 退税 {ref}%';
+  I18N.ko.favSumRateNone = '안내 참고'; I18N.en.favSumRateNone = 'See notice'; I18N.ja.favSumRateNone = '案内参照'; I18N.zh.favSumRateNone = '见说明';
+  I18N.ko.favSumReceipts = '영수증 {n}건'; I18N.en.favSumReceipts = '{n} receipt(s)'; I18N.ja.favSumReceipts = 'レシート{n}件'; I18N.zh.favSumReceipts = '小票{n}张';
+  I18N.ko.favSumNet = '예상 환급'; I18N.en.favSumNet = 'Est. refund'; I18N.ja.favSumNet = '予想還付'; I18N.zh.favSumNet = '预计退税';
+  I18N.ko.favSumItemAria = '{name}: 최소 {min} · 환급률 {rate} · 장바구니 {cart}';
+  I18N.en.favSumItemAria = '{name}: min {min} · refund rate {rate} · cart {cart}';
+  I18N.ja.favSumItemAria = '{name}：最低 {min}・還付率 {rate}・カート {cart}';
+  I18N.zh.favSumItemAria = '{name}：最低 {min} · 退税率 {rate} · 购物车 {cart}';
+  I18N.ko.favSumNow = '지금 선택'; I18N.en.favSumNow = 'Selected'; I18N.ja.favSumNow = '選択中'; I18N.zh.favSumNow = '当前选择';
+  I18N.ko.favKw = '☆ 누르면 맨 앞 고정 · 다시 누르면 해제 · 초기화는 확인 후';
+  I18N.en.favKw = 'Tap ☆ to pin first · tap again to remove · reset asks first';
+  I18N.ja.favKw = '☆で先頭に固定・再タップで解除・リセットは確認後';
+  I18N.zh.favKw = '点☆置顶 · 再点取消 · 重置前确认';
+  I18N.ko.ffTap = '☆ 누르기'; I18N.en.ffTap = 'Tap ☆'; I18N.ja.ffTap = '☆を押す'; I18N.zh.ffTap = '点☆';
+  I18N.ko.ffPinned = '맨 앞 고정'; I18N.en.ffPinned = 'Pinned first'; I18N.ja.ffPinned = '先頭に固定'; I18N.zh.ffPinned = '置顶显示';
+  I18N.ko.ffCompare = '한눈에 비교'; I18N.en.ffCompare = 'Compare'; I18N.ja.ffCompare = '一目で比較'; I18N.zh.ffCompare = '一眼对比';
+  I18N.ko.favFlowAria = '즐겨찾기 사용법: ☆를 누르면 맨 앞에 고정되고 즐겨찾기 표에 모여요';
+  I18N.en.favFlowAria = 'How favorites work: tap ☆ to pin first and gather favorites in the summary';
+  I18N.ja.favFlowAria = 'お気に入りの使い方：☆を押すと先頭に固定され、お気に入り表にまとまります';
+  I18N.zh.favFlowAria = '收藏用法：点☆置顶并汇总到收藏表';
+  I18N.ko.jpShort = '2027.4.1부터 식료품 환급 8% → 1%'; I18N.en.jpShort = 'From 2027-04-01 food refund 8% → 1%';
+  I18N.ja.jpShort = '2027.4.1から食料品の還付 8%→1%'; I18N.zh.jpShort = '2027.4.1起食品退税 8%→1%';
+  I18N.ko.sealKw = '소모품 밀봉 · 전 품목 출국 반출'; I18N.en.sealKw = 'Seal consumables · export all goods';
+  I18N.ja.sealKw = '消耗品は密封・全品を出国時に持ち出し'; I18N.zh.sealKw = '消耗品密封 · 全部携带出境';
 
   function applyLang() {
     var root = document.documentElement;
@@ -3747,6 +3949,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
       parseBackupText: parseBackupText, restoreFromBackupText: restoreFromBackupText, applyBackup: applyBackup,
       exportBackupFile: exportBackupFile, copyBackupCode: copyBackupCode, b64uEncode: b64uEncode, b64uDecode: b64uDecode,
       oneLineResult: oneLineResult, copyOneLineResult: copyOneLineResult, showSealWarn: showSealWarn, closeSealWarn: closeSealWarn,
+      renderFavSummary: renderFavSummary, favMinText: favMinText, favRateText: favRateText, favSumCard: function () { return els.favSumCard; },
       setQuery: setQuery, clearQuery: clearQuery, chooseCty: chooseCty, ctyMatches: ctyMatches, ctyPickFirst: ctyPickFirst, ctyRank: ctyRank, ctyCodeOnly: ctyCodeOnly
     };
   }
