@@ -25,6 +25,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>try{var _t=null;try{_t=localStorage.getItem('px.theme');}catch(e){}if(_t!=='dark'&&_t!=='light'){_t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 <meta name="theme-color" content="#F3F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
@@ -601,6 +602,32 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
 .today-task,.seal-badge,.jp-hint{margin-top:6px}
 .cty-card{margin-top:8px}
 .hd h1{margin-top:1px}
+
+/* ---------- 공통 마감: 테마 토글 · 내 기록 배지 · 맨 위로 · 한국 안내 ---------- */
+:root{--pm-line:var(--line);--pm-surface:var(--panel);--pm-ink:var(--ink);--pm-ink2:var(--ink2);--pm-soft:var(--panel2)}
+.pm-theme-mount{display:flex;align-items:center;flex:0 0 auto;margin-left:auto}
+
+/* ===== 공통 마감 레이어: 테마 토글 · 기록 배지 · 맨 위로 ===== */
+.pm-theme{width:44px;height:44px;min-width:44px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid var(--pm-line);background:var(--pm-surface);color:var(--pm-ink);
+  font-size:18px;line-height:1;cursor:pointer;transition:transform .12s,background .15s}
+.pm-theme:active{transform:scale(.94)}
+.pm-badge{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:8px 12px;border-radius:12px;
+  background:var(--pm-soft);border:1px solid var(--pm-line);color:var(--pm-ink2);
+  font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all}
+.pm-badge[hidden]{display:none}
+.pm-top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;
+  width:44px;height:44px;min-width:44px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--pm-line);background:var(--pm-surface);color:var(--pm-ink);
+  font-size:17px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}
+.pm-top.show{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion: reduce){ .pm-top{transition:none} .pm-theme{transition:none} }
+
+.kr-notice{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--navy-soft);color:var(--ink);font-size:12px;font-weight:700;line-height:1.5;word-break:keep-all}
+.kr-notice[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -609,6 +636,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     <div class="hd-top">
       <span class="pill" data-i18n="pillTop">🌍 세계 면세 · 사후환급</span>
       <span class="pill pill-red" data-i18n="pillDate">확인일 2026-12-16</span>
+      <div class="pm-theme-mount" id="pmThemeMount"></div>
     </div>
     <div class="lang" role="group" aria-label="언어 선택" data-i18n-aria="ariaLang">
       <button type="button" id="langKo" class="lang-btn is-on" data-lang="ko" aria-pressed="true">한국어</button>
@@ -623,6 +651,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
   <!-- 2026-12-16 무마찰 UX: 이어하기 배너 · 오늘 할 일 1개 -->
   <div class="resume-box" id="resumeBox" hidden></div>
   <button type="button" class="today-task" id="todayTask" hidden></button>
+  <div class="pm-badge" id="pmBadge" hidden></div>
   <p class="seal-badge" id="sealBadge" data-i18n="sealBadge">⚠️ 소모품은 출국까지 밀봉 유지 · 일반 물품도 모두 반출</p>
   <div class="jp-hint" id="jpHint"><span data-i18n="jpHint">🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.</span> <button type="button" class="jp-quick" id="btnJpQuick" data-i18n="jpQuickBtn">🇯🇵 일본 1% 비교 바로가기</button></div>
 
@@ -865,6 +894,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
 
   <!-- ===================== GENERIC COUNTRY PANEL ===================== -->
   <div id="gPanel">
+    <p class="kr-notice" id="krNotice" hidden></p>
     <div id="gCalcWrap">
       <section class="card" aria-labelledby="h-gamt">
         <div class="card-h"><h2 id="h-gamt" data-i18n="gAmtTitle">영수증 금액</h2></div>
@@ -2863,7 +2893,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
       'btnLiveRate', 'rateLiveMsg', 'cartCard', 'cartSlotJp', 'cartSlotG', 'cartCount', 'btnAddReceipt',
       'btnClearCart', 'cartMsg', 'cartList', 'cartEmpty', 'cartSum', 'csPaid', 'csMin', 'csRefund',
       'csOut', 'csWon', 'cartNote', 'backupCard', 'btnBkFile', 'btnBkCode', 'bkInput', 'btnBkRestore',
-      'bkFile', 'bkMsg', 'btnJpQuick', 'sealBadge', 'todayTask',
+      'bkFile', 'bkMsg', 'btnJpQuick', 'sealBadge', 'todayTask', 'krNotice',
       'ctySearch', 'ctySearchClear', 'ctySearchEmpty', 'ctySearchEmptyTxt', 'ctySearchReset', 'ctyList'
     ].forEach(function (id) { els[id] = document.getElementById(id); });
   }
@@ -3087,6 +3117,11 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     var isJp = c.kind === 'jp';
     els.jpPanel.hidden = !isJp;
     els.gPanel.hidden = isJp;
+    if (els.krNotice) {
+      var isKr = c.id === 'kr';
+      els.krNotice.hidden = !isKr;
+      if (isKr) els.krNotice.textContent = t('krNotice');
+    }
     if (isJp) return;
 
     var cd = CDATA[c.id];
@@ -3176,6 +3211,12 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
   }
 
   /* ---------- 언어 ---------- */
+  /* 2026-12-16: 한국 선택 시 1줄 안내 (4개국어) */
+  I18N.ko.krNotice = '한국은 외국인 관광객 면세 기준입니다 · 해외여행 시 아래 국가를 선택하세요';
+  I18N.en.krNotice = 'Korea\u2019s refund rules are for foreign visitors · choose another country below for your trip';
+  I18N.ja.krNotice = '韓国は外国人観光客向けの免税基準です · 海外旅行の際は下の国を選んでください';
+  I18N.zh.krNotice = '韩国适用外国游客免税标准 · 海外旅行请选择下方国家';
+
   function applyLang() {
     var root = document.documentElement;
     root.setAttribute('lang', state.lang === 'zh' ? 'zh-CN' : state.lang);
@@ -3680,6 +3721,9 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
     var root = document.documentElement;
     var dark = false;
     try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) {}
+    var savedTheme = '';
+    try { savedTheme = String(window.localStorage.getItem('px.theme') || ''); } catch (e) {}
+    if (savedTheme === 'dark' || savedTheme === 'light') dark = (savedTheme === 'dark');
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
 
     bind();
@@ -3991,6 +4035,211 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
 
   window.__webAi = { buildAiText: buildAiText, copyToClipboard: copyToClipboard, onCopyAi: onCopyAi };
 })();
+</script>
+<script>
+
+/* ===== 공통 마감 레이어 (2026-12-16): 테마 1탭 · 내 기록 배지 · 맨 위로 ===== */
+(function () {
+  'use strict';
+  var D = document;
+  if (!D || !D.documentElement) return;
+  var root = D.documentElement;
+  var KEY = 'px.theme';
+  function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
+
+  function lang() {
+    var l = String(safe(function () { return root.getAttribute('lang') || ''; }, '') || '').toLowerCase();
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  var TXT = {
+    themeDark: { ko: '다크 모드로 전환', en: 'Switch to dark mode', ja: 'ダークモードに切り替え', zh: '切换到深色模式' },
+    themeLight: { ko: '라이트 모드로 전환', en: 'Switch to light mode', ja: 'ライトモードに切り替え', zh: '切换到浅色模式' },
+    top: { ko: '맨 위로', en: 'Back to top', ja: 'ページ上部へ', zh: '回到顶部' }
+  };
+  function T(k) { var o = TXT[k]; return o ? (o[lang()] || o.ko) : ''; }
+
+  /* ---------------- 테마 ---------------- */
+  function storedTheme() {
+    var v = safe(function () { return localStorage.getItem(KEY); }, null);
+    return (v === 'dark' || v === 'light') ? v : '';
+  }
+  function osTheme() {
+    var dark = safe(function () { return window.matchMedia('(prefers-color-scheme: dark)').matches; }, false);
+    return dark ? 'dark' : 'light';
+  }
+  function attrTheme() {
+    var a = String(safe(function () { return root.getAttribute('data-theme'); }, '') || '');
+    return (a === 'dark' || a === 'light') ? a : '';
+  }
+  function nowTheme() { return attrTheme() || storedTheme() || osTheme(); }
+
+  var themeBtn = null;
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var dark = nowTheme() === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    var label = T(dark ? 'themeLight' : 'themeDark');
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function setTheme(t, save) {
+    if (t !== 'dark' && t !== 'light') return;
+    root.setAttribute('data-theme', t);
+    safe(function () {
+      var m = D.querySelector('meta[name="color-scheme"]');
+      if (m) m.setAttribute('content', t === 'dark' ? 'dark light' : 'light dark');
+    });
+    if (save) safe(function () { localStorage.setItem(KEY, t); });
+    syncThemeBtn();
+    if (PM.hooks && typeof PM.hooks.onTheme === 'function') safe(function () { PM.hooks.onTheme(t); });
+  }
+  function toggleTheme() { setTheme(nowTheme() === 'dark' ? 'light' : 'dark', true); }
+
+  function buildThemeBtn() {
+    var mount = safe(function () { return D.querySelector('#pmThemeMount'); }, null);
+    if (!mount || !mount.insertBefore) return;
+    var b = D.createElement('button');
+    b.setAttribute('type', 'button');
+    b.setAttribute('id', 'pmTheme');
+    b.setAttribute('class', 'pm-theme');
+    b.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); toggleTheme(); });
+    mount.appendChild(b);
+    themeBtn = b;
+    syncThemeBtn();
+  }
+
+  /* ---------------- 내 기록 배지 ---------------- */
+  function renderBadge() {
+    var box = safe(function () { return D.getElementById('pmBadge'); }, null);
+    if (!box) return;
+    var txt = '';
+    try { txt = String(BADGE(lang()) || ''); } catch (e) { txt = ''; }
+    if (box.textContent !== txt) box.textContent = txt;
+    if (txt) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+  }
+
+  /* ---------------- 맨 위로 ---------------- */
+  var SCROLLED = 300, topBtn = null;
+  function scroller() { return safe(function () { return D.querySelector(''); }, null); }
+  function scrollTop() {
+    if ('') {
+      var el = scroller();
+      if (el && el.scrollTo) { safe(function () { el.scrollTo({ top: 0, behavior: 'smooth' }); }); return; }
+    }
+    safe(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+  function placeTop() {
+    if (!topBtn) return;
+    safe(function () {
+      var vh = window.innerHeight || 844;
+      var off = 14;
+      var bars = '';
+      if (bars) {
+        var list = bars.split(',');
+        for (var i = 0; i < list.length; i++) {
+          var el = safe(function () { return D.querySelector(list[i]); }, null);
+          if (!el) continue;
+          var r = safe(function () { return el.getBoundingClientRect(); }, null);
+          if (!r || !r.height) continue;
+          if (r.top < vh && r.top > vh * 0.55) off = Math.max(off, Math.round(vh - r.top) + 10);
+        }
+      }
+      if (topBtn.style) topBtn.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom))';
+    });
+  }
+  function syncTop() {
+    if (!topBtn) return;
+    var y = 0;
+    if ('') {
+      var el = scroller();
+      y = el ? (el.scrollTop || 0) : 0;
+    } else {
+      y = safe(function () { return window.pageYOffset || root.scrollTop || 0; }, 0);
+    }
+    var on = y > SCROLLED;
+    if (on) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    if (on) placeTop();
+  }
+  function buildTopBtn() {
+    safe(function () {
+      var b = D.createElement('button');
+      b.setAttribute('type', 'button');
+      b.setAttribute('id', 'pmTop');
+      b.setAttribute('class', 'pm-top');
+      b.textContent = '⬆';
+      b.setAttribute('aria-label', T('top'));
+      b.setAttribute('title', T('top'));
+      b.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); scrollTop(); });
+      D.body.appendChild(b);
+      topBtn = b;
+      var target = null;
+      if ('') target = scroller();
+      var host = target || window;
+      if (host && host.addEventListener) host.addEventListener('scroll', syncTop, { passive: true });
+      if (window.addEventListener) window.addEventListener('resize', function () { placeTop(); syncTop(); }, { passive: true });
+      syncTop();
+    });
+  }
+
+  var PM = {
+    refresh: function () { safe(renderBadge); safe(placeTop); safe(syncTop); safe(syncThemeBtn); },
+    setTheme: setTheme,
+    toggle: toggleTheme,
+    lang: lang,
+    hooks: null
+  };
+  window.__PM = PM;
+
+  function boot() {
+    buildThemeBtn();
+    buildTopBtn();
+    renderBadge();
+    /* 언어가 바뀌면(html lang) 버튼 이름·배지를 그 언어로 다시 쓴다 */
+    if (typeof MutationObserver === 'function') {
+      safe(function () {
+        new MutationObserver(function () {
+          renderBadge(); syncThemeBtn();
+          if (topBtn) { topBtn.setAttribute('aria-label', T('top')); topBtn.setAttribute('title', T('top')); }
+        }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      });
+    }
+    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) renderBadge(); }); });
+  }
+
+  /* 배지 값: 앱마다 다른 실제 저장 기록 */
+  function BADGE(L) {
+        var TF = window.__tf;
+        if (!TF || !TF.countries) return '';
+        var n = 0, ok = 0;
+        try {
+          for (var i = 0; i < TF.countries.length; i++) {
+            var c = TF.countries[i];
+            var tt = TF.cartTotals(c.id);
+            if (!tt || !tt.count) continue;
+            n += tt.count;
+            if (tt.eligible) ok += tt.count;
+          }
+        } catch (e) { }
+        if (!n) {
+          if (L === 'en') return '🧾 Receipts you save will build up your estimated refunds';
+          if (L === 'ja') return '🧾 レシートを保存すると予想還付額がたまります';
+          if (L === 'zh') return '🧾 保存小票后，预计退税额会累积在这里';
+          return '🧾 영수증을 담으면 예상 환급액이 여기에 쌓여요';
+        }
+        if (L === 'en') return '🧾 ' + n + ' receipts saved · ' + ok + ' refundable';
+        if (L === 'ja') return '🧾 レシート' + n + '枚 · 還付対象' + ok + '枚';
+        if (L === 'zh') return '🧾 已存小票 ' + n + ' 张 · 可退税 ' + ok + ' 张';
+        return '🧾 장바구니 영수증 ' + n + '건 · 면세 가능 ' + ok + '건';
+  }
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else safe(boot);
+})();
+
 /*PWA-JS-START*/
 /* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
    공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
