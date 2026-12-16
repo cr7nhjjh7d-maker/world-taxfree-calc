@@ -1,0 +1,33 @@
+{
+ "name": "세계 면세 계산기",
+ "short_name": "세계 면세 계산기",
+ "description": "한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#efe8d8",
+ "theme_color": "#2a50c4",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

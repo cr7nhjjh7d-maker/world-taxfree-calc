@@ -2,7 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; form-action 'none'">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="세계 면세 계산기">
+<meta name="apple-mobile-web-app-title" content="세계 면세 계산기">
+<meta property="og:title" content="세계 면세 계산기">
+<meta property="og:description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="세계 면세 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="세계 면세 계산기">
+<meta name="twitter:description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/og-image.png">
+<!--PWA-HEAD-END-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self';">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -479,6 +498,43 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
 .bk-msg{font-size:11.5px;font-weight:600;color:var(--ok);margin:7px 0 0;line-height:1.5;word-break:keep-all}
 .bk-msg:empty{display:none}
 .bk-msg.is-err{color:var(--warn)}
+
+/* ---------- 2026-12-16 무마찰 UX (이어하기·오늘 할 일·1줄 복사·지도·5초 경고·Undo) ---------- */
+.resume-box{display:flex; flex-direction:column; gap:6px; margin:12px 0 0; padding:10px 12px; border-radius:14px; background:#e7edfc; border:1px solid #c7d4f5}
+html[data-theme="dark"] .resume-box{background:#1c2745; border-color:#33477a}
+.rb-k{font-size:11px; font-weight:800; color:#2a50c4; letter-spacing:.02em}
+html[data-theme="dark"] .rb-k{color:#93b0ff}
+.rb-btn{min-height:44px; padding:8px 12px; border-radius:12px; border:1.5px solid #2a50c4; background:#fffdf7; color:#1d1a15; font-size:13.5px; font-weight:800; text-align:left; cursor:pointer}
+html[data-theme="dark"] .rb-btn{background:#0c141a; color:#e9f2f4; border-color:#93b0ff}
+.today-task{margin:8px 0 0; padding:9px 12px; border-radius:12px; background:#fffdf7; border:1px dashed #d9d0bb; font-size:12.5px; font-weight:700; line-height:1.5; color:#43454f}
+html[data-theme="dark"] .today-task{background:#1b1d24; border-color:#2e323d; color:#c8c7c1}
+.share-card{margin-top:14px}
+.share-line{margin:0 0 8px; font-size:12.5px; line-height:1.55; color:#43454f; word-break:break-word; user-select:text; -webkit-user-select:text}
+html[data-theme="dark"] .share-line{color:#c8c7c1}
+.btn-line-copy{width:100%; min-height:48px; padding:10px 14px; border-radius:14px; border:1.5px solid #2a50c4; background:#fffdf7; color:#1d1a15; font-size:14px; font-weight:800; cursor:pointer}
+html[data-theme="dark"] .btn-line-copy{background:#0c141a; color:#e9f2f4; border-color:#93b0ff}
+.share-msg{margin:6px 0 0; min-height:1.2em; font-size:11.5px; color:#0b7445; font-weight:700}
+.map-block{margin-top:16px; padding-top:12px; border-top:1px solid #d9d0bb}
+.map-block h3{margin:0 0 4px; font-size:14px; font-weight:800}
+.map-note{margin:0 0 6px; font-size:11.5px; color:#6e7079; line-height:1.5}
+.map-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px}
+.map-row b{flex:0 0 100%; font-size:12px; color:#43454f}
+.map-link{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid #2a50c4; color:#2a50c4; font-size:12.5px; font-weight:800; text-decoration:none; background:#fffdf7}
+html[data-theme="dark"] .map-link{color:#93b0ff; border-color:#93b0ff; background:#0c141a}
+.seal-card{max-width:420px}
+.seal-body{margin:0 0 8px; font-size:13.5px; line-height:1.65; color:#43454f; word-break:keep-all}
+.seal-count{margin:0 0 10px; font-size:12px; font-weight:800; color:#9a5a00}
+html[data-theme="dark"] .seal-count{color:#ffc46b}
+.tf-undo-toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px; padding:6px 6px 6px 14px; border-radius:16px; background:#1d1a15; color:#fffdf7; font-size:12.5px; font-weight:800; z-index:70; max-width:92vw; box-shadow:0 10px 26px rgba(0,0,0,.28); transition:opacity .18s ease, transform .18s ease}
+.tf-undo-toast.on{opacity:1; transform:translate(-50%, 0); pointer-events:auto}
+.tut-tx{flex:1; min-width:0}
+.tut-btn{flex:0 0 auto; min-height:44px; min-width:44px; padding:0 14px; border:0; border-radius:12px; background:#fffdf7; color:#1d1a15; font-size:13px; font-weight:900; cursor:pointer}
+/* PWA-UX-2026-12-16 */
+
+/* 2026-12-16: 국가 정렬(한국 1번) + 일본 1% 안내 칩 */
+.jp-hint{margin:8px 0 0;padding:9px 12px;border-radius:12px;border:1px solid #c7d4f5;background:#e7edfc;font-size:12px;font-weight:700;line-height:1.5;color:#1d2f6e}
+html[data-theme="dark"] .jp-hint{background:#1c2745;border-color:#33477a;color:#c9d6ff}
+/* country-order-2026-12-16 */
 </style>
 </head>
 <body>
@@ -498,6 +554,11 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     <p class="sub"><span data-i18n="sub1">국가를 고르고 영수증 금액만 넣으면 </span><b data-i18n="sub2">각국 면세 환급액</b><span data-i18n="sub3">을 바로 계산해 드려요. (규칙 확인일 2026-12-16)</span></p>
   </header>
 
+  <!-- 2026-12-16 무마찰 UX: 이어하기 배너 · 오늘 할 일 1개 -->
+  <div class="resume-box" id="resumeBox" hidden></div>
+  <p class="today-task" id="todayTask" hidden></p>
+  <p class="jp-hint" id="jpHint" data-i18n="jpHint">🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.</p>
+
   <section class="card cty-card" aria-labelledby="h-cty">
     <div class="card-h">
       <h2 id="h-cty" data-i18n="ctyTitle">국가 선택</h2>
@@ -511,33 +572,17 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       <button type="button" id="filterFav" class="filter-btn" role="tab" aria-selected="false"><span data-i18n="filterFav">⭐ 내 즐겨찾기 국가</span> <span id="favCount">0</span></button>
     </div>
     <div class="cty-list" id="ctyList" role="group" aria-label="국가 목록" data-i18n-aria="ariaCtyList">
-      <div class="cty-item" data-cc="jp">
-        <button type="button" class="cty-btn is-on" data-cc="jp" aria-pressed="true">🇯🇵 <span class="cty-nm">일본</span></button>
-        <button type="button" class="star-btn" data-fav="jp" aria-pressed="false" aria-label="즐겨찾기 추가: 일본">☆</button>
-      </div>
       <div class="cty-item" data-cc="kr">
-        <button type="button" class="cty-btn" data-cc="kr" aria-pressed="false">🇰🇷 <span class="cty-nm">대한민국</span></button>
+        <button type="button" class="cty-btn is-on" data-cc="kr" aria-pressed="true">🇰🇷 <span class="cty-nm">대한민국</span></button>
         <button type="button" class="star-btn" data-fav="kr" aria-pressed="false" aria-label="즐겨찾기 추가: 대한민국">☆</button>
-      </div>
-      <div class="cty-item" data-cc="fr">
-        <button type="button" class="cty-btn" data-cc="fr" aria-pressed="false">🇫🇷 <span class="cty-nm">프랑스</span></button>
-        <button type="button" class="star-btn" data-fav="fr" aria-pressed="false" aria-label="즐겨찾기 추가: 프랑스">☆</button>
       </div>
       <div class="cty-item" data-cc="de">
         <button type="button" class="cty-btn" data-cc="de" aria-pressed="false">🇩🇪 <span class="cty-nm">독일</span></button>
         <button type="button" class="star-btn" data-fav="de" aria-pressed="false" aria-label="즐겨찾기 추가: 독일">☆</button>
       </div>
-      <div class="cty-item" data-cc="it">
-        <button type="button" class="cty-btn" data-cc="it" aria-pressed="false">🇮🇹 <span class="cty-nm">이탈리아</span></button>
-        <button type="button" class="star-btn" data-fav="it" aria-pressed="false" aria-label="즐겨찾기 추가: 이탈리아">☆</button>
-      </div>
       <div class="cty-item" data-cc="es">
         <button type="button" class="cty-btn" data-cc="es" aria-pressed="false">🇪🇸 <span class="cty-nm">스페인</span></button>
         <button type="button" class="star-btn" data-fav="es" aria-pressed="false" aria-label="즐겨찾기 추가: 스페인">☆</button>
-      </div>
-      <div class="cty-item" data-cc="th">
-        <button type="button" class="cty-btn" data-cc="th" aria-pressed="false">🇹🇭 <span class="cty-nm">태국</span></button>
-        <button type="button" class="star-btn" data-fav="th" aria-pressed="false" aria-label="즐겨찾기 추가: 태국">☆</button>
       </div>
       <div class="cty-item" data-cc="sg">
         <button type="button" class="cty-btn" data-cc="sg" aria-pressed="false">🇸🇬 <span class="cty-nm">싱가포르</span></button>
@@ -546,6 +591,22 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       <div class="cty-item" data-cc="uk">
         <button type="button" class="cty-btn" data-cc="uk" aria-pressed="false">🇬🇧 <span class="cty-nm">영국(그레이트브리튼)</span></button>
         <button type="button" class="star-btn" data-fav="uk" aria-pressed="false" aria-label="즐겨찾기 추가: 영국(그레이트브리튼)">☆</button>
+      </div>
+      <div class="cty-item" data-cc="it">
+        <button type="button" class="cty-btn" data-cc="it" aria-pressed="false">🇮🇹 <span class="cty-nm">이탈리아</span></button>
+        <button type="button" class="star-btn" data-fav="it" aria-pressed="false" aria-label="즐겨찾기 추가: 이탈리아">☆</button>
+      </div>
+      <div class="cty-item" data-cc="jp">
+        <button type="button" class="cty-btn" data-cc="jp" aria-pressed="false">🇯🇵 <span class="cty-nm">일본</span></button>
+        <button type="button" class="star-btn" data-fav="jp" aria-pressed="false" aria-label="즐겨찾기 추가: 일본">☆</button>
+      </div>
+      <div class="cty-item" data-cc="th">
+        <button type="button" class="cty-btn" data-cc="th" aria-pressed="false">🇹🇭 <span class="cty-nm">태국</span></button>
+        <button type="button" class="star-btn" data-fav="th" aria-pressed="false" aria-label="즐겨찾기 추가: 태국">☆</button>
+      </div>
+      <div class="cty-item" data-cc="fr">
+        <button type="button" class="cty-btn" data-cc="fr" aria-pressed="false">🇫🇷 <span class="cty-nm">프랑스</span></button>
+        <button type="button" class="star-btn" data-fav="fr" aria-pressed="false" aria-label="즐겨찾기 추가: 프랑스">☆</button>
       </div>
     </div>
     <p class="fav-empty" id="favEmpty" hidden data-i18n="favEmpty">아직 즐겨찾기한 국가가 없어요. 나라 옆 ☆를 눌러 추가해 보세요.</p>
@@ -558,7 +619,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   </div>
 
   <!-- ===================== JAPAN PANEL ===================== -->
-  <div id="jpPanel">
+  <div id="jpPanel" hidden>
     <div class="hero-wrap">
       <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
         <p class="hero-cap"><b data-i18n="whenCap">여행 시기</b> <span data-i18n="whenCapSub">구매일 기준</span></p>
@@ -733,7 +794,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   </div>
 
   <!-- ===================== GENERIC COUNTRY PANEL ===================== -->
-  <div id="gPanel" hidden>
+  <div id="gPanel">
     <div id="gCalcWrap">
       <div class="hero-wrap">
         <section class="hero" aria-label="환급 요약" data-i18n-aria="ariaSummary">
@@ -882,6 +943,21 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     <p class="bk-msg" id="bkMsg" role="status" aria-live="polite"></p>
   </section>
 
+  <!-- ===================== 결과 1줄 복사 · 지도 검색 ===================== -->
+  <section class="card share-card" id="shareCard" aria-labelledby="h-share">
+    <div class="card-h">
+      <h2 id="h-share" data-i18n="shareTitle">📋 내 결과 1줄 복사</h2>
+    </div>
+    <p class="share-line" id="shareLine" role="status" aria-live="polite"></p>
+    <button type="button" class="btn-line-copy" id="btnCopyLine" data-i18n="copyLineBtn">📋 내 결과 1줄 복사</button>
+    <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
+    <div class="map-block">
+      <h3 data-i18n="mapTitle">📍 공항 환급처·Tax-Free 매장 찾기</h3>
+      <p class="map-note" data-i18n="mapNote">지도 앱 검색어로 바로 열려요 · 위치 권한 요청·위치 수집 0건</p>
+      <div id="tfMapRows"></div>
+    </div>
+  </section>
+
   <footer class="foot">
     <div class="disc">
       <b data-i18n="discTitle">확인일 2026-12-16 · 참고용 안내</b>
@@ -914,6 +990,17 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   </div>
 </div>
 
+<div class="modal-wrap" id="sealWarn" role="dialog" aria-modal="true" aria-labelledby="sealTitle" aria-describedby="sealBody" hidden>
+  <div class="modal-card seal-card">
+    <h2 id="sealTitle" data-i18n="sealTitle">⚠️ 소모품 밀봉·개봉 금지 5초 경고</h2>
+    <p class="seal-body" id="sealBody" data-i18n="sealBody">화장품·식품·의약품 같은 소모품은 출국할 때까지 특수 포장(밀봉)을 뜯거나 사용하면 면세가 취소되고 세금이 추징될 수 있어요. 일반 물품은 출국 전에 쓰지 않아도 되지만, 출국할 때 다시 들고 나가야 해요.</p>
+    <p class="seal-count" id="sealCount" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button type="button" class="m-btn confirm" id="sealOk" data-i18n="sealOk">확인했어요</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -926,7 +1013,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   var MAX_AMT = 99999999;
   var LANGS = ['ko', 'en', 'ja', 'zh'];
   var DEFAULT_LANG = 'ko';
-  var DEFAULT_COUNTRY = 'jp';
+  var DEFAULT_COUNTRY = 'kr';   /* 2026-12-16: 첫 접속 기본 선택도 🇰🇷 한국 */
 
   /* ---------- 국가 데이터 (확인일 2026-12-16 기준) ---------- */
   var COUNTRIES = [
@@ -1096,7 +1183,39 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       bkErrVersion: '이 버전에서 읽을 수 없는 백업이에요. (지원 버전 1)',
       bkErrSize: '입력이 너무 길어요. 백업 코드는 20,000자 이내여야 해요.',
       bkRestored: '백업을 복원했어요 (즐겨찾기 {f}개 · 영수증 {c}장 · 환율 {rate}원).',
-      cfTitleRestore: '백업을 복원할까요?', cfBodyRestore: '즐겨찾기 국가·영수증 장바구니·환율·수수료가 백업 내용으로 덮어써져요. 지금 설정은 사라져요. 계속할까요?', mRestore: '복원'
+      cfTitleRestore: '백업을 복원할까요?', cfBodyRestore: '즐겨찾기 국가·영수증 장바구니·환율·수수료가 백업 내용으로 덮어써져요. 지금 설정은 사라져요. 계속할까요?', mRestore: '복원',
+      /* 2026-12-16 무마찰 UX */
+      resumeLabel: "어제 하던 거 이어서",
+      resumeN: "지난번 {c} 계산 이어서 보기 →",
+      todayTask: "오늘 할 일 딱 1개: {task}",
+      taskAmt: "{c} 영수증 금액을 넣어 예상 환급액 확인하기",
+      taskMin: "{c} 최소 구매 금액 {min} 기준 확인하기",
+      taskMinNone: "{c} 영수증 금액을 넣어 환급액 확인하기",
+      shareTitle: "📋 내 결과 1줄 복사",
+      copyLineBtn: "📋 내 결과 1줄 복사",
+      shareMsgOk: "결과 1줄을 복사했어요. 카톡·메모에 붙여넣어 보세요.",
+      shareMsgFail: "복사가 막혔어요. 위 결과 1줄을 길게 눌러 직접 복사해 주세요.",
+      lineTpl: "[세계 면세 계산기] {body} · 확인일 {d}",
+      lineJp: "{c} · 예상 환급 {net}({won}) · {word}",
+      lineG: "{c} · 구매 {amt} → 예상 환급 {net} · {word}",
+      undoDeleted: "영수증을 삭제했어요 (삭제됨)",
+      undoBtn: "되돌리기",
+      undoDone: "되돌렸어요",
+      sealTitle: "⚠️ 소모품 밀봉·개봉 금지 5초 경고",
+      sealBody: "화장품·식품·의약품 같은 소모품은 출국할 때까지 특수 포장(밀봉)을 뜯거나 사용하면 면세가 취소되고 세금이 추징될 수 있어요. 일반 물품은 출국 전에 쓰지 않아도 되지만, 출국할 때 다시 들고 나가야 해요.",
+      sealCount: "{n}초 후 자동으로 닫혀요",
+      sealOk: "확인했어요",
+      mapTitle: "📍 공항 환급처·Tax-Free 매장 찾기",
+      mapNote: "지도 앱 검색어로 바로 열려요 · 위치 권한 요청·위치 수집 0건",
+      mapRowStore: "Tax-Free 매장",
+      mapRowAir: "공항 환급 카운터",
+      mapKakao: "카카오맵",
+      mapNaver: "네이버지도",
+      mapGoogle: "구글맵",
+      mapAria: "{svc}에서 '{q}' 검색 열기",
+      mapQStore: "{c} Tax Free 매장",
+      mapQAir: "{c} 공항 세금 환급 카운터",
+      jpHint: "🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.",
     },
     en: {
       pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-16', ariaLang: 'Select language',
@@ -1225,7 +1344,39 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       bkErrVersion: 'This backup version is not supported here (supported: 1).',
       bkErrSize: 'Input is too long. A backup code must be under 20,000 characters.',
       bkRestored: 'Backup restored ({f} favorites · {c} receipts · rate {rate} KRW).',
-      cfTitleRestore: 'Restore this backup?', cfBodyRestore: 'Your favorite countries, receipt cart, rate and fee will be overwritten with the backup. Current settings will be lost. Continue?', mRestore: 'Restore'
+      cfTitleRestore: 'Restore this backup?', cfBodyRestore: 'Your favorite countries, receipt cart, rate and fee will be overwritten with the backup. Current settings will be lost. Continue?', mRestore: 'Restore',
+      /* 2026-12-16 무마찰 UX */
+      resumeLabel: "Continue where you left off",
+      resumeN: "Open your last {c} calculation →",
+      todayTask: "Today's one thing: {task}",
+      taskAmt: "Enter a {c} receipt amount to see your estimated refund",
+      taskMin: "Check the {c} minimum purchase of {min}",
+      taskMinNone: "Enter a {c} receipt amount to see your refund",
+      shareTitle: "📋 Copy my result as one line",
+      copyLineBtn: "📋 Copy my result as one line",
+      shareMsgOk: "Copied your one-line result. Paste it into a chat or note.",
+      shareMsgFail: "Copy was blocked. Press and hold the one-line result above to copy it.",
+      lineTpl: "[World Tax-Free Calculator] {body} · as of {d}",
+      lineJp: "{c} · est. refund {net} ({won}) · {word}",
+      lineG: "{c} · paid {amt} → est. refund {net} · {word}",
+      undoDeleted: "Receipt deleted",
+      undoBtn: "Undo",
+      undoDone: "Restored",
+      sealTitle: "⚠️ 5-second warning: do not open sealed consumables",
+      sealBody: "Consumables such as cosmetics, food and medicine are tax-free only while their special seal stays unopened and unused until departure. If opened or used before leaving, the exemption is cancelled and the tax can be collected. General goods need not be used before departure but must leave the country with you.",
+      sealCount: "Closes automatically in {n}s",
+      sealOk: "Got it",
+      mapTitle: "📍 Find airport refund counters · tax-free shops",
+      mapNote: "Opens a map-app search · no location permission, no location collection",
+      mapRowStore: "Tax-free shops",
+      mapRowAir: "Airport refund counters",
+      mapKakao: "KakaoMap",
+      mapNaver: "Naver Map",
+      mapGoogle: "Google Maps",
+      mapAria: "Open '{q}' search in {svc}",
+      mapQStore: "{c} tax free shop",
+      mapQAir: "{c} airport tax refund counter",
+      jpHint: "🇯🇵 From 2027.04.01 Japan cuts the food tax-free refund from 8% to 1%. Pick Japan to compare before and after.",
     },
     ja: {
       pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-16', ariaLang: '言語の選択',
@@ -1354,7 +1505,39 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       bkErrVersion: 'このバージョンでは読めないバックアップです。（対応バージョン 1）',
       bkErrSize: '入力が長すぎます。バックアップコードは20,000文字以内です。',
       bkRestored: 'バックアップを復元しました（お気に入り {f}件・レシート {c}枚・為替 {rate}ウォン）。',
-      cfTitleRestore: 'バックアップを復元しますか？', cfBodyRestore: 'お気に入りの国・レシートかご・為替・手数料がバックアップの内容で上書きされます。今の設定は失われます。続けますか？', mRestore: '復元'
+      cfTitleRestore: 'バックアップを復元しますか？', cfBodyRestore: 'お気に入りの国・レシートかご・為替・手数料がバックアップの内容で上書きされます。今の設定は失われます。続けますか？', mRestore: '復元',
+      /* 2026-12-16 무마찰 UX */
+      resumeLabel: "前回の続きから",
+      resumeN: "前回の{c}計算を続けて見る →",
+      todayTask: "今日やることは1つだけ：{task}",
+      taskAmt: "{c}のレシート金額を入れて還付額の目安を確認する",
+      taskMin: "{c}の最低購入金額 {min} の基準を確認する",
+      taskMinNone: "{c}のレシート金額を入れて還付額を確認する",
+      shareTitle: "📋 結果を1行でコピー",
+      copyLineBtn: "📋 結果を1行でコピー",
+      shareMsgOk: "結果1行をコピーしました。メモやチャットに貼り付けできます。",
+      shareMsgFail: "コピーがブロックされました。上の結果1行を長押ししてコピーしてください。",
+      lineTpl: "【世界免税計算機】{body}・確認日 {d}",
+      lineJp: "{c}・見込み還付 {net}({won})・{word}",
+      lineG: "{c}・購入 {amt} → 見込み還付 {net}・{word}",
+      undoDeleted: "レシートを削除しました",
+      undoBtn: "元に戻す",
+      undoDone: "元に戻しました",
+      sealTitle: "⚠️ 消耗品の開封禁止 5秒警告",
+      sealBody: "化粧品・食品・医薬品などの消耗品は、出国までに特殊包装（密閉）を開けたり使ったりすると免税が取り消され、税金が追徴される場合があります。一般物品は出発前に使わなくても出国時に再び持ち出す必要があります。",
+      sealCount: "{n}秒後に自動で閉じます",
+      sealOk: "確認しました",
+      mapTitle: "📍 空港還付カウンター・免税店を探す",
+      mapNote: "地図アプリの検索で開きます · 位置情報の許可・収集なし",
+      mapRowStore: "免税店",
+      mapRowAir: "空港還付カウンター",
+      mapKakao: "カカオマップ",
+      mapNaver: "ネイバー地図",
+      mapGoogle: "Googleマップ",
+      mapAria: "{svc}で「{q}」検索を開く",
+      mapQStore: "{c} 免税店 Tax Free",
+      mapQAir: "{c} 空港 税金還付",
+      jpHint: "🇯🇵 日本は2027.04.01から食料品の免税還付が8%→1%に減ります。日本を選ぶと前後比較を表示します。",
     },
     zh: {
       pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-16', ariaLang: '选择语言',
@@ -1483,7 +1666,39 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       bkErrVersion: '此版本无法读取该备份。（支持版本 1）',
       bkErrSize: '输入过长。备份码须在 20,000 字符以内。',
       bkRestored: '已恢复备份（收藏 {f} 个 · 小票 {c} 张 · 汇率 {rate}韩元）。',
-      cfTitleRestore: '要恢复此备份吗？', cfBodyRestore: '收藏国家、小票购物车、汇率和手续费将被备份内容覆盖，当前设置会消失。要继续吗？', mRestore: '恢复'
+      cfTitleRestore: '要恢复此备份吗？', cfBodyRestore: '收藏国家、小票购物车、汇率和手续费将被备份内容覆盖，当前设置会消失。要继续吗？', mRestore: '恢复',
+      /* 2026-12-16 무마찰 UX */
+      resumeLabel: "继续上次查看",
+      resumeN: "继续上次的{c}计算 →",
+      todayTask: "今天只做一件事：{task}",
+      taskAmt: "输入{c}小票金额，查看预计退税额",
+      taskMin: "查看{c}最低购买金额 {min} 的标准",
+      taskMinNone: "输入{c}小票金额查看退税额",
+      shareTitle: "📋 复制一行结果",
+      copyLineBtn: "📋 复制一行结果",
+      shareMsgOk: "已复制一行结果，可粘贴到聊天或备忘录。",
+      shareMsgFail: "复制被拦截。请长按上方一行结果手动复制。",
+      lineTpl: "【世界免税计算器】{body} · 截至 {d}",
+      lineJp: "{c} · 预计退税 {net}（{won}）· {word}",
+      lineG: "{c} · 购买 {amt} → 预计退税 {net} · {word}",
+      undoDeleted: "已删除小票",
+      undoBtn: "撤销",
+      undoDone: "已恢复",
+      sealTitle: "⚠️ 消耗品密封·请勿拆封 5秒警告",
+      sealBody: "化妆品、食品、药品等消耗品在出境前拆开特殊包装（密封）或使用，免税将被取消并可能被追缴税款。一般物品在出境前不必使用，但离境时须随身带出。",
+      sealCount: "{n}秒后自动关闭",
+      sealOk: "知道了",
+      mapTitle: "📍 查找机场退税柜台·Tax-Free 商店",
+      mapNote: "通过地图应用搜索打开 · 不请求定位、不收集位置",
+      mapRowStore: "Tax-Free 商店",
+      mapRowAir: "机场退税柜台",
+      mapKakao: "KakaoMap",
+      mapNaver: "Naver 地图",
+      mapGoogle: "谷歌地图",
+      mapAria: "在 {svc} 中搜索“{q}”",
+      mapQStore: "{c} Tax Free 商店",
+      mapQAir: "{c} 机场 退税柜台",
+      jpHint: "🇯🇵 日本自 2027.04.01 起食品免税退税由 8% 降至 1%。选择日本即可查看前后对比。",
     }
   };
 
@@ -1985,9 +2200,16 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     var items = cartItems(cc);
     for (var i = 0; i < items.length; i++) {
       if (items[i].id === id) {
-        items.splice(i, 1);
+        var removed = items.splice(i, 1)[0];
         storeDel(cartKey(cc, id));
         renderCart();
+        /* 실수 방지: 3.6초 안에 [되돌리기]를 누르면 영수증을 그대로 복구 */
+        undoToast(t('undoDeleted'), t('undoBtn'), function () {
+          storeSet(cartKey(cc, removed.id), JSON.stringify(removed));
+          loadCarts();
+          renderCart();
+          setCartMsg(t('undoDone'), false);
+        });
         return;
       }
     }
@@ -2594,11 +2816,30 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
   function renderCountryBar() {
     var favN = state.favs.length;
     if (els.favCount) els.favCount.textContent = String(favN);
-    $$('.cty-item').forEach(function (it, i) {
+    /* 2026-12-16 country-order: 즐겨찾기 고정 유지 · 일반 목록은 🇰🇷 한국 1번 + 현재 UI 언어 가나다/알파벳순 */
+    var items = $$('.cty-item');
+    var locTag = state.lang === 'zh' ? 'zh-CN' : state.lang;
+    var plain = items.filter(function (it) {
+      var cc0 = it.getAttribute('data-cc');
+      return state.favs.indexOf(cc0) < 0 && cc0 !== 'kr';
+    });
+    function ctyLabel(it) {
+      var cc0 = it.getAttribute('data-cc');
+      return (CDATA[cc0] && (CDATA[cc0].name[state.lang] || CDATA[cc0].name.ko)) || cc0;
+    }
+    plain.sort(function (a, b) {
+      var na = ctyLabel(a), nb = ctyLabel(b), r = 0;
+      try { r = na.localeCompare(nb, locTag); } catch (e0) { r = 0; }
+      if (r) return r;
+      return na < nb ? -1 : (na > nb ? 1 : 0);
+    });
+    var ctyOrder = { kr: 0 };
+    plain.forEach(function (it, k) { ctyOrder[it.getAttribute('data-cc')] = 1 + k; });
+    items.forEach(function (it, i) {
       var cc = it.getAttribute('data-cc');
       var favIdx = state.favs.indexOf(cc);
       var isFav = favIdx >= 0;
-      it.style.order = String(isFav ? favIdx : (1000 + i));
+      it.style.order = String(isFav ? favIdx : (1000 + (ctyOrder[cc] !== undefined ? ctyOrder[cc] : 99 + i)));
       it.classList.toggle('is-hide', state.filter === 'fav' && !isFav);
       var btn = it.querySelector('.cty-btn');
       if (btn) {
@@ -2713,6 +2954,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     renderGeneric();
     renderCart();
     renderRateMsg();
+    renderAssist();
   }
 
   /* ---------- 언어 ---------- */
@@ -2988,6 +3230,152 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
     if (els.btnBkCode) els.btnBkCode.addEventListener('click', copyBackupCode);
     if (els.btnBkRestore) els.btnBkRestore.addEventListener('click', function () { restoreFromBackupText(els.bkInput ? els.bkInput.value : ''); });
     if (els.bkFile) els.bkFile.addEventListener('change', onBackupFileChosen);
+    /* 2026-12-16 무마찰 UX */
+    var bcl = document.getElementById('btnCopyLine'); if (bcl) bcl.addEventListener('click', copyOneLineResult);
+    var sok = document.getElementById('sealOk'); if (sok) sok.addEventListener('click', closeSealWarn);
+    var swm = document.getElementById('sealWarn'); if (swm) swm.addEventListener('click', function (e) { if (e && e.target === swm) closeSealWarn(); });
+  }
+
+
+  /* ---------- 2026-12-16 무마찰 UX: 이어하기 · 오늘 할 일 · 1줄 복사 · 지도 · Undo · 5초 경고 ---------- */
+  var undoTimer = null;
+  var pendingUndo = null;
+  function hideUndo() {
+    pendingUndo = null;
+    if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
+    var el = document.getElementById('tfUndoToast');
+    if (el) el.className = 'tf-undo-toast';
+  }
+  function undoToast(msg, label, fn) {
+    try {
+      var el = document.getElementById('tfUndoToast');
+      if (!el) { el = document.createElement('div'); el.id = 'tfUndoToast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+      el.textContent = '';
+      var tx = document.createElement('span'); tx.className = 'tut-tx'; tx.textContent = msg; el.appendChild(tx);
+      var b = document.createElement('button'); b.setAttribute('type', 'button'); b.className = 'tut-btn'; b.textContent = label;
+      b.addEventListener('click', function () { hideUndo(); if (fn) fn(); });
+      el.appendChild(b);
+      el.className = 'tf-undo-toast on';
+      pendingUndo = fn || null;
+      if (undoTimer) clearTimeout(undoTimer);
+      undoTimer = setTimeout(function () { hideUndo(); }, 3600);
+    } catch (e) {}
+  }
+  function currentCountryName(c) {
+    var cd = c && CDATA[c.id];
+    return (cd && cd.name && (cd.name[state.lang] || cd.name.ko)) || (c ? c.id : '');
+  }
+  function oneLineResult() {
+    var c = countryById(state.country) || COUNTRIES[0];
+    var cname = currentCountryName(c);
+    var body;
+    if (c.kind === 'jp') {
+      var early = scenario(state.gen, state.food, RATE_FOOD_EARLY, state.rate, state.fee);
+      var late = scenario(state.gen, state.food, RATE_FOOD_LATE, state.rate, state.fee);
+      var cur = state.when === 'late' ? late : early;
+      body = fill(t('lineJp'), { c: cname, net: yen(cur.net), won: won(cur.won), word: cur.eligible ? t('badgeOk') : t('badgeOff') });
+    } else if (c.kind === 'notice') {
+      body = cname + ' · ' + t('ukTitle');
+    } else {
+      var r = calcGeneric(c, state.amt);
+      body = fill(t('lineG'), { c: cname, amt: fmtMoney(r.amount, c), net: fmtMoney(r.eligible ? r.net : 0, c), word: r.eligible ? t('gBadgeOk') : t('gBadgeLow') });
+    }
+    return fill(t('lineTpl'), { body: body, d: '2026-12-16' });
+  }
+  function copyOneLineResult() {
+    var txt = oneLineResult();
+    var msg = document.getElementById('shareMsg');
+    copyText(txt, function (ok) { if (msg) msg.textContent = ok ? t('shareMsgOk') : t('shareMsgFail'); });
+  }
+  function renderMapRows(c) {
+    var host = document.getElementById('tfMapRows');
+    if (!host) return;
+    var cname = currentCountryName(c);
+    var sig = state.lang + '|' + c.id;
+    if (host.getAttribute('data-sig') === sig) return;
+    host.setAttribute('data-sig', sig);
+    host.textContent = '';
+    var qs = [{ key: 'mapRowStore', q: fill(t('mapQStore'), { c: cname }) }, { key: 'mapRowAir', q: fill(t('mapQAir'), { c: cname }) }];
+    var svcs = [['mapKakao', 'https://map.kakao.com/?q='], ['mapNaver', 'https://map.naver.com/p/search/'], ['mapGoogle', 'https://www.google.com/maps/search/?api=1&query=']];
+    for (var i = 0; i < qs.length; i++) {
+      var row = document.createElement('div'); row.className = 'map-row';
+      var b = document.createElement('b'); b.textContent = t(qs[i].key); row.appendChild(b);
+      for (var j = 0; j < svcs.length; j++) {
+        var a = document.createElement('a'); a.className = 'map-link';
+        a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer');
+        a.setAttribute('href', svcs[j][1] + encodeURIComponent(qs[i].q));
+        a.setAttribute('aria-label', fill(t('mapAria'), { svc: t(svcs[j][0]), q: qs[i].q }));
+        a.textContent = t(svcs[j][0]) + ' ↗';
+        row.appendChild(a);
+      }
+      host.appendChild(row);
+    }
+  }
+  function resumeLast() {
+    try {
+      var cc = storeGet('tf27.country');
+      if (cc && countryById(cc)) state.country = cc;
+      render();
+      var target = state.country === 'jp' ? document.getElementById('jpPanel') : document.getElementById('gPanel');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {}
+  }
+  function renderAssist() {
+    try {
+      var c = countryById(state.country) || COUNTRIES[0];
+      var cname = currentCountryName(c);
+      var rb = document.getElementById('resumeBox');
+      var hasSaved = (storeGet('tf27.country') !== null) || (storeGet('tf27.gen') !== null) || (storeGet('tf27.food') !== null) || (storeGet('tf27.amt') !== null);
+      if (rb) {
+        rb.textContent = '';
+        if (hasSaved) {
+          rb.hidden = false;
+          var k = document.createElement('span'); k.className = 'rb-k'; k.textContent = t('resumeLabel'); rb.appendChild(k);
+          var btn = document.createElement('button'); btn.setAttribute('type', 'button'); btn.className = 'rb-btn'; btn.id = 'btnResume';
+          btn.textContent = fill(t('resumeN'), { c: cname });
+          btn.addEventListener('click', resumeLast);
+          rb.appendChild(btn);
+        } else { rb.hidden = true; }
+      }
+      var tt = document.getElementById('todayTask');
+      if (tt) {
+        tt.hidden = false;
+        var task;
+        if (c.kind === 'jp') {
+          task = (state.gen > 0 || state.food > 0) ? fill(t('taskMin'), { c: cname, min: '¥5,000' }) : fill(t('taskAmt'), { c: cname });
+        } else if (c.kind === 'notice') {
+          task = fill(t('taskAmt'), { c: cname });
+        } else {
+          task = state.amt > 0 ? fill(t('taskMin'), { c: cname, min: c.min > 0 ? fmtMoney(c.min, c) : t('taskMinNone') }) : fill(t('taskAmt'), { c: cname });
+        }
+        tt.textContent = fill(t('todayTask'), { task: task });
+      }
+      var sl = document.getElementById('shareLine');
+      if (sl) sl.textContent = oneLineResult();
+      renderMapRows(c);
+    } catch (e) {}
+  }
+  var sealTimer = null;
+  var sealLeft = 0;
+  function closeSealWarn() {
+    if (sealTimer) { clearInterval(sealTimer); sealTimer = null; }
+    var m = document.getElementById('sealWarn');
+    if (m) m.hidden = true;
+  }
+  function showSealWarn() {
+    try {
+      var m = document.getElementById('sealWarn');
+      if (!m || !m.hidden) return;
+      m.hidden = false;
+      sealLeft = 5;
+      var cnt = document.getElementById('sealCount');
+      var tick = function () { if (cnt) cnt.textContent = fill(t('sealCount'), { n: sealLeft }); };
+      tick();
+      if (typeof setInterval === 'function') {
+        if (sealTimer) clearInterval(sealTimer);
+        sealTimer = setInterval(function () { sealLeft -= 1; if (sealLeft <= 0) { closeSealWarn(); return; } tick(); }, 1000);
+      }
+    } catch (e) {}
   }
 
   function boot() {
@@ -3007,6 +3395,7 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
 
     bind();
     applyLang();
+    showSealWarn();
 
     window.__tf = {
       state: state, scenario: scenario, taxIncluded: taxIncluded, excludedOf: excludedOf,
@@ -3023,7 +3412,8 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
       removeReceiptFromCart: removeReceiptFromCart, clearCart: clearCart, renderCart: renderCart,
       buildBackupObj: buildBackupObj, buildBackupJson: buildBackupJson, buildBackupCode: buildBackupCode,
       parseBackupText: parseBackupText, restoreFromBackupText: restoreFromBackupText, applyBackup: applyBackup,
-      exportBackupFile: exportBackupFile, copyBackupCode: copyBackupCode, b64uEncode: b64uEncode, b64uDecode: b64uDecode
+      exportBackupFile: exportBackupFile, copyBackupCode: copyBackupCode, b64uEncode: b64uEncode, b64uDecode: b64uDecode,
+      oneLineResult: oneLineResult, copyOneLineResult: copyOneLineResult, showSealWarn: showSealWarn, closeSealWarn: closeSealWarn
     };
   }
 
@@ -3311,6 +3701,153 @@ html[data-theme="dark"] .modal-actions .m-btn.confirm{color:#1b1410}
 
   window.__webAi = { buildAiText: buildAiText, copyToClipboard: copyToClipboard, onCopyAi: onCopyAi };
 })();
+/*PWA-JS-START*/
+/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
+   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
+   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
+(function () {
+  'use strict';
+  var CFG = {"id": "taxfree", "theme": "#2a50c4"};
+  if (!CFG) return;
+  var STR = {
+    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
+    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
+    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
+    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
+  };
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e2) {} }
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  var LANG = pickLang();
+  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
+  function safe(fn) { try { fn(); } catch (e) {} }
+  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
+
+  function registerSW() {
+    safe(function () {
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      if (typeof location === 'undefined') return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  function isStandalone() {
+    var r = false;
+    safe(function () {
+      if (window.navigator && window.navigator.standalone === true) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
+    });
+    return r;
+  }
+  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
+
+  var deferred = null;
+  var chipEl = null;
+
+  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+
+  function copyLink(btn) {
+    var url = '';
+    try { url = String(location.href); } catch (e) { return; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e3) { ok = false; }
+    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
+  }
+
+  function mountChip(kind, onClick) {
+    safe(function () {
+      if (chipEl || !document.body) return;
+      var st = document.getElementById('pwaChipStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.setAttribute('id', 'pwaChipStyle');
+        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
+          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
+          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+        (document.head || document.documentElement || document.body).appendChild(st);
+      }
+      chipEl = document.createElement('div');
+      chipEl.setAttribute('id', 'pwaChip');
+      chipEl.setAttribute('role', 'region');
+      chipEl.setAttribute('aria-label', 'PWA');
+      var tx = document.createElement('span');
+      tx.setAttribute('class', 'pwa-tx');
+      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
+      chipEl.appendChild(tx);
+      if (kind === 'install' && onClick) {
+        var go = document.createElement('button');
+        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
+        go.addEventListener('click', function () { onClick(); });
+        chipEl.appendChild(go);
+      }
+      if (kind === 'inapp') {
+        var cp = document.createElement('button');
+        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
+        cp.addEventListener('click', function () { copyLink(cp); });
+        chipEl.appendChild(cp);
+      }
+      var x = document.createElement('button');
+      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
+      x.addEventListener('click', closeChip);
+      chipEl.appendChild(x);
+      document.body.appendChild(chipEl);
+    });
+  }
+
+  function init() {
+    safe(registerSW);
+    if (!document || !document.body) return;
+    if (isStandalone()) return;
+    if (store('pwa.chip.dismiss') === '1') return;
+    var u = ua();
+    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
+    if (inapp) { mountChip('inapp'); return; }
+    var ios = /iPhone|iPad|iPod/i.test(u);
+    if (ios) { mountChip('ios'); return; }
+    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
+    safe(function () {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        deferred = ev;
+        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        mountChip('install', function () {
+          safe(function () {
+            if (!deferred) return;
+            deferred.prompt();
+            var p = deferred.userChoice;
+            deferred = null;
+            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+            chipEl = null;
+            if (p && p.then) p.then(function () {}, function () {});
+          });
+        });
+      });
+      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
+    });
+  }
+
+  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
+  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
+})();
+
+/*PWA-JS-END*/
 </script>
 </body>
 </html>
