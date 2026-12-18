@@ -2,7 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; form-action 'none'">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="세계 면세 계산기">
+<meta name="apple-mobile-web-app-title" content="세계 면세 계산기">
+<meta property="og:title" content="세계 면세 계산기">
+<meta property="og:description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="세계 면세 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="세계 면세 계산기">
+<meta name="twitter:description" content="한국·일본·프랑스·독일·이탈리아·스페인·태국·싱가포르·영국의 2026년 최신 규정을 반영한 세계 면세 환급 계산기. 확인일 2026-12-16.">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/world-taxfree-calc/og-image.png">
+<!--PWA-HEAD-END-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self';">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -687,6 +706,7 @@ body main{padding-top:calc(6px + env(safe-area-inset-top))}
 
 
 
+
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -1086,7 +1106,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <button type="button" id="langZh" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
     </div>
     <h1><span data-i18n="h1pre">세계 </span><span class="h1-red" data-i18n="h1red">면세 환급</span><span data-i18n="h1post"> 계산기</span> <span class="h1-sub">2026.12</span></h1>
-    <p class="sub"><span data-i18n="sub1">국가를 고르고 영수증 금액만 넣으면 </span><b data-i18n="sub2">각국 면세 환급액</b><span data-i18n="sub3">을 바로 계산해 드려요. (규칙 확인일 2026-12-16)</span></p>
+    <p class="sub"><span data-i18n="sub1">국가를 고르고 영수증 금액만 넣으면 </span><b data-i18n="sub2">각국 면세 환급액</b><span data-i18n="sub3">을 바로 계산해 드려요. (규칙 확인일 2026-12-18)</span></p>
   </header>
 
   <!-- 2026-12-16 무마찰 UX: 이어하기 배너 · 오늘 할 일 1개 -->
@@ -1597,7 +1617,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   var DEFAULT_LANG = 'ko';
   var DEFAULT_COUNTRY = 'kr';   /* 2026-12-16: 첫 접속 기본 선택도 🇰🇷 한국 */
 
-  /* ---------- 국가 데이터 (확인일 2026-12-16 기준) ---------- */
+  /* ---------- 국가 데이터 (확인일 2026-12-18 기준) ---------- */
   var COUNTRIES = [
     { id: 'jp', flag: '🇯🇵', cur: '¥', code: 'JPY', kind: 'jp' },
     { id: 'kr', flag: '🇰🇷', cur: '₩', code: 'KRW', kind: 'std', rate: 10, min: 15000, netType: 'kr' },
@@ -1634,9 +1654,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   /* ---------- 내장 다국어 사전 (외부 API 0원) ---------- */
   var I18N = {
     ko: {
-      pillTop: '🌍 세계 면세 · 사후환급', pillDate: '확인일 2026-12-16', ariaLang: '언어 선택',
+      pillTop: '🌍 세계 면세 · 사후환급', pillDate: '확인일 2026-12-18', ariaLang: '언어 선택',
       h1pre: '세계 ', h1red: '면세 환급', h1post: ' 계산기',
-      sub1: '국가를 고르고 영수증 금액만 넣으면 ', sub2: '각국 면세 환급액', sub3: '을 바로 계산해 드려요. (규칙 확인일 2026-12-16)',
+      sub1: '국가를 고르고 영수증 금액만 넣으면 ', sub2: '각국 면세 환급액', sub3: '을 바로 계산해 드려요. (규칙 확인일 2026-12-18)',
       ctyTitle: '국가 선택', btnResetFav: '즐겨찾기 초기화', btnResetAll: '계산기 초기화',
       filterAll: '전체 국가', filterFav: '⭐ 내 즐겨찾기 국가', ariaFilter: '국가 필터', ariaCtyList: '국가 목록',
       ctySearchPh: '국가 검색 · 한국어 English 日本 中文 · 국가 코드', ctySearchAria: '국가 실시간 검색',
@@ -1678,11 +1698,11 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       n5: '과자·음료·도시락·마트 식품이 대상이에요. 외식(매장 식사·카페)과 술은 10% 그대로라 일반 물품 칸에 넣어야 해요. 2029.4.1부터 식료품 세율은 8%로 돌아가요.',
       n6t: '4월 전에 계약·결제한 정기배송·통신판매는 8%일 수 있어요',
       n6: '2027.1.1 전에 맺은 정기공급계약(대금 선결제분)과 통신판매(신청분)는 경과조치로 4월 1일 이후 인도분에도 8%가 적용될 수 있어요.',
-      discTitle: '확인일 2026-12-16 · 참고용 안내', discShort: '참고용 추정치 · 최종 환급액은 매장/공항 공식 안내 확인',
+      discTitle: '확인일 2026-12-18 · 참고용 안내', discShort: '참고용 추정치 · 최종 환급액은 매장/공항 공식 안내 확인',
       discBody: '이 계산기는 일본 국세청·관광청·세관, 한국 국세청·관세청·한국관광공사, 각국 세무·세관·관광 당국의 공개 자료와 보도를 바탕으로 만든 참고용 도구이며 세무·법률 자문이 아닙니다. 식료품 1% 세율의 면세 환급 적용을 포함한 최종 시행령·세부 기준과 각국 최소 구매액·세율·수수료는 공식 공고에 따라 달라질 수 있어요. 실제 환급액은 매장·환급대행사의 수수료와 절사 방식에 따라 달라지며, 최종 금액과 면세 자격은 매장·세관 안내가 기준입니다.',
       src1: '일본 관광청 — 리펀드 방식 여행자 안내', src2: '일본 국세청 — 리펀드 방식 Q&A',
       src3: '일본 세관 — Tax Exemption (Refund) Program', src4: '일본 국세청 — 식료품 1% 세율 인하 Q&A',
-      src5: 'NHK — 2026.12.14 소비세 감세 관련법 성립 보도', srcDate: '확인 2026-12-16',
+      src5: 'NHK — 2026.12.14 소비세 감세 관련법 성립 보도', srcDate: '확인 2026-12-18',
       copyLine: '© 2026 Tax-Free 2027 · 개인정보 수집 없음 · 입력값은 이 화면의 저장소에만 저장하며 외부로 보내지 않습니다. 실시간 환율을 누르면 환율 조회만 open.er-api.com·api.frankfurter.dev로 요청하고 개인정보는 보내지 않아요.',
       /* JP 동적 */
       heroWhenEarly: '2027.03.31까지 구매 · 식료품 8% 기준', heroWhenLate: '2027.04.01부터 구매 · 식료품 1% 기준',
@@ -1807,9 +1827,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       jpHint: "🇯🇵 일본은 2027.04.01부터 식료품 면세 환급이 8% → 1%로 줄어요. 일본을 고르면 전·후 비교를 보여 드려요.",
     },
     en: {
-      pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-16', ariaLang: 'Select language',
+      pillTop: '🌍 Global tax-free · post-refund', pillDate: 'Checked 2026-12-18', ariaLang: 'Select language',
       h1pre: 'Global ', h1red: 'Tax-Free Refund', h1post: ' Calculator',
-      sub1: 'Pick a country and enter your receipt amount to estimate ', sub2: 'tax-free refunds for each country', sub3: ' instantly. (Rules checked 2026-12-16)',
+      sub1: 'Pick a country and enter your receipt amount to estimate ', sub2: 'tax-free refunds for each country', sub3: ' instantly. (Rules checked 2026-12-18)',
       ctyTitle: 'Choose a country', btnResetFav: 'Reset favorites', btnResetAll: 'Reset calculator',
       filterAll: 'All countries', filterFav: '⭐ My favorite countries', ariaFilter: 'Country filter', ariaCtyList: 'Country list',
       ctySearchPh: 'Search country · English 日本語 中文 · code', ctySearchAria: 'Search countries as you type',
@@ -1851,11 +1871,11 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       n5: 'Snacks, drinks, bento and supermarket food qualify. Dining (eat-in, cafés) and alcohol stay at 10% and should be entered as general goods. From 2029.4.1, food returns to 8%.',
       n6t: 'Subscriptions or online orders contracted/paid before April may still be 8%',
       n6: 'Under transitional measures, subscriptions (paid in advance) contracted before 2027.1.1 and online sales (ordered before) may still be taxed at 8% even when delivered after April 1.',
-      discTitle: 'Checked 2026-12-16 · For reference', discShort: 'Estimates for reference only · Confirm the final refund with the store or airport official guidance',
+      discTitle: 'Checked 2026-12-18 · For reference', discShort: 'Estimates for reference only · Confirm the final refund with the store or airport official guidance',
       discBody: 'This calculator is a reference tool based on public materials and news reports from Japan’s National Tax Agency, Japan Tourism Agency and Customs, Korea’s National Tax Service, Customs and Tourism Organization, and the tax, customs and tourism authorities of other countries, and is not tax or legal advice. The final enforcement decree and detailed criteria — including whether the 1% food rate applies to tax-free refunds — and each country’s minimum purchase, rates and fees may vary with official announcements. Actual refunds depend on store or refund-agency fees and rounding; the final amount and eligibility are determined by the store or customs guidance.',
       src1: 'Japan Tourism Agency — Refund method guide for travelers', src2: 'Japan National Tax Agency — Refund method Q&A',
       src3: 'Japan Customs — Tax Exemption (Refund) Program', src4: 'Japan National Tax Agency — Food 1% rate Q&A',
-      src5: 'NHK — 2026.12.14 report on passage of the consumption tax cut bill', srcDate: 'Checked 2026-12-16',
+      src5: 'NHK — 2026.12.14 report on passage of the consumption tax cut bill', srcDate: 'Checked 2026-12-18',
       copyLine: '© 2026 Tax-Free 2027 · No personal data collected · Inputs are saved only in this screen’s storage and never sent elsewhere. A live-rate lookup sends only open.er-api.com and api.frankfurter.dev the exchange-rate request, with no personal data.',
       heroWhenEarly: 'Purchases up to 2027.03.31 · food at 8%', heroWhenLate: 'Purchases from 2027.04.01 · food at 1%',
       badgeOk: 'Tax-free eligible', badgeOff: 'Under ¥5,000 · not eligible',
@@ -1975,9 +1995,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       jpHint: "🇯🇵 From 2027.04.01 Japan cuts the food tax-free refund from 8% to 1%. Pick Japan to compare before and after.",
     },
     ja: {
-      pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-16', ariaLang: '言語の選択',
+      pillTop: '🌍 世界の免税・事後還付', pillDate: '確認日 2026-12-18', ariaLang: '言語の選択',
       h1pre: '世界の', h1red: '免税還付', h1post: ' 計算機',
-      sub1: '国を選んでレシートの金額を入れるだけで、', sub2: '各国の免税還付額', sub3: 'をすぐに計算します。（ルール確認日 2026-12-16）',
+      sub1: '国を選んでレシートの金額を入れるだけで、', sub2: '各国の免税還付額', sub3: 'をすぐに計算します。（ルール確認日 2026-12-18）',
       ctyTitle: '国を選ぶ', btnResetFav: 'お気に入りをリセット', btnResetAll: '計算機をリセット',
       filterAll: 'すべての国', filterFav: '⭐ お気に入りの国', ariaFilter: '国のフィルター', ariaCtyList: '国のリスト',
       ctySearchPh: '国を検索 · 日本語 English 中文 · 国コード', ctySearchAria: '国をリアルタイム検索',
@@ -2019,11 +2039,11 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       n5: 'お菓子・飲料・弁当・スーパー食品が対象です。外食（店内飲食・カフェ）と酒は10%のままで、一般物品の欄に入力してください。2029.4.1から食料品の税率は8%に戻ります。',
       n6t: '4月前に契約・決済した定期購入・通信販売は8%の場合があります',
       n6: '2027.1.1より前に結んだ定期供給契約（代金前払い分）と通信販売（申込分）は、経過措置により4月1日以降の引渡分でも8%が適用される場合があります。',
-      discTitle: '確認日 2026-12-16・参考情報', discShort: '参考値の推定 · 最終還付額は店舗・空港の公式案内でご確認ください',
+      discTitle: '確認日 2026-12-18・参考情報', discShort: '参考値の推定 · 最終還付額は店舗・空港の公式案内でご確認ください',
       discBody: 'この計算機は日本の国税庁・観光庁・税関、韓国の国税庁・関税庁・韓国観光公社、各国の税務・税関・観光当局の公開資料と報道をもとに作った参考ツールであり、税務・法律相談ではありません。食料品1%税率の免税還付への適用を含む最終施行令・詳細基準、各国の最低購入額・税率・手数料は公式発表により変わる場合があります。実際の還付額は店舗・還付代行会社の手数料や端数処理によって異なり、最終金額と免税資格は店舗・税関の案内が基準です。',
       src1: '日本観光庁 — リファンド方式 旅行者向け案内', src2: '日本国税庁 — リファンド方式 Q&A',
       src3: '日本税関 — Tax Exemption (Refund) Program', src4: '日本国税庁 — 食料品1%税率引き下げ Q&A',
-      src5: 'NHK — 2026.12.14 消費税減税関連法成立の報道', srcDate: '確認 2026-12-16',
+      src5: 'NHK — 2026.12.14 消費税減税関連法成立の報道', srcDate: '確認 2026-12-18',
       copyLine: '© 2026 Tax-Free 2027 · 個人情報の収集なし · 入力値はこの画面のストレージにのみ保存し、外部には送りません。リアルタイム為替の取得時は open.er-api.com・api.frankfurter.dev に為替照会のみ送信し、個人情報は送りません。',
       heroWhenEarly: '2027.03.31までの購入・食料品8%基準', heroWhenLate: '2027.04.01以降の購入・食料品1%基準',
       badgeOk: '免税可能', badgeOff: '5,000円未満・免税対象外',
@@ -2143,9 +2163,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       jpHint: "🇯🇵 日本は2027.04.01から食料品の免税還付が8%→1%に減ります。日本を選ぶと前後比較を表示します。",
     },
     zh: {
-      pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-16', ariaLang: '选择语言',
+      pillTop: '🌍 全球免税 · 事后退税', pillDate: '核对日 2026-12-18', ariaLang: '选择语言',
       h1pre: '全球', h1red: '免税退税', h1post: ' 计算器',
-      sub1: '选择国家并输入小票金额，即可立即计算', sub2: '各国免税退税额', sub3: '。（规则核对日 2026-12-16）',
+      sub1: '选择国家并输入小票金额，即可立即计算', sub2: '各国免税退税额', sub3: '。（规则核对日 2026-12-18）',
       ctyTitle: '选择国家', btnResetFav: '重置收藏', btnResetAll: '重置计算器',
       filterAll: '全部国家', filterFav: '⭐ 我的收藏国家', ariaFilter: '国家筛选', ariaCtyList: '国家列表',
       ctySearchPh: '搜索国家 · 中文 English 日本語 · 国家代码', ctySearchAria: '实时搜索国家',
@@ -2187,11 +2207,11 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       n5: '零食·饮料·便当·超市食品适用。餐饮（堂食·咖啡）和酒类仍为10%，需填入一般商品栏。2029.4.1起食品税率恢复为8%。',
       n6t: '4月前签约·付款的定期配送·网购可能仍为8%',
       n6: '2027.1.1前签订的定期供应合同（预付款部分）和网购（申请部分）适用过渡措施，4月1日以后交付的商品也可能仍按8%计税。',
-      discTitle: '核对日 2026-12-16 · 仅供参考', discShort: '仅供参考的估算值 · 最终退税额请以店铺/机场官方说明为准',
+      discTitle: '核对日 2026-12-18 · 仅供参考', discShort: '仅供参考的估算值 · 最终退税额请以店铺/机场官方说明为准',
       discBody: '本计算器是根据日本国税厅·观光厅·海关、韩国国税厅·关税厅·韩国观光公社以及各国税务·海关·观光当局的公开资料和报道制作的参考工具，不构成税务或法律咨询。包括食品1%税率是否适用于免税退税在内的最终施行令·详细标准，以及各国最低购买额·税率·手续费，可能随官方公告而变化。实际退税额因店铺·退税代理公司的手续费和舍入方式而异，最终金额和免税资格以店铺·海关的说明为准。',
       src1: '日本观光厅 — 退税方式旅行者指南', src2: '日本国税厅 — 退税方式 Q&A',
       src3: '日本海关 — Tax Exemption (Refund) Program', src4: '日本国税厅 — 食品1%税率下调 Q&A',
-      src5: 'NHK — 2026.12.14 消费税减税相关法案成立报道', srcDate: '核对 2026-12-16',
+      src5: 'NHK — 2026.12.14 消费税减税相关法案成立报道', srcDate: '核对 2026-12-18',
       copyLine: '© 2026 Tax-Free 2027 · 不收集个人信息 · 输入值仅保存在本屏幕的存储中，不会发送到外部。获取实时汇率时仅向 open.er-api.com、api.frankfurter.dev 发送汇率查询，不发送个人信息。',
       heroWhenEarly: '截至2027.03.31购买 · 食品8%标准', heroWhenLate: '2027.04.01起购买 · 食品1%标准',
       badgeOk: '可退税', badgeOff: '不满5,000日元 · 不属退税对象',
@@ -4484,7 +4504,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       gRange: ' (예상 범위 {lo} ~ {hi})', gLow: ' · 최소 구매 미달',
       gMethod: '- 환급 방식: {method} · 반출 기한: {dl}',
       gNotice: '- 이 국가는 매장 VAT 환급 제도가 없습니다(해외 직송 수출만 가능).',
-      gAsk: '이 조건에서 2026-12-16 기준 규정으로 환급 절차와 놓치기 쉬운 주의점, 절약 팁을 알려 줘.'
+      gAsk: '이 조건에서 2026-12-18 기준 규정으로 환급 절차와 놓치기 쉬운 주의점, 절약 팁을 알려 줘.'
     },
     en: {
       jpHead: 'Please review my Japan tax-free refund estimate (2027 food consumption tax cut to 1%).',
@@ -4917,9 +4937,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
 
 
+
 <!--PU-BODY-->
 <script id="pu-js">
-window.PU_CFG={"app": "wtf", "asOf": "2026-12-17", "hide": ["#pmThemeMount", "#pmTop", ".hd .lang"], "consentGate": true, "note": {"ko": "국가·공항 심사, 수수료, 세법 개정에 따라 실제 환급액은 달라질 수 있습니다. 공식 세관 및 매장 안내를 기준으로 확인하세요.", "en": "The actual refund amount may differ depending on customs and airport review, fees, and tax law changes. Always check against official customs and store guidance.", "ja": "国・空港の審査、手数料、税制改正により実際の還付額は異なる場合があります。公式の税関・店舗の案内でご確認ください。", "zh": "实际退税额可能因国家·机场审查、手续费及税法修订而有所不同。请以官方海关及门店说明为准。"}};
+window.PU_CFG={"app": "wtf", "asOf": "2026-12-18", "hide": ["#pmThemeMount", "#pmTop", ".hd .lang"], "consentGate": true, "note": {"ko": "국가·공항 심사, 수수료, 세법 개정에 따라 실제 환급액은 달라질 수 있습니다. 공식 세관 및 매장 안내를 기준으로 확인하세요.", "en": "The actual refund amount may differ depending on customs and airport review, fees, and tax law changes. Always check against official customs and store guidance.", "ja": "国・空港の審査、手数料、税制改正により実際の還付額は異なる場合があります。公式の税関・店舗の案内でご確認ください。", "zh": "实际退税额可能因国家·机场审查、手续费及税法修订而有所不同。请以官方海关及门店说明为准。"}};
 /* ============================================================
    PU — 공통 하단 바 · ⚙️ 화면 설정 (테마 / 글자 크기 / 화면 여백 / 언어)
    · 테마·언어는 각 앱이 이미 쓰던 저장키와 함수를 그대로 위임한다(window.__PU_APP).
@@ -5784,6 +5805,197 @@ window.PU_CFG={"app": "wtf", "asOf": "2026-12-17", "hide": ["#pmThemeMount", "#p
   };
 })();
 
+/*PWA-JS-START*/
+/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
+   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
+   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
+(function () {
+  'use strict';
+  var CFG = {"id": "taxfree", "theme": "#0284C7", "chip": {"bg": "#0C4A6E", "fg": "#F0F9FF", "goBg": "#38BDF8", "goFg": "#082F49"}, "chipMount": ""};
+  if (!CFG) return;
+  var STR = {
+    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
+    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
+    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
+    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
+  };
+  function normLang(l) {
+    l = String(l || '').toLowerCase().replace(/^"|"$/g, '');
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return '';
+  }
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    var got = normLang(l);
+    if (got) return got;
+    /* 앱이 html lang 을 바꾸기 전(logical: 첫 로드)에는 저장된 언어 설정을 참고한다 */
+    try {
+      var keys = ['bg.lang', 'ybc.lang', 'tf27.lang', 'hp.lang', 'eq.lang'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = window.localStorage.getItem(keys[i]);
+        if (v && v !== 'ko' && v !== '"ko"') { var g2 = normLang(v); if (g2) return g2; }
+      }
+    } catch (e2) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e3) {} }
+    return normLang(l) || 'ko';
+  }
+  var LANG = pickLang();
+  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
+  function safe(fn) { try { fn(); } catch (e) {} }
+  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
+
+  function registerSW() {
+    safe(function () {
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      if (typeof location === 'undefined') return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  function isStandalone() {
+    var r = false;
+    safe(function () {
+      if (window.navigator && window.navigator.standalone === true) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
+    });
+    return r;
+  }
+  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
+
+  var deferred = null;
+  var chipEl = null;
+
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+
+  function copyLink(btn) {
+    var url = '';
+    try { url = String(location.href); } catch (e) { return; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e3) { ok = false; }
+    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
+  }
+
+  function mountChip(kind, onClick) {
+    safe(function () {
+      if (chipEl || !document.body) return;
+      var st = document.getElementById('pwaChipStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.setAttribute('id', 'pwaChipStyle');
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
+          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
+        (document.head || document.documentElement || document.body).appendChild(st);
+      }
+      chipEl = document.createElement('div');
+      chipEl.setAttribute('id', 'pwaChip');
+      chipEl.setAttribute('role', 'region');
+      chipEl.setAttribute('aria-label', 'PWA');
+      var tx = document.createElement('span');
+      tx.setAttribute('class', 'pwa-tx');
+      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
+      chipEl.appendChild(tx);
+      if (kind === 'install' && onClick) {
+        var go = document.createElement('button');
+        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
+        go.addEventListener('click', function () { onClick(); });
+        chipEl.appendChild(go);
+      }
+      if (kind === 'inapp') {
+        var cp = document.createElement('button');
+        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
+        cp.addEventListener('click', function () { copyLink(cp); });
+        chipEl.appendChild(cp);
+      }
+      var x = document.createElement('button');
+      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
+      x.addEventListener('click', closeChip);
+      chipEl.appendChild(x);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
+      chipKind = kind;
+      refreshChipText();
+    });
+  }
+  var chipKind = '';
+  function refreshChipText() {
+    safe(function () {
+      if (!chipEl) return;
+      var nl = pickLang();
+      if (nl !== LANG) { LANG = nl; }
+      var tx = chipEl.querySelector ? chipEl.querySelector('.pwa-tx') : null;
+      if (tx) tx.textContent = chipKind === 'install' ? S('install') : chipKind === 'ios' ? S('ios') : S('inapp');
+      var go = chipEl.querySelector ? chipEl.querySelector('.pwa-go') : null;
+      if (go) go.textContent = chipKind === 'install' ? S('install') : S('copy');
+      var x = chipEl.querySelector ? chipEl.querySelector('.pwa-x') : null;
+      if (x) x.setAttribute('aria-label', S('close'));
+    });
+  }
+  function watchLang() {
+    safe(function () {
+      if (typeof MutationObserver !== 'function' || !document.documentElement) return;
+      var mo = new MutationObserver(function () { refreshChipText(); });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    });
+  }
+
+  function init() {
+    safe(registerSW);
+    watchLang();
+    if (!document || !document.body) return;
+    if (isStandalone()) return;
+    if (store(dismissKey()) === '1') return;
+    var u = ua();
+    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
+    if (inapp) { mountChip('inapp'); return; }
+    var ios = /iPhone|iPad|iPod/i.test(u);
+    if (ios) { mountChip('ios'); return; }
+    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
+    safe(function () {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        deferred = ev;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
+        mountChip('install', function () {
+          safe(function () {
+            if (!deferred) return;
+            deferred.prompt();
+            var p = deferred.userChoice;
+            deferred = null;
+            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+            chipEl = null;
+            if (p && p.then) p.then(function () {}, function () {});
+          });
+        });
+      });
+      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
+    });
+  }
+
+  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
+  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
+})();
+
+/*PWA-JS-END*/
 </script>
 </body>
 </html>
